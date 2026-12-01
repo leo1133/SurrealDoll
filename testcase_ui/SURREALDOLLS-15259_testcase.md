@@ -8,11 +8,22 @@
 
 | Thuộc tính | Giá trị | Thuộc tính | Giá trị | Round 1 Metric (iOS) | Kết quả | Round 2 Metric (Android) | Kết quả |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Module Code** | `SURREALDOLLS-15259` | **Environment** | `Mobile (iOS & Android)` | **Pass** | 0 | **Pass** | 0 |
-| **Total Testcases** | **82** | **% Executed** | 0% | **Fail** | 0 | **Fail** | 0 |
+| **Module Code** | `SURREALDOLLS-15259` | **Environment** | `Mobile (iOS & Android)` | **Pass** | **3** | **Pass** | 0 |
+| **Total Testcases** | **82** | **% Executed** | **4.9% (4/82)** | **Fail** | **1** | **Fail** | 0 |
 | **Plan to Execute** | **82** | **Creator** | `NgaDTP` | **Impact** | 0 | **Impact** | 0 |
-| **Spec Source** | `画面一覧_ユーザー_変更管理 (dòng 202–246)` | **Backlog Ticket** | `SURREALDOLLS-15259` (Related: 14253, 14237, 13268) | **Not Run** | 82 | **Not Run** | 82 |
+| **Spec Source** | `画面一覧_ユーザー_変更管理 (dòng 202–246)` | **Backlog Ticket** | `SURREALDOLLS-15259` (Related: 14805, 15477, 15478) | **Not Run** | **78** | **Not Run** | 82 |
 | **Target Build** | `feature/SURREALDOLLS-13268-capture-poc` | **Device Scope** | `iOS 15.6 - 18.x / Android 10 - 15` | **Total** | 82 | **Total** | 82 |
+
+---
+
+## BẢNG GHI NHẬN KẾT QUẢ THỰC THI & LOG BUG (DEFECT TRACKING)
+
+| ID Test Case | Tên Kịch Bản | Kết Quả R1 (iOS) | Bug ID Liên Quan | Trạng Thái Bug | Ghi Chú Thực Tế / Root Cause | Người Test | Ngày Test |
+| :---: | :--- | :---: | :---: | :---: | :--- | :---: | :---: |
+| `[SURREALDOLLS-15259-1]` | Live thường - Chụp màn hình OS | 🟢 **Pass** | — | — | Chụp ảnh thành công 100%, không bị đen. | `NgaDTP` | 30/11/2026 |
+| `[SURREALDOLLS-15259-2]` | Live thường - Quay màn hình OS | 🟢 **Pass** | — | — | Video quay mượt mà, thu đủ tiếng và hình. | `NgaDTP` | 30/11/2026 |
+| `[SURREALDOLLS-15259-3]` | Live 2-Shot thường - Chụp & Quay OS | 🟢 **Pass** | — | — | Cho phép chụp và quay màn hình bình thường. | `NgaDTP` | 30/11/2026 |
+| `[SURREALDOLLS-15259-4]` | **Bật Karaoke - Kích hoạt chặn tức thời** | 🔴 **Fail** | **[SURREALDOLLS-15477](https://issoh.backlog.com/view/SURREALDOLLS-15477)**<br>*(Sub-bug: [SURREALDOLLS-15478](https://issoh.backlog.com/view/SURREALDOLLS-15478))* | **In Progress** *(Assigned to @Mume_ズィ)* | **Lỗi nghiêm trọng:** Khi streamer bắt đầu phát bài hát Karaoke, hệ thống chưa kích hoạt cờ bảo mật trên iOS, chụp màn hình vẫn cho phép chụp ra ảnh rõ nét thay vì màn đen. Đã log bug gán anh Duy (`Mume_ズィ`). | `NgaDTP` | 30/11/2026 |
 
 ---
 

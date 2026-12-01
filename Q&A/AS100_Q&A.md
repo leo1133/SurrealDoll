@@ -1,7 +1,7 @@
 # TÀI LIỆU BÓC TÁCH ĐẶC TẢ KỸ THUẬT & LÀM RÕ YÊU CẦU (SPEC ANALYSIS & CLARIFICATION REPORT)
-## Màn hình: AS100 - Sale Analysis Dashboard (Bảng Điều Khiển Phân Tích Doanh Thu Tổng Hợp)
-### Phạm vi phân tích: Các mục tổng quan KPI Doanh thu từ [13.01] đến [14.13]
-### Áp dụng: Trụ Cột 1 (Universal Spec Analysis & Clarification Rule - Rule 01)
+## Màn hình: AS100 — Sales Analysis Dashboard (売上管理_売上) & Modal AS101 (まとめストア手数料変更)
+### Phạm vi phân tích: Toàn bộ màn hình AS100 & Modal AS101 (`[0]` đến `[48]`, 6 API, 9 Screen Events, Batch/CSV/Store Fee)
+### Áp dụng: Trụ Cột 1 ([Universal Spec Analysis & Clarification Rule - Rule 01](../Universal_Rules/01_core_spec_analysis_rule.md))
 
 ---
 
@@ -9,17 +9,18 @@
 
 | Thuộc tính | Chi tiết |
 | :--- | :--- |
-| **Mã màn hình** | `AS100` |
-| **Tên màn hình** | `AS100_Sale analysis dashboard` (売上管理_売上 - Bảng điều khiển phân tích doanh thu toàn hệ thống) |
-| **Phân hệ / Module** | Quản trị Web Admin (Master Admin Portal) / Quản trị Doanh thu (`AS` Module) |
-| **Người tạo Spec (Created by)** | `Ly` |
-| **Ngày tạo (Created Date)** | 02/10/2026 (Cập nhật gần nhất: 03/11/2026) |
-| **Nguồn Spec Google Sheets** | [Google Spreadsheet - Tab AS100 (gid=1263482685)](https://docs.google.com/spreadsheets/d/1pxox5GcjOXwKadMnzOa765ptG2huPJSxCiWsrH0_h7Y/edit?gid=1263482685#gid=1263482685) |
-| **Nguồn Tham chiếu Logic Nghiệp vụ** | Tab `Input + Công thức doanh thu` (gid=974356085), `CommonSpec` (gid=170791648), `Common MSG` (gid=1080253487) |
-| **Nguồn Thiết kế Figma** | [Figma Node: AS100_Sale analysis dashboard](https://www.figma.com/design/r5RjkwIfMhChaq83OsBkf8/Admin-Layout---Spec-PDF?node-id=10210-13756&t=RGRYEMvEhz0TzLfo-0) |
-| **Frontend Standalone Spec** | [Google Drive File Preview](https://drive.google.com/file/d/1Pfd1-UajcCWGYJWzj8NNtbQAcwosoDDq/view?usp=drive_link) |
-| **Luồng Điều hướng Vào (Inbound Flow)** | Menu Sidebar: `売上管理` $\rightarrow$ `売上` hoặc từ màn hình `AE200` (User Detail tab `売上`) chuyển sang |
-| **Ngôn ngữ hiển thị chính (Primary Language)** | Tiếng Nhật (Japanese - JA) |
+| **Mã màn hình** | `AS100` (kèm Modal con `AS101` định nghĩa chung trong tab Spec `AS100`) |
+| **Tên màn hình** | `AS100_Sale analysis dashboard` / `売上管理` (`売上分析ダッシューボード`) |
+| **Phân hệ / Module** | Admin CMS (`Master Admin Portal`) — Cụm `14.1 Phân tích Doanh thu, Tỷ giá & Duyệt Yêu cầu Rút tiền` (`AS100`, `AS200`, `AS300`, `AS500`) |
+| **Người tạo / Cập nhật Spec** | `Ly` · Created: `02/10/2026` · Updated: `13/10/2026` (+ `CR15/10/2026` cột `振込日`, `CR03/11/2026` Batch Timestamp) |
+| **Ngày rà soát & phân tích** | `01/12/2026` (Mở rộng toàn bộ `[0]~[48]` thay thế bản cũ chỉ phủ `13.01~14.13`) |
+| **Trạng thái Overview** | Spec: `Spec done` · BE: `Done` · FE: `Done` · DEVST: `Done` · TC: `Done` · Test: `Done` · UAT STG: `Done` · Release: `12/3` |
+| **Nguồn Spec Google Sheets** | [Tab `AS100` (gid=1263482685)](https://docs.google.com/spreadsheets/d/1pxox5GcjOXwKadMnzOa765ptG2huPJSxCiWsrH0_h7Y/edit?gid=1263482685#gid=1263482685) |
+| **Tab Tham chiếu Nghiệp vụ** | [`Input + Công thức doanh thu` (gid=974356085)](https://docs.google.com/spreadsheets/d/1pxox5GcjOXwKadMnzOa765ptG2huPJSxCiWsrH0_h7Y/edit?gid=974356085#gid=974356085) · [`AD303` (gid=2071307331)](https://docs.google.com/spreadsheets/d/1pxox5GcjOXwKadMnzOa765ptG2huPJSxCiWsrH0_h7Y/edit?gid=2071307331#gid=2071307331) · [`AE200` (gid=1248726250)](https://docs.google.com/spreadsheets/d/1pxox5GcjOXwKadMnzOa765ptG2huPJSxCiWsrH0_h7Y/edit?gid=1248726250#gid=1248726250) · `CommonSpec` · `Common MSG` · `MSG` |
+| **Nguồn Thiết kế Figma** | [AS100 Main Layout (`10210-13756`)](https://www.figma.com/design/r5RjkwIfMhChaq83OsBkf8/Admin-Layout---Spec-PDF?node-id=10210-13756&t=RGRYEMvEhz0TzLfo-0) · [Sidebar (`2569-7481`)](https://www.figma.com/design/r5RjkwIfMhChaq83OsBkf8/Admin-Layout---Spec-PDF?node-id=2569-7481&t=cFvXtv83y8HhC1PP-0) · [Modal AS101 (`2569-7735`)](https://www.figma.com/design/r5RjkwIfMhChaq83OsBkf8/Admin-Layout---Spec-PDF?node-id=2569-7735&t=cFvXtv83y8HhC1PP-0) |
+| **HTML Prototype / Spec File** | [Google Drive Standalone Preview](https://drive.google.com/file/d/1Pfd1-UajcCWGYJWzj8NNtbQAcwosoDDq/view?usp=drive_link) |
+| **Liên kết chéo (Cross-Role)** | Inbound từ `AE200` (tab `売上`), `AD303` (thưởng Agency), `AS300` (Master tỉ giá `exchange_type = 1, 2, 6, 3`) · Outbound tới `AE200` (User/Liver detail), `AG500` (Stream archive), đối chiếu với `AE800` & Agency `BD500` |
+| **Ngôn ngữ hiển thị chính** | Tiếng Nhật (`JA`) · Múi giờ chuẩn: **JST (UTC+9)** |
 
 ---
 
@@ -27,312 +28,324 @@
 
 ```mermaid
 flowchart TD
-    Spec["Tài liệu Spec AS100 + Tab Input & Công thức doanh thu"]
+    Spec["Spec AS100 + Input & Công thức doanh thu + CommonSpec / Common MSG / MSG"]
     
-    Pass1["Pass 1: Quét UI Controls có [No.]<br>• [13.01] - [13.16]: 16 Thẻ KPI Tích Lũy Từ Ngày Release Đến End Date (overall_summary)<br>• [14.01] - [14.13]: 13 Thẻ KPI Trong Kỳ start_date Đến end_date (period_summary)"]
+    Pass1["Pass 1: Quét 100% UI Controls có [No.]<br>• [0]~[12]: Navigation, Filter, Presets, Dependent Pulldowns<br>• [13.01]~[13.16]: 16 thẻ KPI Overall (Release ~ End Date)<br>• [14.01]~[14.13]: 13 thẻ KPI Period (Start ~ End Date)<br>• [15]~[36]: Nút AS101 & 21 cột Bảng Chi tiết Giao dịch<br>• [37]~[39]: Khối Cấu hình % Phí Store (APPLE/GOOGLE/GMO)<br>• [40]~[48]: Modal AS101 Cập nhật % Phí Store hàng loạt"]
     
-    Pass2["Pass 2: Quét Text/Logic KHÔNG CÓ [No.]<br>• [0] Screen Access & Inbound Deep-link<br>• [Common-Filter-Independence] Logic cô lập bộ lọc<br>• [Common-Batch] Chu kỳ Batch 15p, Múi giờ JST<br>• [Header-Batch] CR 03/11/2026 Batch Timestamp<br>• [Empty State] Dữ liệu khởi tạo & Error Handling"]
+    Pass2["Pass 2: Quét Text / Logic KHÔNG CÓ [No.]<br>• [0] Inbound AE200 Deep-link & Lifecycle / Snapshot Token<br>• [Header-Batch] CR03/11/2026 Batch 15p/lần (yyyy/mm/dd hh:mm:ss)<br>• [-] 各取引の詳細: Kết toán sau khi Live kết thúc, Paging 10/page (CMR23)<br>• [-] CSV出力: Xuất toàn bộ dòng khớp filter + snapshot_token<br>• [Common] RBAC AC400, Filter Independence, CMR02/03/04/08/13/14/15/38/48<br>• [Empty/Error] CMMSG1, CMMSG8, CMMSG10, CMMSG13, CMMSG29, CMMSG41, CMMSG42, CMMSG47, MSG247"]
     
     Spec --> Pass1
     Spec --> Pass2
-    
-    Pass1 --> Combine["Bảng Danh Mục Kiểm Thử Hợp Nhất (Scope 13.01 ~ 14.13 Inventory)"]
+    Pass1 --> Combine["Danh mục Kiểm thử Toàn diện AS100 + AS101 (Full Scope Inventory)"]
     Pass2 --> Combine
 ```
 
 ---
 
-### 1. Pass 1 - Danh Mục UI Controls Có Mã Số `[No.]` (Phạm vi từ [13.01] đến [14.13])
+### 1. Pass 1 — Danh Mục Đầy Đủ UI Controls Có Mã Số `[No.]`
 
-Khu vực này bao gồm **29 UI Controls dạng Label / Thẻ KPI Thống Kê**, chia thành 2 khối độc lập:
-- **Khối 13:** Tổng quan lũy kế từ ngày Release hệ thống đến `End Date` (Item `[5]`).
-- **Khối 14:** Tổng quan luồng phát sinh trong khoảng thời gian lọc từ `Start Date` (Item `[4]`) đến `End Date` (Item `[5]`).
+#### A. Nhóm 1: Điều hướng & Bộ lọc Tìm kiếm (`[0]` ~ `[12]`)
 
-#### A. Khối 13: Thống Kê Tích Lũy Toàn Hệ Thống Từ Khi Phát Hành (Release ~ End Date)
-> *Đặc thù nghiệp vụ:* Khối 13 bao gồm cả các chỉ số lưu lượng (Flow) và các chỉ số tồn quỹ / công nợ tồn đọng (Stock/Balance) như Tiền nhận trước (`前受金`), Point tồn (`未消費P`), Gift Point tồn (`未消費GP`).
-
-| No. | Tên Thẻ / Label (Value JP) | Loại UI | Giá Trị Mặc Định | Ràng Buộc & Điều Kiện Hiển Thị (Details) | Mapping Request Data | Mapping Response Data |
+| No. | Label / Placeholder (JP) | Loại UI | Default / Required | Quy tắc Hiển thị & Nghiệp vụ (Details) | Request Data | Response Data |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[13.01]` | `集計期間：リリース 〜 {yyyy/mm/dd}` | `label` | `リリース 〜 {Hôm nay}` | • Hiển thị phạm vi thời gian tính toán từ lúc release đến ngày kết thúc.<br>• Biến `{yyyy/mm/dd}` lấy từ `end_date` chọn ở bộ lọc Item `[5]`.<br>• Dữ liệu các thẻ 13.02 ~ 13.16 chỉ tính theo `end_date`, **hoàn toàn không bị ảnh hưởng** bởi các bộ lọc khác (Item 2, 3, 7~10). | `1.end_date` | `1.snapshot.reporting_started_at` |
-| `[13.02]` | `前受金総合計（円）：{amount}` | `label` | `0 円` | **Tổng số dư nhận trước của hệ thống:**<br>• Cộng giá gốc khi user mua point/plan (Group D).<br>• Trừ doanh thu quy đổi khi user tiêu point hoặc xoá tài khoản sau 30 ngày.<br>• Khi mua vé chưa sử dụng: Không trừ. | `-` | `1.overall_summary.prepaid_yen.value` |
-| `[13.03]` | `未消費P合計（P）：{amount}` | `label` | `0 P` | **Tổng số Point chưa sử dụng trong hệ thống:**<br>• Cộng khi mua point/plan hoặc đổi từ GOLD.<br>• Trừ khi user sử dụng point hoặc xóa tài khoản sau 30 ngày.<br>• Mua vé chưa sử dụng: Không trừ. | `-` | `1.overall_summary.unconsumed_point.value` |
-| `[13.04]` | `未消費GP合計（GP）：{amount}` | `label` | `0 GP` | **Tổng số Gift Point chưa sử dụng trong hệ thống:**<br>• Cộng khi user nhận GP (gói plan chia theo ngày).<br>• Trừ khi user sử dụng GP hoặc xóa tài khoản sau 30 ngày.<br>• Mua vé chưa sử dụng: Không trừ. | `-` | `1.overall_summary.unconsumed_gift_point.value` |
-| `[13.05]` | `売上合計（円）：{amount}` | `label` | `0 円` | **Tổng doanh thu của hệ thống:**<br>• Công thức = `13.06 + 13.07 + 13.08`.<br>• Chỉ các giao dịch sử dụng Point hoặc tiền Yên thực tế mới tính doanh thu (Giao dịch dùng GP không tính). | `-` | `1.overall_summary.total_revenue.value` |
-| `[13.06]` | `カラオケ配信以外売上（円）：{amount}` | `label` | `0 円` | **Tổng doanh thu phi-Karaoke:**<br>• Doanh thu livestream khi OFF mode karaoke.<br>• 2shot accept khi OFF karaoke.<br>• Gửi hòm kho báu khi OFF karaoke.<br>• Tiêu vé thẩm mỹ/gacha.<br>• Point chưa dùng sau 30 ngày xóa tài khoản. | `-` | `1.overall_summary.non_karaoke_revenue.value` |
-| `[13.07]` | `カラオケ配信売上（円）：{amount}` | `label` | `0 円` | **Tổng doanh thu Karaoke:**<br>• Giao dịch gift/whisper/2shot/hòm kho báu phát sinh khi streamer **bật (ON)** mode karaoke. | `-` | `1.overall_summary.karaoke_revenue.value` |
-| `[13.08]` | `ファミリア売上（円）：{amount}` | `label` | `0 円` | **Tổng doanh thu Familia:**<br>• Đăng ký class và mua backnumber (`giá chủ set x 1.43`).<br>• Yell/donate bằng GP không tính vào doanh thu. | `-` | `1.overall_summary.familia_revenue.value` |
-| `[13.09]` | `課金額合計（円）：{amount}` | `label` | `0 円` | **Tổng tiền nạp vào hệ thống:**<br>• Tổng số tiền người dùng thực trả qua cổng thanh toán (mua point, mua plan, đăng ký class, mua backnumber). | `-` | `1.overall_summary.charged_amount.value` |
-| `[13.10]` | `消費P合計（P）：{amount}` | `label` | `0 P` | **Tổng số Point đã tiêu thụ:**<br>• Tổng Point đã sử dụng trong Group A, B và point tồn của tài khoản bị xoá sau 30 ngày.<br>• Vé chưa dùng không tính. | `-` | `1.overall_summary.consumed_point.value` |
-| `[13.11]` | `消費GP合計（GP）：{amount}` | `label` | `0 GP` | **Tổng số Gift Point đã tiêu thụ:**<br>• Tổng GP đã dùng trong Group A, B, gửi donate (Yell) và tài khoản xóa sau 30 ngày. | `-` | `1.overall_summary.consumed_gift_point.value` |
-| `[13.12]` | `ライバー報酬支払（円）：{amount}` | `label` | `0 円` | **Tổng chi trả thưởng cho Streamer tự do:**<br>• Chỉ tính streamer **không thuộc agency**.<br>• Giao dịch Group A (trừ hòm kho báu & gift gacha): Tính theo rank & tỷ lệ GOLD tại thời điểm phát sinh.<br>• Group C: Class/backnumber tính 70%, donate tính 70%. | `-` | `1.overall_summary.streamer_reward.value` |
-| `[13.13]` | `事務所報酬支払（円）：{amount}` | `label` | `0 円` | **Tổng chi trả thưởng cho Agency:**<br>• Tổng tiền ghi nhận từ các record do Admin tạo thủ công tại màn hình `AD303`. | `-` | `1.overall_summary.agency_reward.value` |
-| `[13.14]` | `ストア手数料支払（円）：{amount}` | `label` | `0 円` | **Tổng phí nền tảng Store:**<br>• Tổng phí thanh toán trả cho GMO, Apple, Google tính theo % trên số tiền thực trả của giao dịch nạp/mua qua store. | `-` | `1.overall_summary.store_fee.value` |
-| `[13.15]` | `カラオケ手数料（円）：{amount}` | `label` | `0 円` | **Tổng phí bản quyền Karaoke:**<br>• Công thức: `(Doanh thu karaoke - Phí store karaoke - Tiền thưởng karaoke) x 30%`. | `-` | `1.overall_summary.karaoke_fee.value` |
-| `[13.16]` | `粗利益（円）：{amount}` | `label` | `0 円` | **Lợi nhuận gộp toàn hệ thống:**<br>• Công thức = `Doanh thu (13.05) - Tổng chi phí (13.14 + 13.15) - Tổng thưởng (13.12 + 13.13)`. | `-` | `1.overall_summary.gross_profit.value` |
+| `[0]` | Sidebar / Inbound | `navigation` | `-` | • Sidebar chung theo Figma `2569-7481` (Nhóm `売上管理`).<br>• **Inbound từ `AE200`:** Click tab `売上 (売上管理_売上へ)` → mở `AS100`, tự động điền `userID` vào Item `[2]` và thực thi search.<br>• Logic tính toán tham chiếu `Input + Công thức doanh thu` (`gid=974356085`). | `1.user_keyword` (nếu từ AE200) | `1.transactions` |
+| `[1]` | `＞売上管理` | `breadcrumb` | `-` | Breadcrumb điều hướng vị trí màn hình `AS100`. | `-` | `-` |
+| `[2]` | PH: `利用者名・ID` | `input(textbox)` | Optional | Tìm theo User thực hiện giao dịch: **search đúng 1 phần** `username` hoặc **search chính xác** `system ID` (CMR02: case-insensitive, hỗ trợ ký tự đặc biệt/emoji, nút X xóa). | `1.user_keyword` | `-` |
+| `[3]` | PH: `ライバー名・ID` | `input(textbox)` | Optional | Tìm theo Streamer: **search đúng 1 phần** `username` hoặc **search chính xác** `system ID`. | `1.streamer_keyword` | `-` |
+| `[4]` | Start Date | `datepicker` | Ngày 1 tháng trước (JST) | Định dạng hiển thị `yyyy/mm/dd`. Chặn chọn ngày ngược `start_date > end_date` ngay trên UI (`CMR38`). | `1.start_date` (`YYYY-MM-DD`, JST) | `-` |
+| `[5]` | End Date | `datepicker` | Ngày cuối tháng trước (JST) | Định dạng `yyyy/mm/dd`, tính đến hết `23:59:59` (JST). Chặn chọn ngày ngược (`CMR38`). Đồng thời điều khiển mốc kết thúc của Khối 13 và Khối 14. | `1.end_date` (`YYYY-MM-DD`, JST) | `-` |
+| `[6]` | `昨日` / `今日` / `今週` / `今月` / `先月` | `button` (5 nút) | Optional | Nút chọn nhanh khoảng ngày: Hôm qua / Hôm nay / Tuần này / Tháng này / Tháng trước. FE tự tính cặp `start_date` & `end_date`. | `1.start_date`, `1.end_date` | `-` |
+| `[7]` | `全てのカテゴリー` | `pulldown` | `全てのカテゴリー` | Lọc phân loại Streamer: `全てのカテゴリー` (bỏ qua) · `Vライバー` (`1`) · `2.5次元V` (`2`). Khi chọn 1 type, các giao dịch không có streamer không hiển thị. | `1.streamer_category` (`1`, `2`) | `-` |
+| `[8]` | `全てのサービス` | `pulldown` | `全てのサービス` | Lọc 19 loại dịch vụ giao dịch (`service_type = 1..19` + All):<br>`1` ウィスパー · `2` ギフト · `3` ギフトガチャ · `4` 期間限定ガチャチケット消費 · `5` ノーマルガチャチケット消費 · `6` 2ショットチケット消費 · `7` 宝箱 · `8` エステチケット消費 · `9` クラス参加 · `10` バックナンバー購入 · `11` エール · `12` ポイント購入 · `13` マンスリーパス · `14` シルバープラン · `15` ゴールドプラン · `16` プラチナプラン · `17` ロイヤルプラン · `18` 退会放棄 · `19` 事務所報酬.<br>**Điều khiển phụ thuộc Item `[9]` và `[10]`.** | `1.service_type` (`1..19`) | `-` |
+| `[9]` | `全ての配信状態` | `pulldown` | `全ての配信状態` | Lọc loại phòng Live: `全ての配信状態` (All) · `通常` (`1`) · `ファミリア限定` (`2`) · `2ショット` (`3`).<br>• **Disable** nếu Item `[8]` chọn loại giao dịch **non-livestream** (Group B, C, D, E).<br>• Khi chọn 1 type, giao dịch không có cột stream type sẽ bị ẩn. | `1.stream_type` (`1`, `2`, `3`) | `-` |
+| `[10]` | `GP/P` | `pulldown` | `GP/P` | Lọc loại tiền tệ: `GP/P` (All) · `GP` (`1`) · `P` (`2`).<br>• Danh sách option **thay đổi động theo Item `[8]`**:<br>  - `P + GP`: All, `1, 2, 3, 4, 6, 7, 18`<br>  - Chỉ `P`: `5` (ノーマルガチャチケット消費), `8` (エステチケット消費)<br>  - Chỉ `GP`: `11` (エール)<br>  - **Disable**: `9, 10, 12, 13, 14, 15, 16, 17, 19`<br>• Nếu đang chọn `GP` mà đổi Item `[8]` sang loại chỉ có `P` → tự động chuyển Item `[10]` sang `P`. | `1.currency_type` (`1`, `2`) | `-` |
+| `[11]` | `検索` | `button` | `-` | Thực thi tìm kiếm (API 1) với toàn bộ filter hiện tại, reset `page = 1`, **bỏ `snapshot_token`** để lấy snapshot mới. (CMR15: loading + chống double click). | All filters, `page=1` | `overall_summary`, `period_summary`, `transactions`, `snapshot` |
+| `[12]` | `クリア` | `button` | `-` | Reset toàn bộ bộ lọc về giá trị mặc định (Start/End = tháng trước, các pulldown = All, text = rỗng), `page = 1`, bỏ `snapshot_token`, gọi lại API 1. | Reset filters, `page=1` | `overall_summary`, `period_summary`, `transactions` |
 
 ---
 
-#### B. Khối 14: Thống Kê Trong Khoảng Điều Kiện Lọc (Start Date ~ End Date)
-> *Đặc thù nghiệp vụ:* Khối 14 chỉ đo lường lưu lượng phát sinh trong kỳ lọc (Flow metrics). Do đó, **không có** 3 chỉ số tồn tích lũy (`前受金総合計`, `未消費P合計`, `未消費GP合計`).
+#### B. Nhóm 2: Khối KPI Tích Lũy Toàn Hệ Thống — Overall Summary (`[13.01]` ~ `[13.16]`)
 
-| No. | Tên Thẻ / Label (Value JP) | Loại UI | Giá Trị Mặc Định | Ràng Buộc & Điều Kiện Hiển Thị (Details) | Mapping Request Data | Mapping Response Data |
-| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[14.01]` | `条件内期間：{yyyy/mm/dd} 〜 {yyyy/mm/dd}` | `label` | `{Start Date} 〜 {End Date}` | • Hiển thị khoảng thời gian lọc đã chọn.<br>• Biến `{yyyy/mm/dd}` lấy từ `start_date` (Item `[4]`) và `end_date` (Item `[5]`).<br>• Dữ liệu các thẻ 14.02 ~ 14.13 chỉ tính theo khoảng này, **hoàn toàn không bị ảnh hưởng** bởi bộ lọc đối tượng (Item 2, 3, 7~10). | `1.start_date`<br>`1.end_date` | `-` |
-| `[14.02]` | `売上合計（円）：{amount}` | `label` | `0 円` | **Doanh thu hệ thống trong kỳ:** Bằng `14.03 + 14.04 + 14.05` phát sinh trong khoảng thời gian điều kiện. | `-` | `1.period_summary.total_revenue.value` |
-| `[14.03]` | `カラオケ配信以外売上（円）：{amount}` | `label` | `0 円` | **Doanh thu phi-Karaoke trong kỳ:** Giao dịch livestream non-karaoke, vé thẩm mỹ/gacha và tài khoản xóa sau 30 ngày rơi vào khoảng điều kiện. | `-` | `1.period_summary.non_karaoke_revenue.value` |
-| `[14.04]` | `カラオケ配信売上（円）：{amount}` | `label` | `0 円` | **Doanh thu Karaoke trong kỳ:** Giao dịch livestream bật mode karaoke kết thúc trong khoảng điều kiện. | `-` | `1.period_summary.karaoke_revenue.value` |
-| `[14.05]` | `ファミリア売上（円）：{amount}` | `label` | `0 円` | **Doanh thu Familia trong kỳ:** Giao dịch đăng ký class/mua backnumber phát sinh trong khoảng điều kiện. | `-` | `1.period_summary.familia_revenue.value` |
-| `[14.06]` | `課金額合計（円）：{amount}` | `label` | `0 円` | **Tổng tiền nạp trong kỳ:** Tổng tiền user thực trả qua cổng thanh toán trong khoảng điều kiện. | `-` | `1.period_summary.charged_amount.value` |
-| `[14.07]` | `消費P合計（P）：{amount}` | `label` | `0 P` | **Tổng Point tiêu thụ trong kỳ:** Tổng số Point đã tiêu dùng trong khoảng điều kiện. | `-` | `1.period_summary.consumed_point.value` |
-| `[14.08]` | `消費GP合計（GP）：{amount}` | `label` | `0 GP` | **Tổng Gift Point tiêu thụ trong kỳ:** Tổng số GP đã sử dụng (bao gồm Donate Yell) trong khoảng điều kiện. | `-` | `1.period_summary.consumed_gift_point.value` |
-| `[14.09]` | `ライバー報酬支払（円）：{amount}` | `label` | `0 円` | **Tiền thưởng Streamer tự do trong kỳ:** Tổng thưởng trả cho streamer không thuộc agency trong khoảng điều kiện. | `-` | `1.period_summary.streamer_reward.value` |
-| `[14.10]` | `事務所報酬支払（円）：{amount}` | `label` | `0 円` | **Tiền thưởng Agency trong kỳ:** Các khoản thưởng agency có ngày hiệu lực/chốt sổ rơi vào khoảng điều kiện. | `-` | `1.period_summary.agency_reward.value` |
-| `[14.11]` | `ストア手数料支払（円）：{amount}` | `label` | `0 円` | **Phí store nền tảng trong kỳ:** Tổng phí trả cho GMO/Apple/Google phát sinh trong khoảng điều kiện. | `-` | `1.period_summary.store_fee.value` |
-| `[14.12]` | `カラオケ手数料（円）：{amount}` | `label` | `0 円` | **Phí bản quyền Karaoke trong kỳ:** Phí karaoke tính toán trên doanh thu karaoke của kỳ lọc theo công thức 30%. | `-` | `1.period_summary.karaoke_fee.value` |
-| `[14.13]` | `粗利益（円）：{amount}` | `label` | `0 円` | **Lợi nhuận gộp trong kỳ:** Bằng `14.02 - (14.11 + 14.12) - (14.09 + 14.10)` trong kỳ lọc. | `-` | `1.period_summary.gross_profit.value` |
+> **Quy tắc cô lập bộ lọc:** Toàn bộ `[13.02]~[13.16]` tính từ lúc Release hệ thống đến hết `23:59:59` của `End Date` (`[5]`), **KHÔNG bị ảnh hưởng** bởi `Start Date` (`[4]`) và các bộ lọc `[2], [3], [7]~[10]`.
+
+| No. | Label (Value JP) | Loại UI | Nội dung Nghiệp vụ & Mapping Response (`1.overall_summary.*`) |
+| :---: | :--- | :--- | :--- |
+| `[13.01]` | `集計期間：リリース 〜 {yyyy/mm/dd}` | `label` | `{yyyy/mm/dd}` lấy theo Item `[5]` (`end_date`). Response tham chiếu mốc đầu: `snapshot.reporting_started_at`. |
+| `[13.02]` | `前受金総合計（円）：{amount}` | `label` | Tổng số dư nhận trước hệ thống (`prepaid_yen.value`): `+` giá gốc mua point/plan (Group D), `-` doanh thu quy đổi khi tiêu P hoặc xóa tài khoản sau 30 ngày. Mua vé chưa tiêu không trừ. |
+| `[13.03]` | `未消費P合計（P）：{amount}` | `label` | Tổng P chưa tiêu (`unconsumed_point.value`): `+` mua P/plan & đổi GOLD→P, `-` khi tiêu P hoặc xóa tài khoản sau 30 ngày. |
+| `[13.04]` | `未消費GP合計（GP）：{amount}` | `label` | Tổng GP chưa tiêu (`unconsumed_gift_point.value`): `+` tại thời điểm user nhận GP (kể cả plan phát theo ngày), `-` khi tiêu GP hoặc xóa tài khoản sau 30 ngày. |
+| `[13.05]` | `売上合計（円）：{amount}` | `label` | Tổng doanh thu (`total_revenue.value`) = `13.06 + 13.07 + 13.08`. Chỉ tính giao dịch dùng P / tiền Yên thực (GP không tính doanh thu). |
+| `[13.06]` | `カラオケ配信以外売上（円）：{amount}` | `label` | Doanh thu phi-Karaoke (`non_karaoke_revenue.value`): Live OFF karaoke, vé thẩm mỹ/gacha, P/G tồn sau 30 ngày xóa tài khoản. |
+| `[13.07]` | `カラオケ配信売上（円）：{amount}` | `label` | Doanh thu Karaoke (`karaoke_revenue.value`): Gift/Whisper/2shot (accept lúc ON)/Hòm kho báu (gửi lúc ON, không phải countdown) phát sinh khi bật mode Karaoke. |
+| `[13.08]` | `ファミリア売上（円）：{amount}` | `label` | Doanh thu Familia (`familia_revenue.value`): Đăng ký Class + Mua Backnumber (`giá chủ set × 1.43`). Yell/Donate (GP) không tính. |
+| `[13.09]` | `課金額合計（円）：{amount}` | `label` | Tổng tiền nạp (`charged_amount.value`): Số tiền user thực trả qua cổng thanh toán (mua point, plan, class, backnumber). |
+| `[13.10]` | `消費P合計（P）：{amount}` | `label` | Tổng P đã tiêu (`consumed_point.value`): Group A, B + `退会放棄` sau 30 ngày (vé chưa dùng không cộng). |
+| `[13.11]` | `消費GP合計（GP）：{amount}` | `label` | Tổng GP đã tiêu (`consumed_gift_point.value`): Group A, B + Yell/Donate + `退会放棄` sau 30 ngày. |
+| `[13.12]` | `ライバー報酬支払（円）：{amount}` | `label` | Thưởng trả Streamer tự do (`streamer_reward.value`): Chỉ tính streamer **không thuộc agency** (Group A trừ Hòm kho báu & Gift Gacha; Group C gồm Class/Backnumber/Yell 70%). |
+| `[13.13]` | `事務所報酬支払（円）：{amount}` | `label` | Thưởng trả Agency (`agency_reward.value`): Tổng các bản ghi admin nhập tay ở `AD303`. |
+| `[13.14]` | `ストア手数料支払（円）：{amount}` | `label` | Tổng phí Store (`store_fee.value`): Phí thanh toán GMO / Apple / Google tính trên giao dịch qua Store. |
+| `[13.15]` | `カラオケ手数料（円）：{amount}` | `label` | Phí bản quyền Karaoke (`karaoke_fee.value`): `(Doanh thu karaoke - Phí store phần karaoke - Thưởng phần karaoke) × 30%`. |
+| `[13.16]` | `粗利益（円）：{amount}` | `label` | Lợi nhuận gộp (`gross_profit.value`): `13.05 - (13.14 + 13.15) - (13.12 + 13.13)`. |
 
 ---
 
-### 2. Pass 2 - Quét Toàn Bộ Logic & Text KHÔNG CÓ `[No.]` (Chống Bỏ Sót Logic Ẩn)
+#### C. Nhóm 3: Khối KPI Trong Kỳ Lọc — Period Summary (`[14.01]` ~ `[14.13]`)
 
-| Mã Định Danh | Tên Thành Phần / Khối Logic | Phân Loại | Chi Tiết Quy Tắc Kỹ Thuật & Nghiệp Vụ |
+> **Quy tắc cô lập bộ lọc:** Toàn bộ `[14.02]~[14.13]` tính trong dải `[Start Date, End Date]` (`[4]` & `[5]`), **KHÔNG bị ảnh hưởng** bởi bộ lọc `[2], [3], [7]~[10]`. Không có 3 chỉ số tồn quỹ (`前受金`, `未消費P`, `未消費GP`).
+
+| No. | Label (Value JP) | Mapping Response (`1.period_summary.*`) |
+| :---: | :--- | :--- |
+| `[14.01]` | `条件内期間：{yyyy/mm/dd} 〜 {yyyy/mm/dd}` | Lấy theo `start_date` (`[4]`) và `end_date` (`[5]`). |
+| `[14.02]` | `売上合計（円）：{amount}` | `period_summary.total_revenue.value` (= `14.03 + 14.04 + 14.05`) |
+| `[14.03]` | `カラオケ配信以外売上（円）：{amount}` | `period_summary.non_karaoke_revenue.value` |
+| `[14.04]` | `カラオケ配信売上（円）：{amount}` | `period_summary.karaoke_revenue.value` |
+| `[14.05]` | `ファミリア売上（円）：{amount}` | `period_summary.familia_revenue.value` |
+| `[14.06]` | `課金額合計（円）：{amount}` | `period_summary.charged_amount.value` |
+| `[14.07]` | `消費P合計（P）：{amount}` | `period_summary.consumed_point.value` |
+| `[14.08]` | `消費GP合計（GP）：{amount}` | `period_summary.consumed_gift_point.value` |
+| `[14.09]` | `ライバー報酬支払（円）：{amount}` | `period_summary.streamer_reward.value` |
+| `[14.10]` | `事務所報酬支払（円）：{amount}` | `period_summary.agency_reward.value` |
+| `[14.11]` | `ストア手数料支払（円）：{amount}` | `period_summary.store_fee.value` |
+| `[14.12]` | `カラオケ手数料（円）：{amount}` | `period_summary.karaoke_fee.value` |
+| `[14.13]` | `粗利益（円）：{amount}` | `period_summary.gross_profit.value` |
+
+---
+
+#### D. Nhóm 4: Bảng Chi Tiết Giao Dịch `各取引の詳細` (`[15]` ~ `[36]`, gồm 21 cột)
+
+| No. | Label (Value JP) | Loại UI | Quy tắc Hiển thị, Điều hướng & Sort | Mapping API 1 (`1.transactions.data[]`) |
+| :---: | :--- | :--- | :--- | :--- |
+| `[15]` | `まとめストア手数料変更` | `button` | Click mở modal **`AS101`** (gọi API 4 tải giao dịch qua store theo filter mặc định). | Request API 4: `start_date`, `end_date`, `page`, `items_per_page` |
+| `[16]` | `開始日時` | `label` (Sortable) | • Live: thời điểm bắt đầu live.<br>• Non-live & Familia: thời điểm phát sinh giao dịch.<br>• Agency (`AD303`): hiển thị `yyyy/mm` (sort key nội bộ `yyyy/mm/99 00:00`).<br>• **Sort mặc định:** `desc` (mới → cũ). Dùng làm mốc lọc date filter cho bảng. | `started_at` (`sort_by=started_at`, `sort_order=desc`) |
+| `[17]` | `終了日時` | `label` (Sortable) | • Live: thời điểm kết thúc live.<br>• Non-live & Familia: hiển thị `"ー"`.<br>• **Sort:** `asc` (cũ → mới) / `desc` (mới → cũ). *(Đã phát hiện bug `[AS100-355]` không đảo chiều khi `ended_at = null`)*. | `ended_at` (`sort_by=ended_at`, `sort_order=asc\|desc`) |
+| `[18]` | `利用者` | `label` (Link) | `{username} ({userID})`. Click điều hướng tới **`AE200`** của user tương ứng. Giao dịch thưởng agency: `"ー"`. | `dimensions.payer_id`, `payer_name` |
+| `[19]` | `消費前の前受金（円）` | `label` | Số dư nhận trước của user **ngay trước giao dịch**. Thưởng agency: `"ー"`. | `prepaid_before` |
+| `[20]` | `消費前の所持P（P）` | `label` | Tổng P user sở hữu **ngay trước giao dịch** (gồm P trong ví + P đã đổi vé chưa dùng). Thưởng agency: `"ー"`. | `point_before` |
+| `[21]` | `ライバー` | `label` (Link) | `{username} ({userID})` cho giao dịch Live & Familia; click đi tới **`AE200`**. Non-live: `"ー"`. | `dimensions.streamer_id`, `streamer_name` |
+| `[22]` | `報酬率（ランク）` | `label` | • Streamer tự do nhận thưởng: `{rate}% ({rank})` (VD `60% (S0)`).<br>• Streamer thuộc agency: `ー ({rank})` (VD `ー (S0)`).<br>• Thưởng agency: hiển thị tỷ lệ thưởng admin nhập ở `AD303`.<br>• Giao dịch khác: `"ー"`. *(Đã verify fix bug `SURREALDOLLS-14776` thiếu dấu `%`)*. | `rank_id`, `rank_name`, `reward_rate` |
+| `[23]` | `事務所` | `label` | Snapshot **tại thời điểm phát sinh giao dịch**: Streamer tự do → `なし`; Streamer thuộc agency hoặc thưởng agency → `{agency_name} ({agencyID})`; Không có streamer → `"ー"`. | `dimensions.agency_id`, `agency_name` |
+| `[24]` | `カテゴリー` | `label` | Loại streamer tại thời điểm giao dịch (`Vライバー` / `2.5次元V`). Không có streamer: `"ー"`. | `dimensions.streamer_category` |
+| `[25]` | `配信状態` | `label` | Loại livestream (`通常` / `2ショット` / `ファミリア限定`). Non-live: `"ー"`. | `dimensions.stream_type` |
+| `[26]` | `サービス` | `label` | Tên loại dịch vụ giao dịch (tương ứng 19 giá trị ở `[8]`). | `service_type` |
+| `[27]` | `元ソース` | `label` (Link) | Live: hiển thị `stream ID`, click điều hướng sang **`AG500`** xem archive. Non-live: `"ー"`. | `dimensions.stream_id` |
+| `[28]` | `支払方法` | `label` | Giao dịch qua store (mua point, plan, class, backnumber): `GMO` / `Apple` / `Google`. Giao dịch khác: `"ー"`. | `provider` |
+| `[29]` | `振込日` | `label` | `CR15/10/2026`: Giao dịch thưởng agency hiển thị **thời gian admin nhập ở AD303** *(⚠️ Spec còn sót dòng cũ ghi "thời gian record được tạo `yyyy/mm/dd`" — xem Q10)*. Giao dịch khác: `"ー"`. | `agency_paid_at` |
+| `[30]` | `GP/P` | `label` | `{amount} P` hoặc `{amount} GP`. Giao dịch không dùng P/GP hoặc thưởng agency: `"ー"`. | `currency_type`, `measures.consumed_point`, `measures.consumed_gift_point` |
+| `[31]` | `カラオケ配信以外売上` | `label` | Số Yên doanh thu thường. Không thuộc nhóm này: `"ー"`. | `measures.non_karaoke_revenue` |
+| `[32]` | `カラオケ配信売上` | `label` | Số Yên doanh thu karaoke. Không thuộc nhóm này: `"ー"`. | `measures.karaoke_revenue` |
+| `[33]` | `ファミリア売上` | `label` | Số Yên doanh thu familia. Không thuộc nhóm này: `"ー"`. | `measures.familia_revenue` |
+| `[34]` | `GOLD（G）` | `label` | Streamer tự do: `GOLD thực nhận = GOLD quy đổi từ P/GP × tỷ lệ GOLD` (Familia không bị ảnh hưởng bởi tỷ lệ GOLD theo rank, áp dụng cố định 70%). Streamer thuộc agency / giao dịch không thưởng: `"ー"`. | `gold` |
+| `[35]` | `報酬支払（円）` | `label` | Streamer tự do: Yên quy đổi từ GOLD thực nhận. Thưởng agency: số tiền admin nhập ở `AD303`. Streamer thuộc agency / giao dịch khác: `"ー"`. | `measures.streamer_reward`, `measures.agency_reward` |
+| `[36]` | `ストア手数料` | `label` | Giao dịch qua store (`GMO`/`Google`/`Apple`): phí store tính theo `[37]~[39]` (hoặc giá trị override ở `AS101`). Khác: `"ー"`. *(Đã phát hiện bug `[AS100-354]` trả `null` do `MISSING_PAYMENT_RECEIPT`)*. | `measures.store_fee` |
+
+---
+
+#### E. Nhóm 5: Cấu hình Tỷ lệ % Phí Store (`[37]` ~ `[39]`)
+
+| No. | Platform | Components | Required / Default | Quy tắc Validate & Nghiệp vụ | Request / Response |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| `[37]` | `APPLE` | Label `APPLE` + `input(textbox)` + `%` + Button `変更` | **YES** · Default: `10` | • Chỉ nhập số nguyên hoặc số thập phân (`0–100`, tối đa **6 chữ số thập phân**).<br>• Trống → **`CMMSG29`** · `< 0` → **`CMMSG41`** · `> 100` → **`CMMSG42`** · Thành công → **`CMMSG13`**.<br>• Áp dụng **forward-only** cho các giao dịch phát sinh **từ sau thời điểm lưu** (không sửa ngược quá khứ). | GET API 2: `rates.APPLE`<br>PUT API 3: `platform=APPLE`, `rate` → `updated_count`, `version` |
+| `[38]` | `GOOGLE` | Label `GOOGLE` + `input(textbox)` + `%` + Button `変更` | **YES** · Default: `10` | Giống `[37]` áp dụng cho nền tảng `GOOGLE`. | GET API 2: `rates.GOOGLE`<br>PUT API 3: `platform=GOOGLE`, `rate` |
+| `[39]` | `GMO` | Label `GMO` + `input(textbox)` + `%` + Button `変更` | **YES** · Default: `10` | Giống `[37]` áp dụng cho cổng `GMO`. | GET API 2: `rates.GMO`<br>PUT API 3: `platform=GMO`, `rate` |
+
+---
+
+#### F. Nhóm 6: Modal `AS101` — Cập nhật Hàng loạt % Phí Store (`[40]` ~ `[48]`, Figma `2569-7735`)
+
+| No. | Label (Value JP) | Loại UI | Default / Required | Quy tắc Hiển thị & Nghiệp vụ | Request / Response |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| `[40]` | `期間` (Start) | `label` + `timepicker` | Ngày 1 tháng trước `00:00:00` (JST) | Chọn ngày + giờ phút giây (`yyyy/mm/dd hh:mm:ss`). | `4.start_date` (ISO datetime `+09:00`) |
+| `[41]` | End DateTime | `timepicker` | Ngày cuối tháng trước `23:59:59` (JST) | Chọn ngày + giờ phút giây (`yyyy/mm/dd hh:mm:ss`). | `4.end_date` (ISO datetime `+09:00`) |
+| `[42]` | `全ての支払方法` | `pulldown` | `全ての支払方法` | Lọc phương thức thanh toán qua Store: `全ての支払方法` (All) · `APPLE` · `GOOGLE` · `GMO`. | `4.platform` (bỏ qua khi All) |
+| `[43]` | `検索` | `button` | `-` | Tìm kiếm giao dịch Store trong `AS101` (API 4), `page = 1`, bỏ `snapshot_token`. | `4.start_date`, `4.end_date`, `4.platform`, `page=1` |
+| `[44]` | `クリア` | `button` | `-` | Reset điều kiện lọc trong `AS101`, `page = 1`, bỏ `snapshot_token`, gọi API 4. | Reset filters API 4 |
+| `[45]` | Select All / Row Checkbox | `checkbox` | Unchecked | • **Checkbox cha (Select All):** Check → chọn **toàn bộ kết quả search** (cross-page: `all_matching=true` + `excluded_row_keys[]` + `snapshot_token`); Uncheck → bỏ chọn tất cả.<br>• **Auto-sync trạng thái:** Tất cả con check → Cha Check; Tất cả con uncheck → Cha Uncheck; **Một phần con check → Cha Uncheck**.<br>• **Checkbox con:** chọn từng giao dịch (`row_keys[]` lấy từ `transactions.data[].key`). | `5.row_keys[]` hoặc `5.all_matching=true` + `5.excluded_row_keys[]`, `5.filters`, `5.snapshot_token` |
+| `[46]` | Bảng giao dịch Store | `table` | 10 rows/page | • Chỉ hiển thị giao dịch thanh toán qua Store: mua point, plan, backnumber, đăng ký class.<br>• Cột thời gian bắt buộc hiển thị đầy đủ **giờ phút giây** (`yyyy/mm/dd hh:mm:ss`). | `4.transactions.data[]`, `total_count`, `page`, `items_per_page`, `has_more`, `4.snapshot.token` |
+| `[47]` | Input `%` + Button `変更` | `input(textbox)` + `button` | **YES** · Default: `10` | • Validate giống `[37]~[39]`: `0–100`, tối đa 6 số lẻ; Trống → **`CMMSG29`** · `< 0` → **`CMMSG41`** · `> 100` → **`CMMSG42`**.<br>• Chưa chọn giao dịch nào mà bấm `変更` → báo **`MSG247`** (`取引を選択してください。`).<br>• Thành công → báo **`CMMSG13`**, chỉ cập nhật các giao dịch được chọn (**KHÔNG ảnh hưởng** giá trị cấu hình ở `[37]~[39]`), đóng modal, gọi lại **API 1 & API 4** (bỏ token cũ) để cập nhật lại toàn bộ KPI & bảng doanh thu. | PUT API 5: `rate`, `snapshot_token`, `filters`, `row_keys[]` / `all_matching` + `excluded_row_keys[]` → `updated_count`, `version` |
+| `[48]` | `キャンセル` | `button` | `-` | Hủy thao tác và đóng modal `AS101`, quay về `AS100` không làm thay đổi dữ liệu. | `-` |
+
+---
+
+### 2. Pass 2 — Logic Ẩn, Thành Phần Không Có `[No.]` & Bộ Ba Sheet Dùng Chung (`CommonSpec`, `Common MSG`, `MSG`)
+
+| Mã Định Danh | Thành Phần / Khối Logic | Phân Loại | Quy Tắc Kỹ Thuật & Nghiệp Vụ Chuẩn Hóa |
 | :--- | :--- | :--- | :--- |
-| **`[0] Screen Access & Lifecycle`** | Khởi tạo trang & Tải dữ liệu ban đầu | System Flow | • Màn hình tải ban đầu tự động thiết lập `Start Date` = Ngày 01 tháng trước (JST) và `End Date` = Ngày cuối tháng trước `23:59:59` (JST).<br>• Gọi API 1 `GET /sales-dashboard` với `page=1`, tải đồng thời dữ liệu khối `overall_summary` (13), `period_summary` (14) và bảng giao dịch.<br>• Khi F5 reload trang: Giữ nguyên khoảng ngày đã chọn và phân trang hiện tại. |
-| **`[Common-Filter-Independence]`** | Quy tắc độc lập của các khối KPI Overview | Business Rules | • **Nguyên tắc vàng:** Cả khối 13 và khối 14 **KHÔNG BỊ ẢNH HƯỞNG** bởi các bộ lọc chi tiết ở thanh tìm kiếm (Item `[2]` User, Item `[3]` Streamer, Item `[7]` Category streamer, Item `[8]` Service Type, Item `[9]` Stream Type, Item `[10]` Currency Type).<br>• Khối 13 **chỉ phụ thuộc** vào `End Date` (Item `[5]`).<br>• Khối 14 **chỉ phụ thuộc** vào cặp `Start Date` và `End Date` (Item `[4]` & `[5]`).<br>• Nhập text tìm kiếm user/streamer hoặc chọn loại dịch vụ thì số liệu trên các thẻ 13 và 14 **vẫn giữ nguyên**, chỉ có bảng chi tiết `各取引の詳細` bên dưới thay đổi. |
-| **`[Common-Batch] Business Rules`** | Cơ chế cập nhật dữ liệu qua Batch Job | System Architecture | • Số liệu doanh thu không tính toán trực tiếp real-time từng giây để tránh quá tải DB, mà được tính toán và lưu snapshot qua **Batch Worker chạy định kỳ 15 phút/lần**.<br>• Doanh thu của các buổi livestream chỉ được ghi nhận vào hệ thống **sau khi buổi livestream đã kết thúc hoàn toàn** (Livestream đang diễn ra chưa được kết toán vào 13 và 14). |
-| **`[Header-Batch-Timestamp]`** | Nhãn thời gian cập nhật Batch lần cuối | UI Display | • Theo yêu cầu bổ sung **CR 03/11/2026**: Phía trên khu vực KPI hiển thị nhãn thời gian batch hoàn thành gần nhất theo định dạng chuẩn: `(yyyy/mm/dd hh:mm:ss)`. |
-| **`[Common-Timezone]`** | Chuẩn hóa Múi giờ Hệ thống | System Rules | • Toàn bộ mốc thời gian lọc, thời điểm chốt sổ, thời gian batch và ngày hiển thị `{yyyy/mm/dd}` đều tuân thủ múi giờ chuẩn Nhật Bản **JST (UTC+9)**. |
-| **`[Data-Formatting]`** | Quy chuẩn hiển thị số liệu tiền tệ / điểm | UI Display | • Áp dụng **CMR03**: Toàn bộ biến `{amount}` trên các thẻ phải được định dạng có dấu phẩy phân cách hàng nghìn (ví dụ: `1,000,000`).<br>• Hiển thị đúng đơn vị đi kèm: `（円）` cho tiền Yên, `（P）` cho Point, `（GP）` cho Gift Point. |
-| **`[Empty State]`** | Trạng thái hệ thống mới / Chưa có phát sinh | UI Display | • Khi hệ thống mới chạy chưa có giao dịch nào thỏa mãn mốc thời gian: Các thẻ tiền tệ hiển thị `0 円`, các thẻ điểm hiển thị `0 P`, `0 GP`, tuyệt đối không để trống hoặc hiển thị `null`/`NaN`. |
-| **`[Error Handling]`** | Xử lý sự cố mạng & máy chủ | Feedback | • Mất kết nối mạng: Báo lỗi **`CMMSG8`** (`ネットワークエラー。接続を確認してください。`).<br>• Lỗi máy chủ 500: Báo lỗi **`CMMSG1`** (`予期しないサーバーエラーが発生しました。`).<br>• Hết hạn phiên đăng nhập: Điều hướng về màn hình đăng nhập Admin. |
+| **`[0] Screen Access & Snapshot`** | Khởi tạo, F5 & `snapshot_token` | Lifecycle | • Vào từ Sidebar: gọi đồng thời **API 1** (`GET /sales-dashboard`, default tháng trước JST, `page=1`) và **API 2** (`GET /sales-dashboard/store-fees`).<br>• Vào từ `AE200` (tab `売上`): auto-fill `userID` vào `[2]` và tìm kiếm ngay.<br>• **Snapshot Consistency:** Khi chuyển trang (`page=2..N`) hoặc nhấn `CSV出力`, bắt buộc truyền kèm `snapshot_token` từ lần search gần nhất để tránh lệch dòng khi batch 15p vừa chạy; khi bấm `検索` / `クリア` hoặc cập nhật xong ở `AS101`, bắt buộc **bỏ `snapshot_token`** để lấy snapshot mới. |
+| **`[Header-Batch]`** | Nhãn thời gian chạy Batch (`CR03/11/2026`) | UI Display | • Hiển thị thời gian hoàn thành batch cập nhật doanh thu gần nhất theo định dạng `(yyyy/mm/dd hh:mm:ss)` (JST).<br>• Chu kỳ chạy batch: **15 phút/lần**. Giao dịch trong livestream chỉ được tổng kết sau khi livestream đã kết thúc. |
+| **`[-] 各取引の詳細`** | Quy tắc Bảng & Phân trang (`CMR23`, `CMR03`) | Table / Paging | • Phân trang **10 dòng/trang** (`items_per_page` default `10`, max `100`).<br>• Hành vi phân trang tuân thủ `CMR23`: `<<前` disable ở trang 1, `次>>` disable ở trang cuối; 1–7 trang hiện đủ số trang, `> 7` trang hiện `1..5 ... last` (click `...` nhập số trang).<br>• Không có kết quả → hiển thị **`CMMSG47`**: `一致する検索結果はありません。`. |
+| **`[-] CSV出力`** | Xuất file CSV toàn bộ kết quả lọc | Export | • Gọi **API 6** (`GET /sales-dashboard/export.csv`) kèm **`snapshot_token` (bắt buộc)** và toàn bộ bộ lọc giống API 1.<br>• Xuất toàn bộ các dòng khớp điều kiện (không giới hạn trang hiện tại), đủ **21 cột tiếng Nhật** khớp 1:1 với bảng UI (đã xác nhận qua `SURREALDOLLS-13433`).<br>• ⚠️ Spec ghi tên file `{startdate}-{endate}.csv` nhưng cột Response ghi `sales.csv` (xem **Q9**). |
+| **`[Common-CMR]`** | Quy chuẩn CommonSpec áp dụng | Common Rules | `CMR02` (Search box partial/case-insensitive/nút X/Enter) · `CMR03` (Label tĩnh, format số phẩy hàng nghìn) · `CMR04` (Numeric input blocking) · `CMR08/CMR13` (Single dropdown) · `CMR14/CMR14A` (Date/Timepicker `yyyy/mm/dd hh:mm`) · `CMR15` (Submit button loading & debounce) · `CMR23` (Pagination) · `CMR38` (Date range chặn ngày ngược) · `CMR48` (Text overflow `...`). |
+| **`[Common-MSG]`** | Danh mục mã thông báo chuẩn | Feedback | • **`CMMSG1`:** `予期しないサーバーエラーが発生しました。` (500)<br>• **`CMMSG8`:** `ネットワークエラー。接続を確認してください。` (Mất mạng)<br>• **`CMMSG10`:** `セッションの有効期限が切れました。再度ログインしてください。` (Hết phiên)<br>• **`CMMSG13`:** `正常に更新されました。` (Cập nhật phí store / AS101 thành công)<br>• **`CMMSG29`:** `{Field}は空欄にできません。` (Để trống ô phí store)<br>• **`CMMSG41`:** `{Field}は{min}以上の値を入力してください。` (`< 0`)<br>• **`CMMSG42`:** `{Field}は{max}以下の値を入力してください。` (`> 100`)<br>• **`CMMSG47`:** `一致する検索結果はありません。` (Bảng không có kết quả)<br>• **`MSG247`:** `取引を選択してください。` (Bấm `変更` ở `AS101` khi chưa chọn dòng nào) |
 
 ---
 
-## II. ĐỐI CHIẾU THIẾT KẾ 1:1 (DESIGN EXTRACTION & CROSS-CHECK)
+## II. ĐỐI CHIẾU THIẾT KẾ & BẢNG SỰ KIỆN MÀN HÌNH (DESIGN & SCREEN EVENTS CROSS-CHECK)
 
-- **Figma URL:** [Admin Layout - Spec PDF (Node 10210-13756)](https://www.figma.com/design/r5RjkwIfMhChaq83OsBkf8/Admin-Layout---Spec-PDF?node-id=10210-13756&t=RGRYEMvEhz0TzLfo-0)
-- **Frontend Standalone:** [Standalone Drive Preview](https://drive.google.com/file/d/1Pfd1-UajcCWGYJWzj8NNtbQAcwosoDDq/view?usp=drive_link)
-- **Phương pháp đối chiếu:** So khớp chặt chẽ từng ký tự (Strict Text Matching) giữa nhãn trong Spec và bản vẽ Figma.
+### 1. Đối chiếu Thiết kế 1:1 (Spec vs Figma / Live CSV)
 
-| Mục No. | Chuỗi Ký Tự Trong Spec | Chuỗi Ký Tự Trên Figma / Prototype | Đánh Giá Khớp Nối | Ghi Chú Chi Tiết & Bất Thường |
-| :---: | :--- | :--- | :---: | :--- |
-| `[Header]` | `CR03/11/2026: (yyyy/mm/dd hh:mm:ss)` | `(yyyy/mm/dd hh:mm:ss)` | `[Matched]` | Hiển thị chữ màu xám nhạt (Muted text) nằm góc trên bên phải khối Overview. |
-| `[13.01]` | `集計期間：リリース 〜 {yyyy/mm/dd}` | `集計期間：リリース 〜 2026/09/30` | `[Matched]` | Chữ "リリース" giữ nguyên text tĩnh, ngày kết thúc render động từ datepicker Item 5. |
-| `[13.02]` | `前受金総合計（円）：{amount}` | `前受金総合計（円）：1,234,567` | `[Matched]` | Số tiền căn lề phải, font số tabular có dấu phẩy ngăn cách hàng nghìn. |
-| `[13.03]` | `未消費P合計（P）：{amount}` | `未消費P合計（P）：500,000` | `[Matched]` | Thẻ thể hiện công nợ Point đang lưu hành. |
-| `[13.04]` | `未消費GP合計（GP）：{amount}` | `未消費GP合計（GP）：200,000` | `[Matched]` | Thẻ thể hiện công nợ Gift Point đang lưu hành. |
-| `[13.05]` | `売上合計（円）：{amount}` | `売上合計（円）：10,000,000` | `[Matched]` | Thẻ KPI nổi bật (Primary Highlight). |
-| `[13.06]` | `カラオケ配信以外売上（円）：{amount}` | `カラオケ配信以外売上（円）：6,000,000` | `[Matched]` | Doanh thu Livestream thường + non-live. |
-| `[13.07]` | `カラオケ配信売上（円）：{amount}` | `カラオケ配信売上（円）：3,000,000` | `[Matched]` | Doanh thu stream bật mode karaoke. |
-| `[13.08]` | `ファミリア売上（円）：{amount}` | `ファミリア売上（円）：1,000,000` | `[Matched]` | Doanh thu Class + Backnumber. |
-| `[13.09]` | `課金額合計（円）：{amount}` | `課金額合計（円）：12,000,000` | `[Matched]` | Tổng tiền nạp từ user. |
-| `[13.10]` | `消費P合計（P）：{amount}` | `消費P合計（P）：8,000,000` | `[Matched]` | Thẻ thống kê tiêu Point. |
-| `[13.11]` | `消費GP合計（GP）：{amount}` | `消費GP合計（GP）：1,500,000` | `[Matched]` | Thẻ thống kê tiêu GP. |
-| `[13.12]` | `ライバー報酬支払（円）：{amount}` | `ライバー報酬支払（円）：3,500,000` | `[Matched]` | Tiền trả streamer tự do. |
-| `[13.13]` | `事務所報酬支払（円）：{amount}` | `事務所報酬支払（円）：1,500,000` | `[Matched]` | Tiền trả agency từ AD303. |
-| `[13.14]` | `ストア手数料支払（円）：{amount}` | `ストア手数料支払（円）：1,800,000` | `[Matched]` | Phí GMO/Apple/Google. |
-| `[13.15]` | `カラオケ手数料（円）：{amount}` | `カラオケ手数料（円）：450,000` | `[Matched]` | Phí bản quyền 30%. |
-| `[13.16]` | `粗利益（円）：{amount}` | `粗利益（円）：2,750,000` | `[Matched]` | Lợi nhuận sau khi trừ toàn bộ phí và thưởng. |
-| `[14.01]` | `条件内期間：{yyyy/mm/dd} 〜 {yyyy/mm/dd}` | `条件内期間：2026/09/01 〜 2026/09/30` | `[Matched]` | Hiển thị đúng dải `Start Date ~ End Date`. |
-| `[14.02]~[14.13]` | Các thẻ tương ứng từ Doanh thu đến Lợi nhuận | Các thẻ thống kê khối Period | `[Matched]` | Cấu trúc nhãn và đơn vị tiền/điểm đồng nhất với khối 13. |
+| Vùng / Mục | Chuỗi / Cấu trúc trong Spec | Đối chiếu Thiết kế / Thực tế | Đánh giá | Ghi chú |
+| :--- | :--- | :--- | :---: | :--- |
+| **Breadcrumb (`[1]`)** | `＞売上管理` | `ホーム > 売上管理` (theo cấu trúc Admin CMS) | `[Minor Diff]` | Spec chỉ ghi vắn tắt `＞売上管理`; thực tế có gốc `ホーム`. |
+| **Filter Presets (`[6]`)** | `昨日`, `今日`, `今週`, `今月`, `先月` | 5 nút chọn nhanh cạnh cặp DatePicker | `[Matched]` | Cần chốt định nghĩa mốc `今週` (xem **Q12**). |
+| **KPI Khối 13 & 14** | 16 thẻ Overall + 13 thẻ Period + CR03/11 Batch Timestamp | Figma Node `10210-13756` | `[Matched]` | Khớp nhãn, đơn vị `（円）`/`（P）`/`（GP）` và format phân cách hàng nghìn. |
+| **21 cột Bảng & CSV** | Item `[16]`~`[36]` | CSV verify STG (`SURREALDOLLS-13433`): đủ 21 cột tiếng Nhật khớp thứ tự `[16]~[36]` | `[Matched]` | Header CSV có thêm đơn vị `（円）` ở các cột tiền (`カラオケ配信以外売上 （円）`, `ストア手数料 （円）`...). |
+| **Modal AS101 (`[40]~[48]`)** | `期間` (`hh:mm:ss`), `全ての支払方法`, Select All, input `%` + `変更` / `キャンセル` | Figma Node `2569-7735` | `[Matched]` | Cột thời gian trong modal hiển thị đủ `hh:mm:ss` khác với bảng ngoài. |
 
----
+### 2. Bảng Sự Kiện Màn Hình (`3. List Screen Events`) — Kèm Phát Hiện Thiếu Sót
 
-## III. BÓC TÁCH MA TRẬN LOGIC NGHIỆP VỤ CỐT LÕI (BUSINESS LOGIC MATRIX - TIER 2)
-
-### 1. Nhóm 1: Điều Kiện Tiên Quyết & Phân Quyền (Precondition & RBAC)
-- **Quyền hạn vai trò (Role-Based Access Control):**
-  - Màn hình `AS100` chứa thông tin tài chính nhạy cảm toàn hệ thống (Doanh thu, Phí Store, Phí bản quyền, Lợi nhuận gộp).
-  - Chỉ tài khoản có quyền **Master Admin (`マスター`)** hoặc **Admin Quản lý tài chính (`管理者`)** mới được phép xem toàn bộ các khối chỉ số này.
-  - Các role vận hành cấp thấp hơn (Operator, Supporter) nếu không có quyền tài chính sẽ bị chặn truy cập hoặc ẩn các thẻ liên quan đến chi phí, hoa hồng và lợi nhuận (`13.12 ~ 13.16` và `14.09 ~ 14.13`).
-- **Phạm vi dữ liệu:** Dữ liệu mang tính chất **Toàn Cục (System-wide)**, tổng hợp từ toàn bộ người dùng, streamer và agency trong hệ thống.
+| No. Spec | Screen Event | Trigger Timing | Navigated Screen | API Mapping | Ghi chú Rà soát |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| `1` | Update phí % store | Click `変更` (`[37]~[39]`) | `AS100` | `API 3 → API 2` | Reload lại giá trị rate sau khi update. |
+| `2` | Search theo điều kiện | Click `検索` (`[11]`) | `AS100` | `API 1` (bỏ `snapshot_token`) | Reset `page = 1`. |
+| `3` | Bỏ điều kiện search | Click `クリア` (`[12]`) | `AS100` | `API 1` (reset filter, bỏ token) | Reset `page = 1`. |
+| `4` | Xem chi tiết User/Liver | Click username (`[18]`, `[21]`) | `AE200` | FE Navigation | Đi tới `AE200` đúng `userID`. |
+| `5` | Xem Stream Archive | Click stream ID (`[27]`) | `AG500` | FE Navigation | Đi tới `AG500` đúng `stream_id`. |
+| `6` | Search trong AS101 | Click `検索` (`[43]`) | `AS101` | `API 4` (bỏ `snapshot_token`) | Reset `page = 1`. |
+| `7` | Clear trong AS101 | Click `クリア` (`[44]`) | `AS101` | `API 4` (reset filter, bỏ token) | Reset `page = 1`. |
+| `8` *(trùng số)* | Update hàng loạt phí store | Click `変更` (`[47]`) | `AS100` | `API 5 → API 1, API 4` | Lấy snapshot mới, đóng modal, refresh KPI & bảng. |
+| `8` *(trùng số)* | Đóng modal AS101 | Click `キャンセル` (`[48]`) | `AS100` | FE only | Đánh trùng số `8` trong Spec (nên là `9`). |
+| *(Thiếu trong Spec)* | **Init Display / Mở AS101 / CSV Export / Pagination / Sort** | Load trang / Click `[15]` / Click `CSV出力` / Chuyển trang / Click header `[16],[17]` | `AS100` / `AS101` | `API 1+2` / `API 4` / `API 6` / `API 1` (giữ token) | Spec thiếu 5 sự kiện vận hành thực tế này trong bảng mục 3 (xem **Q18**). |
 
 ---
 
-### 2. Nhóm 2: Ràng Buộc Dữ Liệu & Cận Biên (Validation & Boundaries)
-- **Ràng buộc thời gian (CMR38):**
-  - `start_date` $\le$ `end_date`. Trên giao diện phải chặn chọn ngày ngược (khóa lịch).
-  - Định dạng ngày: `YYYY/MM/DD`.
-  - Múi giờ xử lý: Mọi mốc thời gian đều tính theo **JST (UTC+9)**. Khi gửi API, `start_date` tính từ `00:00:00` và `end_date` tính đến `23:59:59` của ngày được chọn.
-- **Ràng buộc giá trị số học:**
-  - Tiền nạp (`課金額合計`), Point/GP (`未消費`, `消費`), Doanh thu (`売上合計`): Luôn $\ge 0$.
-  - Lợi nhuận gộp (`粗利益` - 13.16 & 14.13): Về lý thuyết toán học **có thể mang giá trị âm** nếu tổng chi phí và thưởng vượt quá doanh thu thực nhận.
+## III. BÓC TÁCH MA TRẬN LOGIC NGHIỆP VỤ CỐT LÕI (BUSINESS LOGIC MATRIX — TIER 2)
 
----
+### 1. Điều Kiện Tiên Quyết & Phân Quyền (`Precondition & RBAC — AC400`)
 
-### 3. Nhóm 3: Biến Đổi Trạng Thái & Công Thức Tính Toán Chi Tiết (State Change & Detailed Calculations)
+| Vai trò (Role) | Truy cập `AS100` | Xem KPI & Bảng `[13]~[36]` | Xuất CSV | Sửa phí Store `[37]~[39]` & Modal `AS101` |
+| :--- | :---: | :---: | :---: | :---: |
+| **Master Admin (`マスター`)** | Có | Đầy đủ | Có | Có |
+| **Admin Tài chính / Có quyền `売上管理` (`AC400`)** | Theo ma trận `AC400` | Theo quyền Read/Write | Theo quyền | Chỉ khi có quyền chỉnh sửa |
+| **Role không có quyền `売上管理` / Agency / App User** | **Chặn (403 / Ẩn menu)** | Không | Không | Không |
 
-Toàn bộ công thức được trích xuất trực tiếp từ tab nghiệp vụ chuẩn `Input + Công thức doanh thu`:
+### 2. Ràng Buộc Dữ Liệu, Phụ Thuộc Bộ Lọc & Cận Biên (`Validation & Boundaries`)
+
+1. **Ma trận Phụ thuộc giữa `[8] サービス` $\rightarrow$ `[9] 配信状態` & `[10] GP/P`:**
+
+| Nhóm (`Input + Công thức`) | `service_type` (`[8]`) | Trạng thái `[9] 配信状態` | Options khả dụng ở `[10] GP/P` |
+| :--- | :--- | :--- | :--- |
+| **All** | `全てのサービス` | Enabled (`All/1/2/3`) | `GP/P`, `GP`, `P` |
+| **Group A (Livestream)** | `1` ウィスパー, `2` ギフト, `3` ギフトガチャ, `6` 2ショットチケット消費, `7` 宝箱 | **Enabled** | `GP/P`, `GP`, `P` |
+| **Group B (Non-live)** | `4` 期間限定ガチャチケット消費 | **Disabled** | `GP/P`, `GP`, `P` |
+| **Group B (Non-live)** | `5` ノーマルガチャチケット消費, `8` エステチケット消費 | **Disabled** | **Chỉ `P`** *(auto-switch nếu đang chọn `GP`)* |
+| **Group C (Familia)** | `9` クラス参加, `10` バックナンバー購入 | **Disabled** | **Disabled** |
+| **Group C (Familia)** | `11` エール | **Disabled** | **Chỉ `GP`** |
+| **Group D (Mua Point/Plan)** | `12` ポイント購入, `13~17` Monthly/Silver/Gold/Platinum/Royal | **Disabled** | **Disabled** |
+| **Group E (Other)** | `18` 退会放棄 | **Disabled** | `GP/P`, `GP`, `P` |
+| **Group E (Other)** | `19` 事務所報酬 | **Disabled** | **Disabled** |
+
+2. **Cận biên Nhập liệu Phí Store (`[37]~[39]` & `[47]`):**
+   - Hợp lệ: `0`, `0.000001`, `10`, `15.5`, `30.123456`, `100` (số thực thuộc `[0, 100]`, tối đa 6 chữ số sau dấu thập phân).
+   - Không hợp lệ: rỗng (`CMMSG29`), `< 0` như `-0.01` (`CMMSG41`), `> 100` như `100.000001` (`CMMSG42`), > 6 chữ số thập phân, ký tự chữ/ký tự đặc biệt.
+3. **Cận biên Thời gian:** `start_date <= end_date` (`CMR38`), múi giờ **JST (`+09:00`)**; tại `AS100` tính theo ngày (`00:00:00` ~ `23:59:59`), tại `AS101` tính chính xác tới giây (`hh:mm:ss`).
+
+### 3. Biến Đổi Trạng Thái & Công Thức Tính Toán Cốt Lõi (`Input + Công thức doanh thu`)
 
 ```mermaid
 flowchart TD
-    subgraph INFLOW["Dòng Tiền Nạp (Inflow)"]
-        Charge["課金額合計 (13.09/14.06)<br>User nạp tiền mua Point, Plan, Class, Backnumber"]
-        Prepaid["前受金総合計 (13.02)<br>Số dư nhận trước = + Giá gốc gói nạp - Doanh thu quy đổi từ Point"]
+    subgraph INFLOW["Dòng Tiền Nạp & Tồn Quỹ (Group D)"]
+        Charge["課金額合計 (13.09 / 14.06)<br>User thực trả: Point, Plan, Class, Backnumber"]
+        Prepaid["前受金総合計 (13.02)<br>+ Giá gốc gói nạp | - Doanh thu quy đổi P"]
+        Uncons["未消費P (13.03) / 未消費GP (13.04)<br>Vé đã mua chưa tiêu KHÔNG trừ"]
     end
 
-    subgraph USAGE["Tiêu Dùng Point / Tiền Thực (Usage & Conversions)"]
-        ConsP["消費P合計 (13.10/14.07)"]
-        ConsGP["消費GP合計 (13.11/14.08)"]
+    subgraph REVENUE["3 Trụ Cột Doanh Thu (Chỉ tính P & Yên thực — GP không tính)"]
+        RevNonKara["カラオケ配信以外売上 (13.06 / 14.03)<br>Live OFF Karaoke + Group B + 退会放棄 (sau 30 ngày)"]
+        RevKara["カラオケ配信売上 (13.07 / 14.04)<br>Live ON Karaoke (Whisper, Gift, 2shot accept ON, 宝箱 gửi ON)"]
+        RevFam["ファミリア売上 (13.08 / 14.05)<br>Class + Backnumber = Giá chủ set × 1.43"]
+        TotalRev["売上合計 (13.05 / 14.02) = NonKara + Kara + Fam"]
     end
 
-    subgraph REVENUE["3 Trụ Cột Doanh Thu Hệ Thống (Revenue Pillars)"]
-        RevNonKara["カラオケ配信以外売上 (13.06/14.03)<br>• Live Off Karaoke (Whisper, Gift, 2shot, Kho báu)<br>• Vé Thẩm mỹ, Gacha<br>• P tài khoản xóa sau 30 ngày"]
-        RevKara["カラオケ配信売上 (13.07/14.04)<br>• Live On Karaoke (Whisper, Gift, 2shot, Kho báu)"]
-        RevFam["ファミリア売上 (13.08/14.05)<br>• Class + Backnumber (Giá set x 1.43)"]
-        
-        TotalRev["売上合計 (13.05/14.02) = RevNonKara + RevKara + RevFam"]
+    subgraph DEDUCT["Chi Phí & Chi Trả Thưởng"]
+        RewLiver["ライバー報酬支払 (13.12 / 14.09)<br>Streamer tự do: Group A (trừ 宝箱/Gift Gacha) + Group C (70%)"]
+        RewAgency["事務所報酬支払 (13.13 / 14.10)<br>Record nhập tay từ AD303"]
+        FeeStore["ストア手数料支払 (13.14 / 14.11)<br>Σ (Tiền thực trả qua Store × % Store Fee)"]
+        FeeKara["カラオケ手数料 (13.15 / 14.12)<br>(Doanh thu Karaoke - Phí Store Karaoke - Thưởng Karaoke) × 30%"]
     end
 
-    subgraph EXPENSES["Chi Phí & Thưởng (Deductions)"]
-        RewStreamer["ライバー報酬支払 (13.12/14.09)<br>Streamer tự do: % Gold theo Rank hoặc 70%"]
-        RewAgency["事務所報酬支払 (13.13/14.10)<br>Admin nhập từ AD303"]
-        FeeStore["ストア手数料支払 (13.14/14.11)<br>% Phí thanh toán qua Store (Apple/Google/GMO)"]
-        FeeKara["カラオケ手数料 (13.15/14.12)<br>(Doanh thu Karaoke - Phí store live - Thưởng live) x 30%"]
-    end
+    Profit["粗利益 (13.16 / 14.13) = TotalRev - (FeeStore + FeeKara) - (RewLiver + RewAgency)"]
 
-    subgraph PROFIT["Lợi Nhuận Gộp (Bottom Line)"]
-        GrossProfit["粗利益 (13.16/14.13) = TotalRev - (FeeStore + FeeKara) - (RewStreamer + RewAgency)"]
-    end
-
-    Charge --> Prepaid
-    Prepaid --> ConsP
-    ConsP --> RevNonKara
-    ConsP --> RevKara
+    Charge --> Prepaid --> Uncons --> RevNonKara & RevKara
     Charge --> RevFam
-    RevNonKara --> TotalRev
-    RevKara --> TotalRev
-    RevFam --> TotalRev
-    TotalRev --> GrossProfit
-    FeeStore --> GrossProfit
-    FeeKara --> GrossProfit
-    RewStreamer --> GrossProfit
-    RewAgency --> GrossProfit
+    RevNonKara & RevKara & RevFam --> TotalRev --> Profit
+    RewLiver & RewAgency & FeeStore & FeeKara --> Profit
 ```
 
-#### Chi Tiết Từng Công Thức Nghiệp Vụ:
+- **Quy đổi vé mua bằng C / GP / P:** Thứ tự ưu tiên trừ `C → GP → P`. Nếu 1 hành động tiêu 2 loại vé khác nhau (VD 1 vé P + 1 vé GP) → hệ thống **tách thành 2 record độc lập**.
+- **Doanh thu tiêu P (Group A & B):**
+  $$\text{Doanh thu} = \frac{\text{Số P đã tiêu}}{\text{Số P sở hữu trước giao dịch (ví + vé chưa dùng)}} \times \text{Số dư tiền nhận trước (前受金)}$$
+- **Doanh thu Familia (Group C):**
+  $$\text{Doanh thu Familia} = \text{Giá Class / Backnumber chủ set} \times 1.43$$
+- **Doanh thu xóa tài khoản (`退会放棄`, Group E — sau 30 ngày):**
+  $$\text{Doanh thu} = \text{P tồn quy đổi theo công thức Group A/B} + \big(\text{G tồn} \times \text{Rate}(G \to \text{円})\big)$$
+- **Phí Karaoke (`13.15` / `14.12`):**
+  $$\text{Phí Karaoke} = \Big(\text{Doanh thu Karaoke} - \frac{\text{Tổng P tiêu Karaoke}}{\text{Tổng P mua qua Store}} \times \text{Tổng Phí Store} - (\text{Thưởng Liver} + \text{Thưởng Agency})_{\text{Karaoke}}\Big) \times 30\%$$
+- **Lợi nhuận gộp (`13.16` / `14.13`):**
+  $$\text{粗利益} = \text{売上合計} - (\text{ストア手数料支払} + \text{カラオケ手数料}) - (\text{ライバー報酬支払} + \text{事務所報酬支払})$$
 
-1. **Công thức Doanh thu theo giao dịch tiêu Point (Group A & Group B):**
-   $$\text{Doanh thu} = \frac{\text{Số P user đã sử dụng}}{\text{Số P user sở hữu trước khi sử dụng}} \times \text{Số dư tiền nhận trước (前受金) của user}$$
-   *Ví dụ:* User nạp 20,000 Yên được 2,000 P (tiền nhận trước ban đầu = 20,000 Yên). User gửi Gift trị giá 500 P:
-   $$\text{Doanh thu phát sinh} = \frac{500}{2,000} \times 20,000 = 5,000\text{ Yên}$$
-   $\rightarrow$ Sau giao dịch, số dư tiền nhận trước của user còn lại $20,000 - 5,000 = 15,000\text{ Yên}$ và số P còn lại là $1,500\text{ P}$.
-
-2. **Công thức Doanh thu Familia (Group C):**
-   $$\text{Doanh thu Familia} = \text{Giá Class / Backnumber chủ set} \times 1.43$$
-   *(1.43 là hệ số quy đổi ra số tiền thực tế phía user phải trả qua Store).*
-   *Lưu ý:* Gửi Yell / Donate chỉ dùng GP nên **không** tính vào doanh thu.
-
-3. **Công thức Doanh thu từ tài khoản bị xóa (Group E - 退会放棄):**
-   - Sau đúng 30 ngày kể từ ngày user xóa tài khoản:
-   $$\text{Doanh thu} = \text{Số P còn dư quy đổi sang Yên (theo công thức Group A/B)} + \text{Số G còn dư quy đổi trực tiếp (1G = 1 Yên)}$$
-
-4. **Công thức Phí Store (`ストア手数料支払` - 13.14 & 14.11):**
-   $$\text{Phí Store} = \sum (\text{Số tiền nạp thực tế của từng giao dịch qua Store} \times \text{Tỷ lệ \% phí của Platform tương ứng})$$
-   *(Tỷ lệ % của Apple, Google, GMO được cấu hình tại màn hình AS100/AS101).*
-
-5. **Công thức Phí Karaoke (`カラオケ手数料` - 13.15 & 14.12):**
-   $$\text{Phí Karaoke} = \Big(\text{Doanh thu Karaoke} - \text{Phí Store phần Karaoke} - \text{Tiền thưởng phần Karaoke}\Big) \times 30\%$$
-   *Trong đó:*
-   $$\text{Phí Store phần Karaoke} = \left(\frac{\text{Tổng P tiêu trong Stream Karaoke}}{\text{Tổng P mua qua Store}}\right) \times \text{Tổng phí Store}$$
-   $$\text{Tiền thưởng phần Karaoke} = \text{Thưởng streamer tự do} + \text{Thưởng agency phát sinh trong phiên Karaoke}$$
-
-6. **Công thức Lợi Nhuận Gộp (`粗利益` - 13.16 & 14.13):**
-   $$\text{粗利益} = \text{売上合計} - (\text{ストア手数料支払} + \text{カラオケ手数料}) - (\text{ライバー報酬支払} + \text{事務所報酬支払})$$
+### 4. Liên hệ Lỗi Đã Ghi Nhận Thực Tế ([AS100_bugs.md](../bugs/AS100/AS100_bugs.md))
+- `[AS100-355]` *(Open - Minor)*: Click header cột `[17] 終了日時` 2 lần không đảo chiều sort ASC/DESC khi dữ liệu có `ended_at = null` (`"ー"`).
+- `[AS100-354]` *(Open - Major)*: Giao dịch nạp Point qua `APPLE` / `GOOGLE` hiển thị `"ー"` ở cột `[36] ストア手数料` do API trả `store_fee: null` và `missing_data: ["MISSING_PAYMENT_RECEIPT", "MISSING_STORE_FEE_EVIDENCE"]`.
+- `SURREALDOLLS-14776` *(Verified PASS DEV)*: Thiếu ký hiệu `%` ở cột `[22] 報酬率（ランク）` (đã fix thành `70% (Rookie 3)`).
+- `SURREALDOLLS-13433` *(Verified PASS STG)*: CSV xuất ra thiếu cột (đã fix đủ 21 cột tiếng Nhật khớp bảng UI).
 
 ---
 
-### 4. Nhóm 4: Phản Hồi Hệ Thống & Mã Lỗi (System Feedback & Error Codes)
-- **Khi API trả dữ liệu thành công:** Trả về HTTP 200 OK kèm 2 object `overall_summary` và `period_summary`.
-- **Trường hợp không có phát sinh giao dịch:**
-  - Thẻ hiển thị số `0` với đơn vị tương ứng (ví dụ: `0 円`, `0 P`, `0 GP`).
-  - Bảng giao dịch bên dưới hiển thị thông báo **`CMMSG47`**: `一致する検索結果はありません。`.
-- **Lỗi tham số ngày không hợp lệ:** Trả về lỗi Validation mã **`CMMSG41`** hoặc **`CMMSG42`**.
-- **Lỗi hệ thống:** Trả về HTTP 500 kèm mã **`CMMSG1`** (`予期しないサーバーエラーが発生しました。`).
+## IV. BÓC TÁCH DANH MỤC API & PHẠM VI (API SCOPE IDENTIFICATION)
+
+### 1. Danh mục 6 API In-Scope (`Swagger: /docs#/Sales Dashboard`)
+
+| No. | Method & Endpoint | Trigger trên UI | Tham số Chính (Request) | Dữ liệu Trả về Chính (Response) |
+| :---: | :--- | :--- | :--- | :--- |
+| `1` | `GET /sales-dashboard` | Init, `検索`, `クリア`, Paging, Sort, Refresh sau `AS101` | `start_date`, `end_date` (JST), `user_keyword`, `streamer_keyword`, `streamer_category`, `service_type`, `stream_type`, `currency_type`, `sort_by`, `sort_order`, `page`, `items_per_page` (10..100), `snapshot_token` | `snapshot` (`token`, `reporting_started_at`), `overall_summary`, `period_summary`, `transactions` (`data[]`, `total_count`, `page`, `items_per_page`, `has_more`), `missing_sources` |
+| `2` | `GET /sales-dashboard/store-fees` | Init, sau khi gọi API 3 | `-` | `rates`: `{ APPLE, GOOGLE, GMO }` |
+| `3` | `PUT /sales-dashboard/store-fees/{platform}` | Click `変更` ở `[37]`, `[38]`, `[39]` | Path: `platform` (`APPLE`\|`GOOGLE`\|`GMO`); Body: `rate` (`0..100`, max 6 số lẻ) | `updated_count`, `version` |
+| `4` | `GET /sales-dashboard/store-transactions` | Mở modal `AS101`, `検索`, `クリア`, Paging trong `AS101` | `start_date`, `end_date` (ISO datetime `+09:00`), `platform`, `page`, `items_per_page`, `snapshot_token` | `transactions.data[]` (có `key`), `total_count`, `page`, `items_per_page`, `has_more`, `snapshot.token` |
+| `5` | `PUT /sales-dashboard/store-transactions/fees` | Click `変更` ở `[47]` trong modal `AS101` | `rate` (`0..100`, max 6 số lẻ), `snapshot_token`, `filters`, `row_keys[]` hoặc (`all_matching: true` + `excluded_row_keys[]`) | `updated_count`, `version` |
+| `6` | `GET /sales-dashboard/export.csv` | Click `CSV出力` | **`snapshot_token` (bắt buộc)** + các filter giống API 1 | Stream file CSV (UTF-8) gồm toàn bộ các dòng thỏa điều kiện & 21 cột |
+
+### 2. Out-of-Scope
+- Các API thanh toán gốc từ bên thứ 3 (Apple IAP, Google Play Billing, GMO Payment Gateway) và API tạo bản ghi `AD303` / API đọc bảng master `AS300` (`/exchange/`) chỉ kiểm tra ở mức **tích hợp dữ liệu đầu vào**.
 
 ---
 
-## IV. BÓC TÁCH DANH MỤC API & XÁC ĐỊNH PHẠM VI (API SCOPE IDENTIFICATION)
+## V. BẢNG Q&A CLARIFICATION TRỰC QUAN (OPTION A / OPTION B)
 
-### 1. Danh Mục API Liên Quan Trực Tiếp (In-Scope)
-- **API phục vụ trực tiếp cho Item 13.01 ~ 14.13:**
-  - **Endpoint:** `GET /sales-dashboard`
-  - **Swagger Reference:** [Sales Dashboard Admin API](https://api-admin-dev.surrealdolls.com/docs#/Sales%20Dashboard)
-  - **Phương thức:** `GET`
-  - **Tham số gửi lên (Query Parameters):**
-    - `start_date` (string, format `YYYY-MM-DD`, múi giờ JST): Phục vụ tính `period_summary` (14.01 ~ 14.13).
-    - `end_date` (string, format `YYYY-MM-DD`, múi giờ JST): Phục vụ tính cả `overall_summary` (13.01 ~ 13.16) và `period_summary`.
-    - `snapshot_token` (string, optional): Token neo giữ trạng thái dữ liệu khi phân trang.
-  - **Cấu trúc Dữ liệu Trả về (Response Payload):**
-    ```json
-    {
-      "snapshot": {
-        "reporting_started_at": "2026-01-01T00:00:00+09:00",
-        "token": "snap_xyz123"
-      },
-      "overall_summary": {
-        "prepaid_yen": { "value": 1234567, "currency": "JPY" },
-        "unconsumed_point": { "value": 500000, "unit": "P" },
-        "unconsumed_gift_point": { "value": 200000, "unit": "GP" },
-        "total_revenue": { "value": 10000000, "currency": "JPY" },
-        "non_karaoke_revenue": { "value": 6000000, "currency": "JPY" },
-        "karaoke_revenue": { "value": 3000000, "currency": "JPY" },
-        "familia_revenue": { "value": 1000000, "currency": "JPY" },
-        "charged_amount": { "value": 12000000, "currency": "JPY" },
-        "consumed_point": { "value": 8000000, "unit": "P" },
-        "consumed_gift_point": { "value": 1500000, "unit": "GP" },
-        "streamer_reward": { "value": 3500000, "currency": "JPY" },
-        "agency_reward": { "value": 1500000, "currency": "JPY" },
-        "store_fee": { "value": 1800000, "currency": "JPY" },
-        "karaoke_fee": { "value": 450000, "currency": "JPY" },
-        "gross_profit": { "value": 2750000, "currency": "JPY" }
-      },
-      "period_summary": {
-        "total_revenue": { "value": 1000000, "currency": "JPY" },
-        "non_karaoke_revenue": { "value": 600000, "currency": "JPY" },
-        "karaoke_revenue": { "value": 300000, "currency": "JPY" },
-        "familia_revenue": { "value": 100000, "currency": "JPY" },
-        "charged_amount": { "value": 1200000, "currency": "JPY" },
-        "consumed_point": { "value": 800000, "unit": "P" },
-        "consumed_gift_point": { "value": 150000, "unit": "GP" },
-        "streamer_reward": { "value": 350000, "currency": "JPY" },
-        "agency_reward": { "value": 150000, "currency": "JPY" },
-        "store_fee": { "value": 180000, "currency": "JPY" },
-        "karaoke_fee": { "value": 45000, "currency": "JPY" },
-        "gross_profit": { "value": 275000, "currency": "JPY" }
-      }
-    }
-    ```
+### Phần A — Điểm mở & Nghiệp vụ Khối KPI (`[13.01]` ~ `[14.13]`)
 
-### 2. Danh Mục Out-of-Scope (Bỏ qua trong phạm vi phân tích này)
-- API 2: `GET /sales-dashboard/store-fees` (Lấy danh sách % phí store).
-- API 3: `PUT /sales-dashboard/store-fees/{platform}` (Cập nhật % phí store).
-- API 4: `GET /sales-dashboard/store-transactions` (Danh sách giao dịch nạp store).
-- API 5: `PUT /sales-dashboard/store-transactions/fees` (Sửa hàng loạt phí giao dịch - modal AS101).
-- API 6: `GET /sales-dashboard/export.csv` (Xuất file CSV danh sách giao dịch).
-
----
-
-## V. QUY CHUẨN LẬP BẢNG Q&A CLARIFICATION TRỰC QUAN (OPTION A / OPTION B)
-
-Dưới đây là bảng câu hỏi làm rõ các góc khuất kỹ thuật, trường hợp biên và điểm chưa rõ ràng trong Spec cho các mục từ 13.01 đến 14.13:
-
-| No. | Control / Logic [No. Spec] | Vấn đề chưa rõ trong Spec | Câu hỏi làm rõ gửi BA / Dev / Khách hàng | Phương án đề xuất (Options) | Giả định tạm thời khi thiết kế TC | Trạng thái |
+| No. | Control / Logic [No. Spec] | Vấn đề chưa rõ / mâu thuẫn trong Spec | Câu hỏi làm rõ gửi BA / Dev | Phương án đề xuất (Options) | Giả định tạm thời khi viết TC | Trạng thái |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| `Q1` | `[13.01] Header Khoảng thời gian Release` | Spec ghi text `集計期間：リリース 〜 {yyyy/mm/dd}` nhưng không nói rõ từ `リリース` có được thay bằng ngày Release thực tế của hệ thống không. | Từ khóa "リリース" trên giao diện hiển thị dạng chuỗi tĩnh hay hiển thị mốc ngày cụ thể lấy từ `snapshot.reporting_started_at`? | **Option A:** Giữ nguyên chữ tĩnh "リリース" như đúng text Spec và Figma (`集計期間：リリース 〜 2026/09/30`).<br>**Option B:** Thay thế bằng ngày cụ thể dạng `集計期間：2026/01/01 〜 2026/09/30`. | Tạm giả định theo **Option A** (Giữ chữ tĩnh "リリース" theo đúng Figma). | `Pending` |
-| `Q2` | `[13.01 & 14.01] Mốc giờ kết thúc End Date` | Datepicker trên UI chỉ cho chọn ngày (`YYYY/MM/DD`). Cần làm rõ mốc thời gian chốt số của `End Date`. | Mốc tính dữ liệu của `End Date` là đến `23:59:59` của ngày đó hay `00:00:00` ngày hôm sau? | **Option A:** Tính chính xác đến hết `23:59:59` của ngày kết thúc (JST).<br>**Option B:** Tính đến thời điểm hiện tại nếu ngày kết thúc trùng với hôm nay. | Tạm giả định theo **Option A** (Đến hết `23:59:59` theo định nghĩa ở Item 4). | `Pending` |
-| `Q3` | `[13.16 & 14.13] Lợi nhuận gộp âm` | Công thức Lợi nhuận gộp = Doanh thu - Chi phí - Thưởng. Nếu chi phí và thưởng lớn hơn doanh thu thì lợi nhuận âm. | Khi `粗利益` âm, UI hiển thị định dạng như thế nào? Có đổi màu đỏ cảnh báo hay không? | **Option A:** Hiển thị số âm bình thường kèm dấu trừ: `-1,500 円` (màu chữ tiêu chuẩn).<br>**Option B:** Hiển thị số âm và bôi đỏ nổi bật (Red text alert) để quản trị viên dễ nhận biết rủi ro tài chính. | Tạm giả định theo **Option A** (Hiển thị `-1,500 円` theo format `{amount} 円`, tuân thủ CMR03). | `Pending` |
-| `Q4` | `[13.14, 13.15, 14.11, 14.12] Quy tắc làm tròn số lẻ` | Phí karaoke (30%) và phí store tính theo % có thể phát sinh số thập phân lẻ. Spec chưa nêu quy tắc làm tròn tiền Yên. | Khi tiền Yên phát sinh số lẻ thập phân thì hệ thống làm tròn theo quy tắc nào? | **Option A:** Làm tròn xuống (Floor / Truncate) lấy số nguyên Yên (chuẩn kế toán Nhật Bản 切り捨て).<br>**Option B:** Làm tròn số học thông thường (Round half-up 四捨五入). | Tạm giả định theo **Option A** (Làm tròn xuống Floor về số nguyên Yên). | `Pending` |
-| `Q5` | `[13.02] Số dư nhận trước (前受金)` | Khi user nạp 10,000 Yên qua Apple Store, Apple giữ lại 30% phí nền tảng, tiền về hệ thống thực tế là 7,000 Yên. | Số dư nhận trước `前受金総合計` ghi nhận theo giá niêm yết ban đầu (Gross: 10,000 Yên) hay giá thực nhận sau trừ phí (Net: 7,000 Yên)? | **Option A:** Ghi nhận đủ 100% giá gốc gói nạp (Gross = 10,000 Yên); phí store được theo dõi riêng ở thẻ Phí Store.<br>**Option B:** Ghi nhận theo số tiền thực thu (Net = 7,000 Yên). | Tạm giả định theo **Option A** (Ghi nhận Gross theo định nghĩa tab Input Doanh thu). | `Pending` |
-| `Q6` | `[13.06 & 14.03] Thời điểm hạch toán tài khoản bị xóa` | Khi user bấm xóa tài khoản, sau 30 ngày Point dư mới chuyển thành doanh thu hệ thống (`退会放棄`). | Trong `period_summary` (14.03), mốc thời gian giao dịch được ghi nhận là ngày user bấm xóa hay ngày tròn 30 ngày? | **Option A:** Ghi nhận vào ngày tròn 30 ngày (thời điểm hệ thống thực tế sinh ra giao dịch doanh thu).<br>**Option B:** Ghi nhận hồi tố về ngày user bấm xác nhận xóa tài khoản. | Tạm giả định theo **Option A** (Ghi nhận tại ngày tròn 30 ngày khi batch chuyển đổi chạy). | `Pending` |
-| `Q7` | `[13.13 & 14.10] Kỳ ghi nhận thưởng Agency` | Admin tạo record thưởng agency tại màn `AD303` với tháng dạng `yyyy/mm`, hệ thống lưu sort key `yyyy/mm/99 00:00`. | Nếu chọn khoảng lọc giữa tháng (VD: `2026/10/01 ~ 2026/10/15`), giao dịch thưởng agency của tháng 10 có được cộng vào `14.10` không? | **Option A:** Không được cộng, vì sort key là ngày 99 (cuối tháng) nên chỉ được cộng khi khoảng lọc bao phủ hết ngày cuối tháng.<br>**Option B:** Được cộng dựa theo ngày thực tế admin tạo record (`振込日`). | Tạm giả định theo **Option A** (Chỉ tính khi khoảng lọc bao phủ mốc kết sổ cuối tháng của record). | `Pending` |
-| `Q8` | `[13.02~13.16 & 14.02~14.13] Hiển thị giá trị 0` | Trường hợp một chỉ số chưa có phát sinh dữ liệu (bằng 0), quy chuẩn hiển thị là gì? | Thẻ sẽ hiển thị số `0 円` / `0 P` hay hiển thị ký tự gạch ngang `ー`? | **Option A:** Luôn hiển thị số `0` kèm đơn vị: `0 円`, `0 P`, `0 GP`.<br>**Option B:** Hiển thị ký hiệu `ー` như các ô dữ liệu trống trong bảng. | Tạm giả định theo **Option A** (Thẻ KPI luôn hiển thị số `0` kèm đơn vị để phân biệt với trạng thái không áp dụng). | `Pending` |
+| `Q1` | `[13.01] 集計期間` | Spec ghi text `集計期間：リリース 〜 {yyyy/mm/dd}` nhưng API trả `snapshot.reporting_started_at`. | Từ `リリース` hiển thị cố định hay thay bằng ngày cụ thể từ `reporting_started_at`? | **Option A:** Giữ chữ tĩnh `リリース` đúng Spec & Figma.<br>**Option B:** Render ngày từ `reporting_started_at`. | Tạm giả định **Option A**. | `Pending` |
+| `Q2` | `[13.01 & 14.01] End Date` | Datepicker chỉ chọn ngày `YYYY/MM/DD`. | Mốc chốt của `End Date` là `23:59:59` JST hay cắt tại thời điểm hiện tại nếu chọn hôm nay? | **Option A:** Luôn gửi đến `23:59:59` JST của `End Date` (hôm nay tự động lấy tới lần batch gần nhất).<br>**Option B:** Cắt theo giờ hiện tại phía FE. | Tạm giả định **Option A**. | `Pending` |
+| `Q3` | `[13.16 & 14.13] 粗利益` | Lợi nhuận gộp có thể âm khi chi phí + thưởng > doanh thu. | Khi `粗利益 < 0`, định dạng hiển thị và màu chữ như thế nào? | **Option A:** Hiển thị `-1,500` kèm dấu trừ, màu chữ tiêu chuẩn.<br>**Option B:** Hiển thị dấu trừ kèm tô đỏ cảnh báo. | Tạm giả định **Option A**. | `Pending` |
+| `Q4` | `[13.14, 13.15, 14.11, 14.12]` | Phí store (`%`) và phí karaoke (`30%`) phát sinh số thập phân lẻ. | Quy tắc làm tròn số tiền Yên ở cả KPI lẫn từng dòng bảng? | **Option A:** Làm tròn xuống (Floor / `切り捨て`) về số nguyên Yên.<br>**Option B:** Làm tròn chuẩn (Round half-up / `四捨五入`). | Tạm giả định **Option A**. | `Pending` |
+| `Q5` | `[13.02] 前受金総合計` | User nạp 10,000 Yên qua Apple/Google, store thu phí nền tảng. | `前受金総合計` cộng 100% giá gốc (Gross) hay giá sau trừ phí store (Net)? | **Option A:** Cộng 100% giá gốc (Gross); phí store hạch toán riêng ở `13.14`.<br>**Option B:** Cộng theo tiền thực nhận (Net). | Tạm giả định **Option A**. | `Pending` |
+| `Q6` | `[13.06 & 14.03] 退会放棄` | Point/GOLD tồn của tài khoản bị xóa chuyển thành doanh thu sau 30 ngày. | Giao dịch `退会放棄` ghi nhận vào `period_summary` theo ngày user xóa hay ngày tròn 30 ngày? | **Option A:** Ghi nhận theo ngày tròn 30 ngày (khi batch sinh doanh thu).<br>**Option B:** Ghi nhận theo ngày user bấm xóa tài khoản. | Tạm giả định **Option A**. | `Pending` |
+| `Q7` | `[13.13 & 14.10] 事務所報酬` | Record từ `AD303` lưu dạng tháng `yyyy/mm` (sort key `yyyy/mm/99 00:00`). | Khi lọc giữa tháng (VD `01/10 ~ 15/10`), thưởng agency tháng 10 có được cộng vào `14.10` không? | **Option A:** Chỉ cộng khi khoảng lọc bao gồm ngày cuối tháng (do sort key ngày 99).<br>**Option B:** Cộng theo ngày `振込日` admin nhập ở `AD303`. | Tạm giả định **Option A**. | `Pending` |
+| `Q8` | `[13.02~14.13] Giá trị 0` | Chưa quy định rõ hiển thị khi một chỉ số KPI bằng `0`. | Thẻ KPI hiển thị `0` hay `"ー"` khi chưa có phát sinh? | **Option A:** Hiển thị số `0` (kèm đơn vị ở nhãn).<br>**Option B:** Hiển thị `"ー"` giống ô trống trong bảng. | Tạm giả định **Option A**. | `Pending` |
 
 ---
 
-## VI. BỘ TIÊU CHÍ NGHIỆM THU ĐẦU RA (ACCEPTANCE GATES)
+### Phần B — Mâu thuẫn & Điểm mở Toàn màn hình AS100 + Modal AS101 (`[0]~[12]`, `[15]~[48]`, CSV, Công thức)
 
-- [x] **Tiêu chí 1:** Đã quét và phân tích 100% các mục có số `[No.]` từ `13.01` đến `14.13` (Gồm 16 thẻ khối Overall và 13 thẻ khối Period).
-- [x] **Tiêu chí 2:** Đã phủ đầy đủ các mục không có số No. (`[0] Screen Access`, `[Common-Filter-Independence]`, `[Common-Batch]`, `[Header-Batch-Timestamp]`, `[Empty State]`).
-- [x] **Tiêu chí 3:** Đã đối chiếu 1:1 các chuỗi text, định dạng tiền tệ/điểm giữa Spec và bản vẽ Figma Node 10210-13756.
-- [x] **Tiêu chí 4:** Bảng Q&A Clarification thiết lập đầy đủ 8 câu hỏi cốt lõi, có đủ Option A / Option B kèm giả định tạm thời phục vụ viết Test Case ngay lập tức.
+| No. | Control / Logic [No. Spec] | Vấn đề chưa rõ / mâu thuẫn trong Spec | Câu hỏi làm rõ gửi BA / Dev | Phương án đề xuất (Options) | Giả định tạm thời khi viết TC | Trạng thái |
+| :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| `Q9` | `[-] CSV出力` *(R82)* | **Mâu thuẫn nội tại Spec:** Cột Details yêu cầu tên file `{startdate}-{endate}.csv`, nhưng cột Response Data ngay bên cạnh ghi `tên file hiện tại: sales.csv`. | Tên file CSV chuẩn cần kiểm thử là `{startdate}-{endate}.csv` (VD `20261101-20261130.csv`) hay `sales.csv`? | **Option A:** Chuẩn hóa theo Details `{YYYYMMDD}-{YYYYMMDD}.csv` (khớp bản verify STG `SURREALDOLLS-13433`).<br>**Option B:** Chấp nhận tên tĩnh `sales.csv` và cập nhật lại cột Details. | Tạm giả định **Option A** (`{YYYYMMDD}-{YYYYMMDD}.csv`). | `Pending` |
+| `Q10` | `[29] 振込日` *(R97)* | **Mâu thuẫn nội tại Spec (`CR15/10/2026`):** Cột Details vẫn giữ song song 2 dòng: dòng mới ghi *"thời gian admin nhập ở AD303"*, dòng cũ ghi *"thời gian record được tạo `yyyy/mm/dd`"*. | Cột `振込日` lấy theo ngày chuyển khoản admin nhập tay ở `AD303` hay `created_at` của record? | **Option A:** Theo `CR15/10/2026`, lấy ngày admin nhập ở `AD303` (`agency_paid_at`, format `yyyy/mm/dd`) và xóa dòng spec cũ.<br>**Option B:** Fallback về `created_at` nếu `agency_paid_at` trống. | Tạm giả định **Option A**. | `Pending` |
+| `Q11` | `[-] 各取引の詳細` & `[16]/[17]` *(R81, R84)* | Live chỉ được ghi nhận **sau khi kết thúc**, nhưng bộ lọc ngày lại lọc theo `[16] 開始日時`. Nếu live bắt đầu `31/10 23:50` và kết thúc `01/11 00:30` thì số liệu tháng 10 bị biến động sau khi sang tháng 11. | Livestream vắt qua mốc `00:00` chuyển ngày/tháng được hạch toán vào kỳ của `開始日時` hay `終了日時`? | **Option A:** Theo đúng Spec R81: chỉ xuất hiện sau khi live kết thúc, và khi lọc date thì lọc theo `開始日時` (chấp nhận tháng trước thay đổi nhẹ sau khi live kết thúc).<br>**Option B:** Lọc & hạch toán doanh thu live theo `終了日時`. | Tạm giả định **Option A** (đúng văn bản Spec R81). | `Pending` |
+| `Q12` | `[6] Nút 今週` *(R14~R18)* | Spec ghi `今週 - tuần này` nhưng không quy định ngày đầu tuần và ngày cuối khoảng lọc. | Khi bấm `今週`, `start_date` bắt đầu từ Thứ 2 hay Chủ Nhật? `end_date` là hôm nay hay cuối tuần? | **Option A:** Thứ 2 tuần hiện tại (JST) → Hôm nay (hoặc Chủ Nhật tuần hiện tại theo chuẩn ISO tuần làm việc).<br>**Option B:** Chủ Nhật tuần hiện tại → Thứ 7 tuần hiện tại (chuẩn lịch Nhật). | Tạm giả định **Option A** (Thứ 2 → Hôm nay/Chủ Nhật). | `Pending` |
+| `Q13` | `[8] → [9] & [10]` *(R42, R46)* | Spec chỉ quy định 1 chiều auto-switch (`GP` → `P` khi `[8]` chỉ có `P`), chưa quy định chiều ngược lại và hành vi khi `[9]` hoặc `[10]` chuyển sang `disable`. | (1) Đang chọn `P` mà đổi `[8]` sang `エール` (chỉ có `GP`) có tự chuyển sang `GP` không?<br>(2) Khi `[9]`/`[10]` bị disable, UI có tự reset về giá trị All và bỏ param khỏi API request không? | **Option A:** Tự động đồng bộ 2 chiều (`P→GP` cho `エール`) và khi chuyển sang `disable` thì reset hiển thị về default + không gửi param lên API.<br>**Option B:** Giữ nguyên giá trị hiển thị khi disable nhưng BE bỏ qua param. | Tạm giả định **Option A**. | `Pending` |
+| `Q14` | `[17] 終了日時` *(Sort NULL — Bug `[AS100-355]`)* | Spec ghi sort `mới → cũ, cũ → mới` nhưng chưa quy định vị trí các dòng non-live (`ended_at = null`, hiển thị `"ー"`). | Khi sort `終了日時` theo ASC và DESC, các bản ghi `null` (`"ー"`) phải nằm cố định cuối danh sách (`NULLS LAST`) hay đảo chiều cùng? | **Option A:** Luôn đặt `NULLS LAST` (các dòng có thời gian hợp lệ đảo chiều ASC/DESC ở trên, `"ー"` luôn ở dưới).<br>**Option B:** Đảo toàn bộ (ASC: `NULLS FIRST`, DESC: `NULLS LAST`). | Tạm giả định **Option A** (`NULLS LAST`, khắc phục bug `[AS100-355]`). | `Pending` |
+| `Q15` | `[37]~[39] & [47]` *(Validate `%` Store Fee)* | Spec yêu cầu `0–100`, tối đa **6 chữ số thập phân**, lỗi `CMMSG29/41/42`. Chưa nêu rõ lỗi khi nhập quá 6 số lẻ hoặc nhập chữ (mâu thuẫn nhẹ với `CMR04` chỉ cho `0-9`). | Nếu nhập `10.1234567` (7 số lẻ) hoặc ký tự chữ/dấu âm, FE chặn gõ ngay hay trả lỗi từ BE (mã lỗi nào)? | **Option A:** FE cho nhập chữ số và 1 dấu `.`, chặn ký tự chữ/ký tự đặc biệt; nếu > 6 số lẻ hoặc sai khoảng thì trả lỗi validation từ BE (`CMMSG41/42` hoặc `CMMSG54`).<br>**Option B:** FE tự động cắt/làm tròn còn 6 số lẻ khi blur. | Tạm giả định **Option A**. | `Pending` |
+| `Q16` | `[45] & [47] Modal AS101` *(Select All & Missing Data)* | (1) Checkbox cha chọn 1 phần con lại hiển thị **Uncheck** thay vì Indeterminate (`-`).<br>(2) Giao dịch lỗi `MISSING_PAYMENT_RECEIPT` (`store_fee: null`, bug `[AS100-354]`) có cập nhật được từ `AS101` không?<br>(3) Mở lại modal `AS101` ô `[47]` có reset về `10` không? | Xác nhận 3 hành vi của `AS101`: trạng thái checkbox bán phần, xử lý record `missing_data`, và reset ô rate khi mở lại modal. | **Option A:** (1) Giữ Uncheck đúng Spec (nhưng nên cân nhắc Indeterminate); (2) Bỏ qua/báo lỗi các dòng thiếu dữ liệu thanh toán; (3) Reset về `10` mỗi lần mở modal.<br>**Option B:** Cho phép ghi đè `store_fee` kể cả dòng thiếu receipt dựa trên `base_price`. | Tạm giả định **Option A**. | `Pending` |
+| `Q17` | `Input + Công thức` *(R160 vs R204 & AS300)* | **Mâu thuẫn công thức giữa AS100 và AE800:** Trong cùng tab `Input + Công thức doanh thu`, giao dịch `エール (100GP)` ở bảng AS100 (R160) tính `70G` (`70%`), nhưng ở bảng AE800 (R204) lại ghi `60G` (`60%`). Ngoài ra R130 ghi cứng `1G = 1円` thay vì đọc master `AS300`. | Xác nhận tỷ lệ GOLD của `エール` là **70% cố định** (đọc `exchange_type=3` từ master `AS300`) đồng nhất trên cả `AS100` và `AE800`, không theo tỷ lệ rank 60%? | **Option A:** Thống nhất **70%** đọc từ master DB (`exchange_type = 3`) cho cả `AS100` và `AE800` (khớp kết luận Kou 08/09 & 27/11 ở tab `AS300`), không hardcode `1G = 1円`.<br>**Option B:** Giữ khác biệt theo rank ở `AE800`. | Tạm giả định **Option A**. | `Pending` |
+| `Q18` | `3. List Screen Events` *(R133~R142)* | Bảng Screen Events đánh **trùng 2 dòng số `8`** và thiếu 5 sự kiện (`Init Display`, `Mở modal AS101`, `CSV出力`, `Pagination`, `Sort`). | BA có cập nhật lại số thứ tự & bổ sung đủ 5 event vào bảng mục 3 để đồng bộ mapping API không? | **Option A:** Bổ sung đủ các event vào Spec để QA/Dev map 1:1 với 6 API.<br>**Option B:** Giữ nguyên Spec, QA tự bao phủ đầy đủ khi viết testcase. | Tạm giả định **Option B** (QA vẫn phủ 100% các event này trong testcase). | `Pending` |
+
+---
+
+## VI. BỘ TIÊU CHÍ NGHIỆM THU ĐẦU RA (ACCEPTANCE GATES — RULE 01)
+
+- [x] **Tiêu chí 1:** Đã quét và phân tích 100% các mục có số `[No.]` trong Spec `AS100` & modal `AS101` (từ `[0]` đến `[48]`, gồm 13 filter/nav, 16 KPI Overall, 13 KPI Period, 21 cột bảng, 3 cấu hình phí store và 9 mục modal `AS101`).
+- [x] **Tiêu chí 2:** Đã phủ đầy đủ toàn bộ các mục không có `[No.]` (`[0] Screen Access & Snapshot`, `[Header-Batch]` CR03/11, `各取引の詳細` Paging `CMR23`, `CSV出力`, `CommonSpec`, `Common MSG`, `MSG247`).
+- [x] **Tiêu chí 3:** Đã đối chiếu 1:1 với Figma (`10210-13756`, `2569-7481`, `2569-7735`), tab `Input + Công thức doanh thu`, `AS300`, và các bug thực tế tại [AS100_bugs.md](../bugs/AS100/AS100_bugs.md).
+- [x] **Tiêu chí 4:** Đã thiết lập 18 câu hỏi Q&A (`Q1`–`Q18`) với đầy đủ **Option A / Option B** và **Giả định tạm thời**.
