@@ -72,20 +72,13 @@ Bao phủ các modal thêm/sửa chi tiết, popup xác nhận thao tác hoặc 
 
 ## 2. CƠ CHẾ ÁNH XẠ VÀO THƯ VIỆN `UI_controls/` (ROUTING & PRUNING)
 
-### 2.1. Bảng Tra Cứu Nhanh Thư Viện UI_controls:
+### 2.1. Giao Thức Quét Động Thư Viện `UI_controls/` (Dynamic Discovery — Single Source of Truth):
 
-| Loại UI Control trên Spec | Thư mục & File tham chiếu trong `UI_controls/` |
-| :--- | :--- |
-| **Textbox, Input văn bản, số, ghi chú** | `input_control/01_Textbox.md`, `03_Textarea.md` |
-| **Datepicker, chọn khoảng ngày, thời gian** | `input_control/09_Date_Time_Picker.md` |
-| **Dropdown, Combobox, Auto-suggest** | `input_control/06_Dropdown_Select_Box.md`, `07_Autocomplete_Combobox.md` |
-| **Checkbox, Radio, Toggle Switch** | `input_control/04_Checkbox.md`, `05_Radio_Button.md`, `08_Toggle_Switch.md` |
-| **Nút bấm, Nút chọn nhanh, Link** | `action_control/01_Primary_Button.md`, `02_Secondary_...`, `05_Link_...` |
-| **Bảng dữ liệu danh sách (Data Grid)** | `display_control/02_Table_Data_Grid.md` |
-| **Thẻ số liệu tổng quan (Overview / KPI)** | `display_control/03_List_View_Card.md` (kết hợp công thức Spec) |
-| **Thanh phân trang (Pagination)** | `navigation_control/04_Pagination.md` |
-| **Popup xác nhận, Hộp thoại cảnh báo** | `feedback_control/01_Modal_Popup_Dialog.md`, `02_Alert_Banner.md` |
-| **Thông báo nổi (Toast / Snackbar)** | `feedback_control/03_Toast_Snackbar.md` |
+Thư mục `UI_controls/` là nguồn chuẩn duy nhất (Single Source of Truth) cho toàn bộ viewpoints kỹ thuật của các UI Control. Trước khi thiết kế testcase UI cho màn hình `[MÃ]`, bắt buộc thực hiện 3 bước:
+
+1. **Bước 1 — Trích xuất Control từ Spec:** Quét toàn bộ trường `type`, `value_jp`, `details` trong `test_specs/[MÃ]_online.json` (hoặc `[MÃ].json`) để nhận diện đủ các loại control và hành vi xuất hiện trên màn hình.
+2. **Bước 2 — Quét động thư mục `UI_controls/`:** Chạy `find UI_controls -name "*.md" | sort` để ánh xạ từng control xuất hiện trên màn hình sang các file `.md` tương ứng trong `UI_controls/`.
+3. **Bước 3 — Đọc trực tiếp & Khai báo truy vết:** Đọc trực tiếp nội dung các file `.md` khớp để nạp viewpoint trước khi viết testcase, đồng thời khai báo danh sách file đã nạp tại dòng `### UI Controls Loaded: ...` trên Header của `testcase_ui/[MÃ]_testcase.md`.
 
 ### 2.2. Ranh Giới Cắt Tỉa & Tiết Chế (Strict Anti-Over-Pruning Boundary):
 
@@ -98,62 +91,29 @@ Bao phủ các modal thêm/sửa chi tiết, popup xác nhận thao tác hoặc 
    - **Cắt tỉa các tính năng nâng cao không có trên Spec:** Nếu Dropdown trên Spec là dropdown tĩnh thông thường, bỏ qua search autocomplete, clear button `(x)` trong `06_Dropdown_Select_Box.md`; nếu Datepicker chỉ chọn ngày, bỏ qua time selection giờ/phút.
 
 2. **NHỮNG HẠNG MỤC TUYỆT ĐỐI CẤM CẮT TỈA (STRICTLY FORBIDDEN TO OVER-PRUNE):**
-   - **CẤM gom tóm tắt thanh Phân trang (Pagination):** Tuyệt đối không được gom phân trang thành 1-2 case chung chung. Bắt buộc phủ đủ tối thiểu **8 - 10 viewpoints** theo Checklist Phân trang chuẩn tại Mục 2.3.
-   - **CẤM gộp các Options của Dropdown:** Bắt buộc phải có test case kiểm tra click chọn **TỪNG OPTION CỤ THỂ** trong danh sách dropdown.
-   - **CẤM bỏ qua các Common Rules (CMR) hệ thống:** Toàn bộ các quy tắc chung như Debounce chống double-click (`CMR15`), Rút gọn số trang `…` (`CMR23`), Ràng buộc dải ngày (`CMR38`), Empty State (`CMMSG47`), Loading spinner bắt buộc phải được thiết kế thành test case độc lập.
+   - **CẤM gom tóm tắt các control phức hợp:** Mọi control có nhiều viewpoint độc lập trong `UI_controls/` (như Pagination, Dropdown từng option, Export/Download, Datepicker, Table...) đều phải phủ đủ các viewpoint thực tế áp dụng trên Spec theo đúng file đã nạp động từ `UI_controls/`.
+   - **CẤM bỏ qua các Common Rules (CMR) hệ thống:** Toàn bộ các quy tắc chung như Debounce chống double-click (`CMR15`), Rút gọn số trang `…` (`CMR23`), Ràng buộc dải ngày (`CMR38`), Empty State (`CMMSG47`), Giá trị trống vs số `0` (`CMR69`), Lỗi API 500 không hiện nhầm Empty State (`CMR70`), Loading spinner bắt buộc phải được thiết kế thành test case độc lập.
+   - **CẤM nén nội dung ở màn hình lớn (`>= 25` items Spec) & CẤM Title dạng dải:** Với màn hình có từ `25` items Spec trở lên, **BẮT BUỘC** sinh file theo từng block/section tuần tự (dùng `Append` cho các block tiếp theo) để tránh hiện tượng viết nén/gộp ở các bảng cuối. **TUYỆT ĐỐI CẤM** đặt Title dạng dải (`[8〜12]`, `[35〜45]`) hoặc ghép (`[51] & [24]`), cấm gộp nhiều cột bảng / nhiều HTTP method (`POST/PUT/DELETE`) / nhiều màn nguồn deep-link (`BF200/BF300/BF400`) vào chung 1 dòng testcase.
 
 ---
 
-### 2.3. BỘ TIÊU CHÍ BẮT BUỘC CHO COMMON CONTROLS & QUY TẮC CHUNG (MANDATORY COMMON CONTROLS & CMR CHECKLIST):
+### 2.3. QUY ƯỚC ĐẶC THÙ DỰ ÁN (PROJECT OVERRIDES — CommonSpec / CMR & CMMSG):
 
-Mọi màn hình có chứa các thành phần dùng chung (Common Controls) bắt buộc phải phủ đủ 100% danh mục viewpoints tiêu chuẩn sau:
+> [!NOTE]
+> Toàn bộ viewpoint kỹ thuật của từng UI Control được nạp trực tiếp từ `UI_controls/` (Mục 2.1). Bảng dưới đây quy định các chuẩn đặc thù dự án (CommonSpec & Common MSG) cần hòa trộn cùng viewpoints từ `UI_controls/`:
 
-#### A. Thanh Phân Trang (Pagination - `04_Pagination.md` & `CMR23`): Bắt buộc đủ 8 - 10 TCs
-1. **[UI Mặc định]:** Hiển thị thanh phân trang đầy đủ (`<<前`, các số trang, `次>>`), highlight active Trang 1, tổng số trang tính đúng = `roundup(Tổng bản ghi / PageSize)`.
-2. **[Page Size]:** Kiểm tra số bản ghi tối đa hiển thị trên mỗi trang theo Spec/CMR01 (VD: 10 dòng/trang; kiểm tra không có dropdown đổi size nếu cố định, hoặc test đổi 10/20/50 nếu có dropdown).
-3. **[Chuyển trang]:** Click trực tiếp vào số trang (1, 2, 3...) và các nút điều hướng Next (`次>>`), Previous (`<<前`), First (`<<`), Last (`>>`). Dữ liệu tải đúng, không trùng lặp, không sót bản ghi.
-4. **[Khóa nút Disabled]:** Tại Trang 1: Nút `<<前` / First bị khóa (Disabled). Tại Trang cuối: Nút `次>>` / Last bị khóa (Disabled).
-5. **[Biên 0 bản ghi]:** Khi tìm kiếm không có dữ liệu: Thanh phân trang ẩn hoàn toàn, bảng hiển thị Empty State chuẩn `CMMSG47`.
-6. **[Biên đúng Page Size (10 bản ghi)]:** Hiển thị trọn vẹn trên 1 trang duy nhất, thanh phân trang ẩn hoặc cả Prev và Next đều disabled.
-7. **[Biên Page Size + 1 (11 bản ghi)]:** Tự động tách thành 2 trang: Trang 1 có 10 dòng đầu, Trang 2 có đúng 1 dòng lẻ cuối cùng.
-8. **[Đồng bộ Tìm kiếm & Bộ lọc (Reset Page 1)]:** Khi đang đứng ở Trang > 1 mà thay đổi bộ lọc hoặc bấm nút Tìm kiếm (`検索`) mới $\rightarrow$ **Bắt buộc tự động Reset về Trang 1** (chống lỗi đứng ở trang rỗng); khi chuyển qua lại giữa các trang thì bảo lưu bộ lọc.
-9. **[Rút gọn số trang '…' (CMR23)]:** Khi tổng số trang > 7, dãy số trang tự động rút gọn bằng ký hiệu `…` (VD: `<<前 1 2 3 4 5 … 11 次>>`). Click vào `…` mở ô input nhỏ để nhập số trang chuyển nhanh.
-10. **[URL Tampering & Negative]:** Ô input tại `…` chặn ký tự cấm; khi người dùng cố tình sửa tham số `?page=` trên URL (VD: `?page=-1`, `?page=99999`, `?page=abc`) thì hệ thống xử lý an toàn đưa về Trang 1 hoặc Trang cuối, tuyệt đối không bị lỗi 500 hoặc crash trắng trang.
-
-#### B. Hộp Chọn Xổ Xuống (Dropdown / Pulldown - `06_Dropdown_Select_Box.md`):
-1. **[Hiển thị & Mặc định]:** Hiển thị đúng giá trị mặc định kèm icon mũi tên xổ xuống, mở dropdown hiển thị đầy đủ danh sách options tiếng Nhật đúng thứ tự Spec.
-2. **[Chọn từng Option]:** Bắt buộc thiết kế test case kiểm tra click chọn **TỪNG OPTION CỤ THỂ** trong dropdown (dropdown đóng lại và ô tiếp nhận chính xác giá trị vừa chọn).
-3. **[Đóng khi click ngoài]:** Click ra ngoài vùng dropdown thì dropdown tự động đóng lại và giữ nguyên giá trị trước đó.
-4. **[Phụ thuộc động & Auto-switch (Cascade Dropdown)]:** Nếu danh sách options của Dropdown B thay đổi theo giá trị của Dropdown A, bắt buộc test toàn bộ ma trận tùy chọn và quy tắc Auto-switch / Fallback về giá trị mặc định hợp lệ.
-
-#### C. Bộ Chọn Khoảng Thời Gian (Datepicker - `09_Date_Time_Picker.md` & `CMR38`):
-1. **[Giao diện & Mặc định]:** Hiển thị icon lịch, giá trị mặc định Từ ngày (ngày 01 tháng trước) và Đến ngày (ngày cuối tháng trước 23:59:59) theo giờ JST hoặc theo Spec.
-2. **[Chọn lịch]:** Mở popup lịch trực quan, chọn khoảng ngày hợp lệ, chọn cùng một ngày (Từ ngày = Đến ngày).
-3. **[Ràng buộc thời gian (CMR38)]:** Chặn chọn ngày Đến nhỏ hơn ngày Từ (End Date < Start Date) ngay trên popup lịch (làm mờ ngày cấm) và khi nhập tay.
-4. **[Nhập liệu bàn phím & Validation]:** Nhập trực tiếp chuỗi ngày hợp lệ `YYYY/MM/DD`, chặn nhập ký tự chữ/ký tự đặc biệt, chặn ngày không tồn tại trên lịch (VD: `2026/02/31`), tự động trim khoảng trắng thừa ở đầu và cuối chuỗi paste.
-5. **[Xóa trắng]:** Xóa trắng ô ngày thì khi tìm kiếm hệ thống không giới hạn mốc thời gian đó.
-6. **[Click ngoài]:** Click ra ngoài popup lịch tự động đóng lại.
-
-#### D. Nhóm Nút Thao Tác (Action Buttons: Search, Reset, Export - `01_Primary_Button.md`, `02_Secondary...`, `01_Direct_Download...`):
-1. **[Nút Tìm kiếm 検索]:**
-   - Tìm kiếm theo bộ lọc mặc định.
-   - Tìm kiếm theo từng tiêu chí riêng lẻ.
-   - Tìm kiếm kết hợp đồng thời nhiều tiêu chí (Logic AND).
-   - Chống double-click (Debounce - `CMR15`): Tạm thời vô hiệu hóa nút trong khi gọi API để tránh spam request.
-   - Trạng thái Loading (Spinner / Skeleton screen): Hiển thị hiệu ứng loading trên bảng trong suốt thời gian API phản hồi.
-2. **[Nút Xóa bộ lọc クリア]:** Khôi phục toàn bộ các trường lọc về giá trị mặc định ban đầu và **tự động kích hoạt tìm kiếm tải lại dữ liệu bảng**.
-3. **[Nút Xuất file CSV出力]:** Tải file CSV thành công, định dạng mã hóa UTF-8 with BOM (đảm bảo không bị vỡ font tiếng Nhật/Unicode trên Microsoft Excel), tên file chuẩn Spec/CMR, nội dung chứa đúng các bản ghi khớp bộ lọc hiện tại.
-
-#### E. Bảng Dữ Liệu & Trạng Thái Rỗng (Data Grid & Empty State - `02_Table_Data_Grid.md`, `06_Empty_State.md`):
-1. **[Header & Căn lề]:** 1 TC/cột kiểm tra tên header + quy tắc căn lề chuẩn (Chữ căn trái, Số/Tiền/Phần trăm căn phải, Ngày/Trạng thái căn giữa).
-2. **[Data Mapping từng dòng (`<td>`)]:** Mapping chính xác dữ liệu từ DB, định dạng dấu phẩy phân cách hàng nghìn cho số tiền/điểm, định dạng ngày giờ chuẩn `YYYY/MM/DD HH:MM:SS`, hiển thị ký tự gạch ngang `ー` cho dữ liệu trống hoặc không áp dụng.
-3. **[Link điều hướng]:** Các cột chứa liên kết chi tiết (Username, Stream ID...) click mở tab mới `target="_blank"`, bảo lưu trang gốc.
-4. **[Empty State (CMMSG47)]:** Khi tìm kiếm không có bản ghi nào, hiển thị thông báo rỗng chuẩn căn giữa bảng `一致する検索結果はありません。`, ẩn thanh phân trang và đưa các thẻ tổng quan về 0.
-
-#### F. Xử Lý Ngoại Lệ & Phân Quyền Hệ Thống (Error Handling & RBAC):
-1. **[Mất mạng]:** Ngắt mạng Internet hiển thị thông điệp chuẩn `CMMSG8: 通信に失敗しました。電波の良い場所で再度お試しください。` (hoặc `CMMSG8: ネットワークエラー。接続を確認してください。`).
-2. **[Lỗi máy chủ 500]:** API trả về 500 hiển thị thông điệp chuẩn `CMMSG1: 予期しないサーバーエラーが発生しました。` kèm nút Thử lại (Retry).
-3. **[Phân quyền Role]:** Kiểm tra quyền xem, thao tác và xuất dữ liệu nhạy cảm giữa các nhóm tài khoản (Master Admin, Admin, Monitor/Giám sát viên).
+| Mã Quy Chuẩn | Phạm vi áp dụng | Hành vi đặc thù bắt buộc kiểm thử |
+| :---: | :--- | :--- |
+| **`CMR14`** | Datepicker / Ngày giờ | Định dạng chuẩn `yyyy/mm/dd` (hoặc `yyyy/mm/dd hh:mm`), múi giờ **`JST (UTC+9)`**. |
+| **`CMR15`** | Nút Submit / Search / Export | Chống double-click (Debounce): tạm thời vô hiệu hóa nút khi đang gọi API, kèm hiệu ứng Loading. |
+| **`CMR23`** | Thanh phân trang (Pagination) | Mặc định `10 dòng/trang`, hiển thị `全 N 件中 a〜b 件を表示`, rút gọn dãy số trang bằng `…` khi `> 7` trang, click `…` mở ô nhập số trang chuyển nhanh, tự reset về trang 1 khi tìm kiếm mới. |
+| **`CMR38`** | Khoảng thời gian (Date Range) | Chặn chọn ngày ngược (`開始日 > 終了日`) ngay trên giao diện lịch và khi nhập tay. |
+| **`CMR48`** | Text dài / Overflow | Chuỗi dài hoặc full-width JP tự động xuống dòng hoặc cắt `...` gọn gàng, không vỡ layout bảng. |
+| **`CMR69`** | Giá trị trống vs số `0` | Ô không áp dụng hiển thị đồng nhất ký tự gạch ngang toàn giác `ー`; giá trị thực bằng `0` phải hiển thị rõ `0` (không thay bằng `ー` hoặc để trống). |
+| **`CMR70`** | Lỗi API 500 & Timeout | Khi API trả 500 chỉ hiển thị `CMMSG1`, tuyệt đối không hiển thị nhầm Empty State `CMMSG47`; khi Timeout dừng spinner an toàn và cho phép Retry. |
+| **`CMMSG47`** | Empty State | Khi tìm kiếm trả về 0 bản ghi: hiển thị `一致する検索結果はありません。`, ẩn thanh phân trang, disable nút Export tương ứng. |
+| **`CMMSG8` / `CMMSG1`** | Mất mạng / Lỗi Server 500 | Hiển thị đúng thông báo lỗi chuẩn (`CMMSG8` khi Offline, `CMMSG1` khi HTTP 500), không lộ stacktrace. |
+| **RBAC & Data Isolation** | Toàn hệ thống | Kiểm tra phân quyền giữa các vai trò (Admin / Agency / User), chặn truy cập chưa đăng nhập (`401`), chặn IDOR / API ngoài phạm vi quyền (`403`). |
 
 ---
 
