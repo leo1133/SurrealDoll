@@ -2,14 +2,20 @@
 """
 Automated Quality Gate (3-Gate Audit) for SurrealDoll UI & API Testcase Markdown files.
 Detects bundled/compressed testcases (violating Atomic Test Case rule), header count mismatches,
-missing required columns, and automation ratio violations.
+missing required columns, automation ratio violations, and dynamically verifies UI_controls/ loading
+against the screen's Spec JSON.
 Usage:
     python3 scripts/audit_testcases.py <file1.md> [file2.md ...]
 """
 
+import json
 import re
 import sys
 from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+UI_CONTROLS_DIR = ROOT_DIR / "UI_controls"
+TEST_SPECS_DIR = ROOT_DIR / "test_specs"
 
 TC_ROW_RE = re.compile(r"^\|\s*`?\[([A-Za-z0-9_\s-]+)\]`?\s*\|")
 RANGE_BUNDLING_RE = re.compile(
@@ -20,6 +26,13 @@ MULTI_BOUNDARY_RE = re.compile(
     re.IGNORECASE,
 )
 MULTI_ERROR_RE = re.compile(r"(\bCMMSG8\b.*\bCMMSG1\b|\bCMMSG1\b.*\bCMMSG10\b|\bCMMSG43\b.*\bCMMSG45\b)")
+RANGE_TITLE_RE = re.compile(r"\[\d+\s*[〜~-]\s*\d+\]|\[\d+\]\s*&\s*\[\d+\]")
+MULTI_COL_BUNDLING_RE = re.compile(
+    r"(?:hiển thị\s+\d+\s+cột|tất cả\s+\d*\s*cột|(?:header|căn lề).*#\d+\s*[〜~]\s*#?\d+)", re.IGNORECASE
+)
+MULTI_METHOD_RE = re.compile(r"\b(?:POST|PUT|PATCH|DELETE)\s*/\s*(?:POST|PUT|PATCH|DELETE)\b", re.IGNORECASE)
+MULTI_SCREEN_RE = re.compile(r"\b[A-Z]{2}\d{3}\s*/\s*[A-Z]{2}\d{3}\s*/\s*[A-Z]{2}\d{3}\b")
+UI_CONTROLS_HEADER_RE = re.compile(r"UI\s*Controls\s*Loaded\s*:\s*(.+)$", re.IGNORECASE)
 VALID_AUTO_TAGS = ("Auto-UI", "Auto-API", "Auto-Data", "Manual-Only")
 
 
@@ -28,6 +41,133 @@ def parse_cells(line: str) -> list[str]:
     raw_cells = re.split(r"(?<!\\)\|", line.strip().strip("|"))
     parts = [c.replace(r"\|", "|").strip() for c in raw_cells]
     return parts
+
+
+def discover_ui_control_dirs() -> dict[str, set[str]]:
+    """Quét động toàn bộ thư mục con & token từ khóa ngay từ cây UI_controls/ hiện tại."""
+    if not UI_CONTROLS_DIR.exists():
+        return {}
+    dir_tokens: dict[str, set[str]] = {}
+    for sub in sorted(UI_CONTROLS_DIR.iterdir()):
+        if not sub.is_dir():
+            continue
+        tokens: set[str] = set()
+        # Lấy token từ tên thư mục và tên các file .md bên trong
+        for name in [sub.name] + [p.stem for p in sub.glob("*.md")]:
+            for tok in re.split(r"[^a-zA-Z0-9]+", name.lower()):
+                if len(tok) >= 3 and not tok.isdigit() and tok not in ("control", "controls", "tong", "quan", "file"):
+                    tokens.add(tok)
+        dir_tokens[sub.name] = tokens
+    return dir_tokens
+
+
+def find_spec_json(tc_path: Path) -> Path | None:
+    """Tìm file test_specs/[MÃ]_online.json hoặc [MÃ].json tương ứng với [MÃ]_testcase.md."""
+    code = tc_path.name.replace("_testcase.md", "").strip()
+    for candidate in (
+        TEST_SPECS_DIR / f"{code}_online.json",
+        TEST_SPECS_DIR / f"{code}.json",
+    ):
+        if candidate.exists():
+            return candidate
+    return None
+
+
+def audit_dynamic_ui_controls(path: Path, lines: list[str]) -> list[str]:
+    """
+    Cổng kiểm định nạp động UI_controls/ (2 lớp):
+      Lớp 1: Bắt buộc khai báo 'UI Controls Loaded:' trên Header & 100% file phải tồn tại thật trong UI_controls/.
+      Lớp 2: Nếu có test_specs/[MÃ]_online.json, đối chiếu động loại control trong Spec với các thư mục UI_controls/ đang có.
+    """
+    errors: list[str] = []
+    loaded_raw: str | None = None
+    for line in lines[:25]:
+        m = UI_CONTROLS_HEADER_RE.search(line)
+        if m:
+            loaded_raw = m.group(1).strip()
+            break
+
+    if not loaded_raw:
+        errors.append(
+            "[UI_controls Gate]: Thiếu dòng khai báo 'UI Controls Loaded: ...' ở phần Header (25 dòng đầu) theo Rule 02 Mục 2.1."
+        )
+        return errors
+
+    declared_files = [
+        p.strip().strip("`").removeprefix("UI_controls/")
+        for p in re.split(r"[,;·]+", loaded_raw)
+        if p.strip().strip("`")
+    ]
+    if not declared_files:
+        errors.append("[UI_controls Gate]: Danh sách 'UI Controls Loaded' đang trống.")
+        return errors
+
+    loaded_dirs: set[str] = set()
+    for rel in declared_files:
+        full = UI_CONTROLS_DIR / rel
+        if not full.exists() or not full.is_file():
+            errors.append(f"[UI_controls Gate]: File khai báo không tồn tại trong UI_controls/: '{rel}'")
+        else:
+            if len(Path(rel).parts) >= 2:
+                loaded_dirs.add(Path(rel).parts[0])
+
+    # Lớp 2: Đối chiếu động với test_specs/[MÃ]_online.json (nếu có)
+    spec_path = find_spec_json(path)
+    if spec_path:
+        try:
+            spec_data = json.loads(spec_path.read_text(encoding="utf-8"))
+        except Exception:
+            spec_data = None
+        if isinstance(spec_data, dict) and isinstance(spec_data.get("items"), list):
+            spec_types = {
+                str(it.get("type", "")).lower().strip()
+                for it in spec_data["items"]
+                if isinstance(it, dict) and str(it.get("type", "")).strip() not in ("", "-")
+            }
+            spec_text = " ".join(
+                f"{it.get('value_jp', '')} {it.get('type', '')}"
+                for it in spec_data["items"]
+                if isinstance(it, dict)
+            ).lower()
+
+            # Quét động các thư mục có sẵn trong UI_controls/
+            available_dirs = discover_ui_control_dirs()
+            # Khớp động nhóm chính dựa trên token từ Spec với cây UI_controls/ thực tế
+            spec_signals: set[str] = set()
+            for t in spec_types:
+                for tok in re.split(r"[^a-zA-Z0-9]+", t):
+                    if tok:
+                        spec_signals.add(tok)
+            if "pulldown" in spec_signals or "select" in spec_signals:
+                spec_signals.add("dropdown")
+            if "datepicker" in spec_signals:
+                spec_signals.add("date")
+            if "csv" in spec_text or "export" in spec_text or "download" in spec_text:
+                spec_signals.update({"csv", "export", "download"})
+
+            # Kiểm tra các thư mục cốt lõi có token khớp trực tiếp với Spec
+            for dname, dtokens in available_dirs.items():
+                if dname in loaded_dirs:
+                    continue
+                # Chỉ yêu cầu nếu có tín hiệu mạnh từ Spec khớp chính xác với nhóm thư mục
+                strong_match = False
+                if dname == "download_export" and ({"csv", "export", "download"} & spec_signals):
+                    strong_match = True
+                elif dname == "navigation_control" and ({"pagination", "breadcrumb", "breadcrumbs"} & spec_signals):
+                    strong_match = True
+                elif dname == "input_control" and ({"input", "textbox", "dropdown", "date", "checkbox", "radio"} & spec_signals):
+                    strong_match = True
+                elif dname == "action_control" and ("button" in spec_signals):
+                    strong_match = True
+                elif dname == "display_control" and ({"table", "grid", "card", "badge"} & spec_signals):
+                    strong_match = True
+
+                if strong_match:
+                    errors.append(
+                        f"[UI_controls Dynamic Coverage]: Spec ({spec_path.name}) có control thuộc nhóm '{dname}/' nhưng chưa nạp file nào từ '{dname}/' trong 'UI Controls Loaded'."
+                    )
+
+    return errors
 
 
 def audit_file(path: Path) -> list[str]:
@@ -49,7 +189,7 @@ def audit_file(path: Path) -> list[str]:
         errors.append("No testcase rows found matching `| [ID] | ...`")
         return errors
 
-    # 1. Check Dashboard Total Testcases for UI
+    # 1. Check Dashboard Total Testcases & Dynamic UI_controls Gate for UI
     if is_ui:
         for line in lines[:25]:
             m = re.search(r"\*\*Total Testcases\*\*\s*\|\s*\*\*(\d+)\*\*", line)
@@ -60,6 +200,7 @@ def audit_file(path: Path) -> list[str]:
                         f"Dashboard Total Testcases ({declared}) != actual rows ({len(tc_rows)})"
                     )
                 break
+        errors.extend(audit_dynamic_ui_controls(path, lines))
 
     # 2. Check each row for bundling & required columns
     auto_count = 0
@@ -84,6 +225,14 @@ def audit_file(path: Path) -> list[str]:
             title, big_item, feasibility = cells[1], cells[2], cells[7]
             if not title or not big_item:
                 errors.append(f"Line {line_no} [{tc_id}]: Blank Title or Big item")
+            if RANGE_TITLE_RE.search(title):
+                errors.append(f"Line {line_no} [{tc_id}]: Range/Combined Title forbidden ('{RANGE_TITLE_RE.search(title).group(0)}' in Title)")
+            if MULTI_COL_BUNDLING_RE.search(big_item):
+                errors.append(f"Line {line_no} [{tc_id}]: Multiple table columns bundled in Big item ('{MULTI_COL_BUNDLING_RE.search(big_item).group(0)}')")
+            if MULTI_METHOD_RE.search(big_item):
+                errors.append(f"Line {line_no} [{tc_id}]: Multiple HTTP methods bundled in Big item ('{MULTI_METHOD_RE.search(big_item).group(0)}')")
+            if MULTI_SCREEN_RE.search(big_item):
+                errors.append(f"Line {line_no} [{tc_id}]: >= 3 source screens bundled in Big item ('{MULTI_SCREEN_RE.search(big_item).group(0)}')")
             if not any(feasibility.startswith(tag) for tag in VALID_AUTO_TAGS):
                 errors.append(f"Line {line_no} [{tc_id}]: Invalid Automation Feasibility '{feasibility}'")
             elif feasibility.startswith("Manual-Only"):

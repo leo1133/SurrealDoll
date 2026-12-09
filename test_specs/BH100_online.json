@@ -1,0 +1,717 @@
+{
+  "metadata": {
+    "screen_id": "BH100",
+    "title": "BH100_Revenue Analysis (売上管理 / 売上分析ダッシュボード)",
+    "created_by": "Claude (Uyên giao 26/11)",
+    "created_date": "2026/11/26",
+    "updated_date": "2026/12/07 — cập nhật theo 外部設計書 第2版 KH chốt",
+    "html_link": "https://drive.google.com/file/d/19U1LgplpthYYNXpNvbaJhMIPWjoBtOjD/view?usp=drive_link",
+    "testcase_link": "https://docs.google.com/spreadsheets/d/14zgW-_9ei3vn56LJCOKdblKWLyHWdN7-/edit?usp=drive_link&ouid=117768342883888585104&rtpof=true&sd=true",
+    "source_spreadsheet_id": "1pxox5GcjOXwKadMnzOa765ptG2huPJSxCiWsrH0_h7Y",
+    "source_sheet": "BH100",
+    "source_gid": 2101085537
+  },
+  "items": [
+    {
+      "no": "0",
+      "value_jp": "-",
+      "placeholder_jp": "-",
+      "type": "-",
+      "required": "-",
+      "details": "⚠ Bản agency của AD303, CHỈ XEM (không có 報酬記録追加 (thêm record thưởng) / sửa / xoá / 支払明細書 (bảng kê thanh toán)).\n\n⚠ Khác AD303\n・Doanh thu hiện bằng P (1GP = 1P, 1円 (yên) = 1P), tính cả GP.\n・Bỏ エール (cổ vũ) / ギフトガチャ (gacha quà) / 宝箱 (rương báu).\n・Thêm: ô 利用者 (người dùng) #2, 昨日 (hôm qua) #5, lọc #47〜50, cột ランク (rank) #51.\n\nĐích đến:\n・Sidebar → mặc định (全ライバー = tất cả liver, 先月 = tháng trước).\n・BF200 / BF300 / BF400 / BG200: click user không phải liver mình → điền ID vào #2 và tìm (liver mình → BC200).\n\nPhạm vi dữ liệu (theo 事務所 (agency) tại thời điểm giao dịch):\n・Chỉ giao dịch khi liver đang 所属済み (đã thuộc) / 退所申請中 (đang xin rời).\n・Không hiện: trước khi vào, sau khi rời, liver 申請中 (đang xin vào).\n・退所済み (đã rời): hiện giao dịch lúc còn thuộc + nhãn 「退所済み」; vào lại thì hiện tiếp.\n・Mọi admin agency xem như nhau.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "1",
+      "value_jp": "ホーム > 売上管理",
+      "placeholder_jp": "-",
+      "type": "breadcrumb",
+      "required": "-",
+      "details": "",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "-",
+      "value_jp": "売上管理",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "2",
+      "value_jp": "-",
+      "placeholder_jp": "利用者名・ID",
+      "type": "input(textbox)",
+      "required": "-",
+      "details": "利用者 (người dùng = người trả tiền: tặng gift… cho liver, mua familia). \nNhập 1 phần tên hoặc ユーザーID (ID user) → khớp 1 phần, không phân biệt hoa / thường. \nTrống = không lọc. \nEnter = 検索 (tìm kiếm, #6).\n\nĐi từ BF200 / BF300 / BF400 / BG200 (user không phải liver mình): điền sẵn ID user đó rồi tìm luôn.\n\n⚠ Khớp 1 phần nên điền ID 200105 cũng ra user có ID chứa 200105 (vd 2001050)",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "3",
+      "value_jp": "全ライバー / {liver}",
+      "placeholder_jp": "-",
+      "type": "pulldown",
+      "required": "-",
+      "details": "全ライバー (tất cả liver thuộc agency của mình) / tên liver. Chọn 1 liver.  Mặc định 全ライバー = không lọc.\n\nDanh sách: liver của 事務所 (agency) ở trạng thái 所属済み (đã thuộc) / 退所申請中 (đang xin rời) / 退所済み (đã rời); liver đã rời hiện 「{tên}（退所済み）」. Không có liver 申請中 (đang xin vào).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "4",
+      "value_jp": "開始日 〜 終了日",
+      "placeholder_jp": "開始日 / 終了日",
+      "type": "datepicker",
+      "required": "-",
+      "details": "開始日 (ngày bắt đầu) 〜 終了日 (ngày kết thúc). \nLọc theo 開始日時 (giờ bắt đầu, #20) của giao dịch, gồm cả 2 đầu (yyyy/mm/dd, JST, CMR14).\n\nMặc định: ngày 1 〜 ngày cuối tháng trước.\nChặn chọn ngày ngược trên UI (CMR38). Không có nút xoá ngày — luôn có giá trị.\nÁp cho: khối #8, bảng #18, bảng #33 (theo 振込日 = ngày chuyển tiền).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "5",
+      "value_jp": "今日 / 昨日 / 今週 / 今月 / 先月",
+      "placeholder_jp": "-",
+      "type": "button",
+      "required": "-",
+      "details": "Nút chọn nhanh kỳ — điền 期間 (kỳ) rồi lọc ngay:\n・今日 (hôm nay) = hôm nay〜hôm nay\n・昨日 (hôm qua) = hôm qua〜hôm qua (v2 thêm)\n・今週 (tuần này) = Thứ 2〜Chủ nhật tuần này\n・今月 (tháng này) = ngày 1〜cuối tháng này\n・先月 (tháng trước) = ngày 1〜cuối tháng trước\nNút khớp với kỳ đang chọn thì sáng lên.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "6",
+      "value_jp": "検索",
+      "placeholder_jp": "-",
+      "type": "button",
+      "required": "-",
+      "details": "検索 (tìm kiếm). Lọc AND #2, #3, #4, #47〜50; về trang 1 cả 2 bảng.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "7",
+      "value_jp": "クリア",
+      "placeholder_jp": "-",
+      "type": "button",
+      "required": "-",
+      "details": "クリア (xoá điều kiện). Về mặc định: #2 trống, #3 全ライバー (tất cả liver), #4 tháng trước, #47〜50 tất cả; sort về 開始日時 (giờ bắt đầu) mới → cũ; tìm lại.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "47",
+      "value_jp": "カテゴリー / Vライバー / 2.5次元V",
+      "placeholder_jp": "-",
+      "type": "pulldown",
+      "required": "-",
+      "details": "カテゴリー (loại liver): Vライバー (V-liver) / 2.5次元V (V 2.5D). Lọc theo loại liver TẠI THỜI ĐIỂM giao dịch (#24).\nMặc định hiện chữ 「カテゴリー」 = tất cả. (v2 thêm)",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "48",
+      "value_jp": "全サービス / ギフト / ウィスパー / 2ショットチケット消費 / クラス参加 / バックナンバー購入",
+      "placeholder_jp": "-",
+      "type": "pulldown",
+      "required": "-",
+      "details": "サービス (loại giao dịch, #26): \n\n全サービス (tất cả — mặc định) / ギフト (gift) / ウィスパー (whisper — tin nhắn riêng trả phí) / 2ショットチケット消費 (dùng vé 2shot) / クラス参加 (tham gia class familia) / バックナンバー購入 (mua backnumber familia).\nChọn クラス参加 / バックナンバー購入 (giao dịch familia) → #49, #50 disabled.\n\n⚠ nếu #49 / #50 đang có giá trị rồi mới chọn familia → đề xuất tự về 「すべて」 (tất cả). (v2 thêm)",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "49",
+      "value_jp": "配信状態 / 通常 / 2ショット / ファミリア限定",
+      "placeholder_jp": "-",
+      "type": "pulldown",
+      "required": "-",
+      "details": "配信状態 (loại stream, #25): 通常 (thường) / 2ショット (2shot) / ファミリア限定 (chỉ cho familia). Mặc định hiện chữ 「配信状態」 = tất cả.\nChọn 1 giá trị → chỉ còn giao dịch trong stream (giao dịch familia bị loại).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "50",
+      "value_jp": "GP/P / GP / P",
+      "placeholder_jp": "-",
+      "type": "pulldown",
+      "required": "-",
+      "details": "GP/P: loại point người xem đã trả (#28) — GP (gift point) / P (point). Mặc định hiện chữ 「GP/P」 = tất cả.\nChọn GP hoặc P → giao dịch familia bị loại.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "8",
+      "value_jp": "条件内の売上\n{yyyy/mm/dd} 〜 {yyyy/mm/dd}\n{điều kiện}",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "条件内の売上 (doanh thu trong điều kiện lọc), đơn vị P (KHÔNG hiện yên). Theo cả #2, #3, #4, #47〜50 = tổng các dòng của bảng #18.\n\nDòng phụ: 「全ライバー・全利用者」 (tất cả liver · tất cả user) hoặc các điều kiện đang lọc ngoài kỳ (vd 「利用者：Mika で絞り込み中」 = đang lọc theo user Mika).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "9",
+      "value_jp": "報酬ポイント合計（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬ポイント合計 (tổng point tính thưởng) = #10 + #11 + #12.\n\nGồm giao dịch người xem trả bằng P / GP và giao dịch familia (1GP = 1P, 1円 = 1P). KHÔNG gồm エール (cổ vũ) / ギフトガチャ (gacha quà) / 宝箱 (rương báu).\nThanh ngang = tỷ lệ 3 khoản (khoản = 0 không vẽ; tổng = 0 → thanh xám).\n(v1: 合計売上（円）= tổng doanh thu (yên), không tính GP — đổi ở v2. AD303 #21 vẫn hiện yên.)",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "10",
+      "value_jp": "カラオケ以外ポイント（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "カラオケ以外ポイント (point ngoài karaoke): tổng P + GP tiêu trong stream không phải karaoke (1GP = 1P).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "11",
+      "value_jp": "カラオケポイント（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "カラオケポイント (point karaoke): tổng P + GP tiêu trong stream karaoke (1GP = 1P).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "12",
+      "value_jp": "ファミリア報酬P換算（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "ファミリア報酬P換算 (doanh thu familia quy ra P): tổng tiền giao dịch familia (クラス参加 tham gia class + バックナンバー購入 mua backnumber), \n1円 = 1P (×100%)",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "13",
+      "value_jp": "未精算の報酬ポイント\n{yyyy/mm/dd hh:mm} 時点",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "未精算の報酬ポイント (point thưởng chưa quyết toán) = số P agency còn được nhận thưởng (như “kho P” của agency). Giống AD303 #6〜9; màn này chỉ xem.\n\nCách số dư thay đổi (thao tác của admin bên master):\n・Admin trả thưởng: tạo record ở AD3031, nhập số P dùng cho lần thưởng theo 3 loại (カラオケ以外 / カラオケ / ファミリア), mỗi loại tối đa bằng số dư hiện có của loại đó, và nhập 報酬率 (tỷ lệ thưởng). Lưu xong: số dư từng loại bị trừ đi số P đã nhập;\n・Admin sửa record (AD3032): P cũ của record được cộng lại vào số dư, rồi trừ theo số P mới.\n・Admin xoá record: P của record được cộng lại vào số dư.\n・Doanh thu mới của liver thuộc agency → số dư tăng.\n\nVí dụ: số dư カラオケ以外ポイント đang là 59,870 P. Admin trả thưởng tháng 10, nhập カラオケ以外 50,000 P, 報酬率 30% → 報酬額 (tiền thưởng) = 15,000円; số dư カラオケ以外ポイント còn 9,870 P. Admin xoá record này → số dư về lại 59,870 P.\n\nHiển thị:\n・Tiêu đề kèm ngày giờ lấy số dư (時点 = tính đến lúc) = lúc mở / tải lại màn. Ví dụ: 「2026/11/26 15:00 時点」.\n・Không thay đổi theo điều kiện tìm (kỳ, liver, user…) — luôn là số dư hiện tại của cả agency. Dòng phụ 「検索条件に関係なく、現時点の残高を表示します」 = hiện số dư hiện tại, không phụ thuộc điều kiện tìm.\n・Quy đổi giống khối #8: 1GP = 1P, familia 1円 = 1P.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "14",
+      "value_jp": "報酬ポイント合計（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬ポイント合計 (tổng point tính thưởng) = #15 + #16 + #17.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "15",
+      "value_jp": "カラオケ以外ポイント（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "カラオケ以外ポイント (point ngoài karaoke) còn lại.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "16",
+      "value_jp": "カラオケポイント（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "カラオケポイント (point karaoke) còn lại.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "17",
+      "value_jp": "ファミリア報酬P換算（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "ファミリア報酬P換算 (doanh thu familia quy ra P) còn lại",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "18",
+      "value_jp": "各取引の詳細",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "各取引の詳細 (chi tiết từng giao dịch) — cột như AD303 #25〜36 NHƯNG: số tiền hiện bằng P (#29〜31), thêm cột ランク (rank, #51), không hiện エール / ギフトガチャ / 宝箱.\n\nThứ tự cột: #20 → #21 → #22 → #23 → #51 → #24 → #25 → #26 → #27 → #28 → #29 → #30 → #31.\n\nGiao dịch trong stream chỉ ghi nhận khi stream kết thúc.\nMặc định sort 開始日時 (giờ bắt đầu) mới → cũ. 10 dòng / trang (CMR23).\nKhông có kết quả: CMMSG47 「一致する検索結果はありません。」 (không có kết quả phù hợp).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "19",
+      "value_jp": "CSV出力",
+      "placeholder_jp": "-",
+      "type": "button",
+      "required": "-",
+      "details": "CSV出力 (xuất CSV). Tải toàn bộ dòng khớp điều kiện (mọi trang), cột như bảng (gồm rank, số P). Tên file: {start_date}-{end_date}.csv (YYYY-MM-DD-YYYY-MM-DD.csv, như AD303 #42). 0 件 (0 dòng) → disabled.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "20",
+      "value_jp": "開始日時",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "開始日時 (giờ bắt đầu). Stream: giờ bắt đầu stream; familia: thời điểm giao dịch. yyyy/mm/dd hh:mm. Click header: đổi mới → cũ ⇔ cũ → mới.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "21",
+      "value_jp": "終了日時",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "終了日時 (giờ kết thúc). Stream: giờ kết thúc stream; familia: 「ー」. Sort được; dòng 「ー」 luôn ở cuối.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "22",
+      "value_jp": "利用者",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "利用者 (người dùng thực hiện giao dịch): {username} ({userID}) 2 dòng.\nNẾU Là liver của agency mình → nhãn 「ライバー」 (liver) cạnh tên + link sang BC200; \n\ncòn lại không nhãn, không link (khác AS100 #18 → AE200: agency không có màn chi tiết user).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "23",
+      "value_jp": "ライバー",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "ライバー (liver nhận doanh thu): {tên} ({ID}) → click sang BC200. Liver đã rời agency → nhãn 「退所済み」 (đã rời) cạnh tên.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "51",
+      "value_jp": "ランク",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "ランク (rank) của liver TẠI THỜI ĐIỂM giao dịch (vd S0, A1, A2, B1). KHÔNG hiện 報酬率 (tỷ lệ thưởng).\n\n⚠ BE: cần lưu / trả rank theo thời điểm giao dịch (không phải rank hiện tại).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "24",
+      "value_jp": "カテゴリー",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "カテゴリー (loại liver): Vライバー (V-liver) / 2.5次元V (V 2.5D) — lấy theo thời điểm giao dịch (như AS100 #24).",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "25",
+      "value_jp": "配信状態",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "配信状態 (loại stream): 通常 (thường) / 2ショット (2shot) / ファミリア限定 (chỉ cho familia); không phải stream → 「ー」.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "26",
+      "value_jp": "サービス",
+      "placeholder_jp": "-",
+      "type": "badge",
+      "required": "-",
+      "details": "サービス (loại giao dịch): ギフト (gift) / ウィスパー (whisper) / 2ショットチケット消費 (dùng vé 2shot) / クラス参加 (tham gia class) / バックナンバー購入 (mua backnumber). Màu badge như AS100.\n\nKHÔNG có エール (cổ vũ) / ギフトガチャ (gacha quà) / 宝箱 (rương báu) — loại từ v2.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "27",
+      "value_jp": "元ソース",
+      "placeholder_jp": "-",
+      "type": "link",
+      "required": "-",
+      "details": "元ソース (nguồn giao dịch). Stream: stream ID → click sang BF300 phần 配信アーカイブ閲覧 (xem lại archive). Không phải stream → 「ー」.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "28",
+      "value_jp": "GP/P",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "GP/P: số point đã dùng — {n} P hoặc {n} GP; familia → 「ー」.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "29",
+      "value_jp": "カラオケ以外ポイント（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "カラオケ以外ポイント (point ngoài karaoke): P / GP tiêu trong stream không phải karaoke (1GP = 1P); không thuộc → 「ー」.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "30",
+      "value_jp": "カラオケポイント（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "カラオケポイント (point karaoke): P / GP tiêu trong stream karaoke (1GP = 1P); không thuộc → 「ー」.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "31",
+      "value_jp": "ファミリア報酬P換算（P）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "ファミリア報酬P換算 (doanh thu familia quy ra P): tiền giao dịch familia, 1円 = 1P (×100%); không thuộc → 「ー」.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "32",
+      "value_jp": "全 N 件中 a〜b 件を表示 « ‹前 1 次› »",
+      "placeholder_jp": "-",
+      "type": "pagination",
+      "required": "-",
+      "details": "「全 N 件中 a〜b 件を表示」 = hiển thị dòng a〜b trên tổng N dòng; 前 / 次 = trang trước / sau. 10 dòng / trang. CMR23.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "33",
+      "value_jp": "報酬履歴",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬履歴 (lịch sử thưởng admin trả cho agency), do admin tạo ở AD3031 — CHỈ XEM (không có nút 報酬記録追加 (thêm record thưởng) AD303 #38, không có icon 明細書 (bảng kê) / sửa / xoá AD303 #39〜41).\n\nDòng phụ 「運営から事務所への報酬の記録です。期間（振込日）のみで絞り込みます。」 = record thưởng từ vận hành cho agency; chỉ lọc theo kỳ (ngày chuyển tiền).\n\nChỉ lọc theo #4 trên 振込日 (ngày chuyển tiền, paid_on); KHÔNG theo #2, #3, #47〜50 (record tính cho cả agency).\nSort 振込日 mới → cũ (cố định). 10 dòng / trang. Không có kết quả: CMMSG47.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "34",
+      "value_jp": "CSV出力",
+      "placeholder_jp": "-",
+      "type": "button",
+      "required": "-",
+      "details": "CSV出力 (xuất CSV). Tải toàn bộ lịch sử khớp kỳ. Tên file {start_date}-{end_date}.csv (như AD303 #37). 0 dòng → disabled.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "35",
+      "value_jp": "振込日",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "振込日 (ngày admin chuyển tiền, yyyy/mm/dd) — AD303 #10.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "36",
+      "value_jp": "報酬月",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬月 (tháng tính thưởng, yyyy/mm) — AD303 #11.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "37",
+      "value_jp": "報酬ポイント・合計",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬ポイント・合計 (point thưởng · tổng) = #38 + #39 + #40 — AD303 #12.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "38",
+      "value_jp": "報酬ポイント・カラオケ以外",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬ポイント・カラオケ以外 (point thưởng · ngoài karaoke) — AD303 #13.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "39",
+      "value_jp": "報酬ポイント・カラオケ",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬ポイント・カラオケ (point thưởng · karaoke) — AD303 #14.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "40",
+      "value_jp": "報酬ポイント・ファミリア",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬ポイント・ファミリア (point thưởng · familia) — AD303 #15.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "41",
+      "value_jp": "報酬率",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬率 (tỷ lệ thưởng, %) admin nhập — AD303 #16.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "42",
+      "value_jp": "報酬額・合計（円）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬額・合計 (tiền thưởng · tổng, yên) = #43 + #44 + #45 — AD303 #17.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "43",
+      "value_jp": "報酬額・カラオケ以外（円）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬額・カラオケ以外 (tiền thưởng · ngoài karaoke, yên) = point × tỷ lệ thưởng, làm tròn xuống — AD303 #18.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "44",
+      "value_jp": "報酬額・カラオケ（円）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬額・カラオケ (tiền thưởng · karaoke, yên) = point × tỷ lệ thưởng, làm tròn xuống — AD303 #19.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "45",
+      "value_jp": "報酬額・ファミリア（円）",
+      "placeholder_jp": "-",
+      "type": "label",
+      "required": "-",
+      "details": "報酬額・ファミリア (tiền thưởng · familia, yên) = point × tỷ lệ thưởng, làm tròn xuống — AD303 #20.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    },
+    {
+      "no": "46",
+      "value_jp": "全 N 件中 a〜b 件を表示 « ‹前 1 次› »",
+      "placeholder_jp": "-",
+      "type": "pagination",
+      "required": "-",
+      "details": "「全 N 件中 a〜b 件を表示」 = hiển thị dòng a〜b trên tổng N dòng. 10 dòng / trang. CMR23.",
+      "status": "OK",
+      "request_data": "",
+      "response_data": ""
+    }
+  ],
+  "screen_events": [
+    {
+      "no": "1",
+      "event": "Init Display",
+      "trigger_timing": "Mở từ sidebar",
+      "navigated_screen": "-",
+      "note": "Điều kiện mặc định (#2 trống, 全ライバー (tất cả liver), tháng trước, #47〜50 tất cả), sort 開始日時 (giờ bắt đầu) mới → cũ, trang 1.",
+      "api_mapping": "1"
+    },
+    {
+      "no": "2",
+      "event": "Init từ màn khác",
+      "trigger_timing": "Click user không phải liver mình ở BF200 (menu comment 「売上管理へ」 = sang quản lý doanh thu / tên người xem・người comment) / BF300 (danh sách người xem) / BF400 / BG200 (người báo cáo)",
+      "navigated_screen": "-",
+      "note": "Điền ID user vào #2 rồi tìm luôn; các điều kiện khác mặc định (kỳ = tháng trước).",
+      "api_mapping": "1"
+    },
+    {
+      "no": "3",
+      "event": "Search",
+      "trigger_timing": "Nhấn 検索 (tìm kiếm) / Enter ở #2",
+      "navigated_screen": "-",
+      "note": "",
+      "api_mapping": "1"
+    },
+    {
+      "no": "4",
+      "event": "Đặt nhanh kỳ",
+      "trigger_timing": "Nhấn 今日 / 昨日 / 今週 / 今月 / 先月 (hôm nay / hôm qua / tuần này / tháng này / tháng trước)",
+      "navigated_screen": "-",
+      "note": "Điền + lọc ngay.",
+      "api_mapping": "1"
+    },
+    {
+      "no": "5",
+      "event": "Clear",
+      "trigger_timing": "Nhấn クリア (xoá điều kiện)",
+      "navigated_screen": "-",
+      "note": "",
+      "api_mapping": "1"
+    },
+    {
+      "no": "6",
+      "event": "Sort",
+      "trigger_timing": "Click header 開始日時 / 終了日時 (giờ bắt đầu / giờ kết thúc)",
+      "navigated_screen": "-",
+      "note": "",
+      "api_mapping": "1"
+    },
+    {
+      "no": "7",
+      "event": "Đổi trang",
+      "trigger_timing": "#32 / #46",
+      "navigated_screen": "-",
+      "note": "",
+      "api_mapping": "1"
+    },
+    {
+      "no": "8",
+      "event": "CSV",
+      "trigger_timing": "Nhấn #19 / #34",
+      "navigated_screen": "-",
+      "note": "",
+      "api_mapping": "2"
+    },
+    {
+      "no": "9",
+      "event": "Xem liver",
+      "trigger_timing": "Click #22 (liver mình) / #23",
+      "navigated_screen": "BC200 (chi tiết liver)",
+      "note": "",
+      "api_mapping": ""
+    },
+    {
+      "no": "10",
+      "event": "Xem archive",
+      "trigger_timing": "Click #27",
+      "navigated_screen": "BF300 (閲覧 = xem lại archive)",
+      "note": "",
+      "api_mapping": ""
+    },
+    {
+      "no": "11",
+      "event": "ホーム (trang chủ)",
+      "trigger_timing": "Nhấn 「ホーム」 (#1)",
+      "navigated_screen": "BB101",
+      "note": "",
+      "api_mapping": ""
+    },
+    {
+      "no": "12",
+      "event": "Chọn サービス (loại giao dịch) familia",
+      "trigger_timing": "Chọn クラス参加 (tham gia class) / バックナンバー購入 (mua backnumber) ở #48",
+      "navigated_screen": "-",
+      "note": "#49, #50 disabled (chưa lọc, chờ nhấn 検索).",
+      "api_mapping": ""
+    }
+  ],
+  "apis": [
+    {
+      "no": "1",
+      "endpoint": "/api/v1/agency/{agency_id}/revenue/",
+      "method": "GET",
+      "note": ""
+    },
+    {
+      "no": "2",
+      "endpoint": "/api/v1/agency/{agency_id}/revenue/export/{table}",
+      "method": "GET",
+      "note": ""
+    },
+    {
+      "no": "-",
+      "endpoint": "/rewards (POST/PUT/DELETE/preview/statement)",
+      "method": "-",
+      "note": "KHÔNG mở cho agency (trả 403)."
+    }
+  ]
+}
