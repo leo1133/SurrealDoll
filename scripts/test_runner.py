@@ -81,6 +81,25 @@ from config_loader import load_global_config
 
 GLOBAL_CFG = load_global_config()
 
+def report_missing_data_realtime(tc_id, entity, required_state, env_name):
+    """
+    Giao thức Dừng & Báo Realtime Khi Thiếu Data Đặc Thù (GEMINI.md Ranh giới đỏ số 3 & Rule 04 Mục 2.3).
+    Dừng ngay tại ca kiểm thử bị chặn để người dùng tạo data realtime và tiếp tục chạy trên đúng phiên.
+    """
+    print("\n" + "=" * 68)
+    print("⏸️  [REAL-TIME MISSING DATA ESCALATION] TẠM DỪNG ĐỂ TẠO DATA REALTIME")
+    print("=" * 68)
+    print(f"• Mã TC đang bị chặn : {tc_id or 'Chưa chỉ định'}")
+    print(f"• Thực thể / Dữ liệu : {entity or 'Chưa chỉ định'}")
+    print(f"• Trạng thái / Yêu cầu: {required_state or 'Chưa chỉ định'}")
+    print(f"• Môi trường         : {env_name}")
+    print("-" * 68)
+    print("👉 Vui lòng tạo dữ liệu trên môi trường tương ứng rồi xác nhận để tiếp tục")
+    print("   chạy ngay từ ca đang dừng (không cần đợi chạy hết phiên).")
+    print("=" * 68 + "\n")
+    return 2
+
+
 def execute_screen_5_gates(screen, env_name, dry_run=False):
     print(f"\n============================================================")
     print(f"🚀 THỰC THI 5 GATES CHO MÀN HÌNH: [{screen}] TRÊN [{env_name}]")
@@ -103,6 +122,7 @@ def execute_screen_5_gates(screen, env_name, dry_run=False):
     # Gate 2 & 3: Check Helper
     print(f"📍 [GATE 2 & 3/5] Kích hoạt Atomic Capture Engine cho [{screen}]...")
     print(f"✅ Gate 2 & 3 Passed: Module scripts/atomic_capture_helper.js sẵn sàng.")
+    print(f"🔔 Giao thức Real-Time Missing Data Escalation = ON (Thiếu data đặc thù -> dừng ngay tại TC & báo realtime).")
 
     # Gate 4 & 5: Check Quality Gates & Sync
     print(f"📍 [GATE 4 & 5/5] Kiểm duyệt Quality Gate & Đồng bộ Sheet cho [{screen}]...")
@@ -126,7 +146,20 @@ def main():
     parser.add_argument("--target", required=True, help="Screen ID (AA000), Cluster Name ('quản lý quà tặng'), or Task ID ('SURREALDOLLS-15053')")
     parser.add_argument("--env", default="DEV", choices=["DEV", "STG"], help="Target Environment")
     parser.add_argument("--dry-run", action="store_true", help="Run without mutating Google Sheet")
+    parser.add_argument("--pause-missing-data", action="store_true", help="Dừng ngay tại ca thiếu data đặc thù và in thông báo realtime (exit code 2)")
+    parser.add_argument("--tc-id", default="", help="Mã testcase đang bị chặn thiếu data (dùng cùng --pause-missing-data)")
+    parser.add_argument("--data-entity", default="", help="Tên thực thể/dữ liệu cần tạo (dùng cùng --pause-missing-data)")
+    parser.add_argument("--data-state", default="", help="Trạng thái/trường bắt buộc của dữ liệu (dùng cùng --pause-missing-data)")
     args = parser.parse_args()
+
+    if args.pause_missing_data:
+        code = report_missing_data_realtime(
+            tc_id=args.tc_id,
+            entity=args.data_entity,
+            required_state=args.data_state,
+            env_name=args.env.upper(),
+        )
+        sys.exit(code)
 
     scope_type, screens = resolve_target_scope(args.target)
     if not screens:

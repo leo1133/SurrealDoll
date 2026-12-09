@@ -18,6 +18,7 @@
 > - **Công cụ Thực thi (Guardrail Script):** `scripts/testcase_generator.py [MÃ] --type ui` là script chốt chặn tự động nạp `UI_controls/`, tính toán tỷ lệ, sinh đồng thời cả 2 đầu ra (2-in-1):
 >   1. File Markdown `testcase_ui/[MÃ]_testcase.md` phục vụ chuẩn hóa script Automation Test (POM, DDT).
 >   2. Tab `[MÃ]` trên Google Sheet phục vụ Manual Test (Đầy đủ Header Dashboard 7 dòng, ID công thức động, Auto-Merge cột Title theo nhóm control và merge hàng `UI & Functional`).
+> - **Bắt buộc kèm Checklist Test Data & Preconditions:** Mọi lần gen testcase UI bắt buộc phải xuất mục **`Test Data & Preconditions cần chuẩn bị`** (tài khoản/role, bản ghi mẫu theo trạng thái, file upload mẫu, điều kiện môi trường/cấu hình) ngay trong file `testcase_ui/[MÃ]_testcase.md` và tóm tắt trực tiếp tại conversation sau khi hoàn thành để người dùng chuẩn bị trước khi run test.
 
 *Cú pháp gợi ý:* `gen testcase UI [MÃ]`, `gen testcase [MÃ]`, `tạo kịch bản UI [MÃ]`.
 *Công cụ tự động:* `scripts/testcase_generator.py [MÃ] --type ui`

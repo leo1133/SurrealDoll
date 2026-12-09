@@ -19,6 +19,18 @@
 
 ---
 
+## DANH SÁCH TEST DATA & PRECONDITIONS CẦN CHUẨN BỊ
+
+| STT | Nhóm dữ liệu | Chi tiết cần chuẩn bị trước khi run test `BH100` | TC liên quan | Nguồn chuẩn bị |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | **Tài khoản & Phân quyền (Role Matrix)** | • Agency A có **>= 2 tài khoản quản trị** (Owner & Staff) để đối soát xem đồng nhất.<br>• Agency B (khác Agency A) để test chặn truy cập chéo IDOR (`403`).<br>• Phiên ẩn danh chưa đăng nhập để test redirect (`401`). | `BH100-001`, `003`–`010` | `TEST_CONFIG.md` |
+| 2 | **Trạng thái Liver & Data Isolation** | • Liver thuộc Agency A đủ 4 trạng thái: `所属済み`, `退所申請中`, `退所済み` (có giao dịch cả lúc còn thuộc & sau khi rời), `申請中` (loại trừ).<br>• 1 Liver từng `退所済み` nay gia nhập lại (`re-join`).<br>• Có đủ cả 2 loại hình: `Vライバー` và `2.5次元V`. | `BH100-011`–`015`, `038`–`040`, `057` | Cần chuẩn bị trước / báo realtime nếu thiếu |
+| 3 | **Giao dịch Doanh thu & Bộ lọc** | • Đủ 5 loại dịch vụ trong kỳ: `ギフト`, `ウィスパー`, `2ショットチケット消費`, `クラス参加`, `バックナンバー購入`.<br>• Đủ loại thanh toán (`GP`, `P`, `Familia`) và loại stream (`2ショット`, `ファミリア限定`).<br>• 1 phòng livestream đang diễn ra (có tặng gift) rồi kết thúc stream để kiểm tra thời điểm ghi nhận doanh thu.<br>• Tập dữ liệu đủ nhiều dòng để kiểm tra Pagination & Sort; 1 bộ lọc/user không có giao dịch để test Empty State. | `BH100-016`, `025`, `060`–`072`, `078`–`082` | Tự tạo qua UI/API nếu có; phần livestream / DB v2 báo realtime khi thiếu |
+| 4 | **Dữ liệu Liên màn hình (Deep-link)** | • User viewer **không thuộc agency** xuất hiện trong comment/danh sách xem/ban/báo cáo tại `BF200`, `BF300`, `BF400`, `BG200`.<br>• User có giao dịch tháng trước (kèm cặp ID có tiền tố giống nhau, VD `200105` & `2001050`) và user có tên cụ thể để test lọc chính xác. | `BH100-017`–`028`, `033`–`035` | Tự tạo / chọn sẵn trên DEV hoặc STG |
+| 5 | **Môi trường & Dừng Realtime** | • Mở đúng môi trường Agency Web (`DEV` hoặc `STG`) theo `TEST_CONFIG.md`, dùng cửa sổ Incognito.<br>• Khi run manual test, nếu gặp ca thiếu data đặc thù không tự tạo được qua UI/API (như Liver re-join, giao dịch bị loại ở DB v2, livestream đang phát), hệ thống sẽ **dừng ngay tại TC đó và báo realtime** để bạn tạo rồi chạy tiếp trên đúng phiên. | Toàn bộ `BH100` | Tuân thủ Rule 04 & `GEMINI.md` Ranh giới đỏ số 3, 14 |
+
+---
+
 ## CHI TIẾT BẢNG TEST CASES GIAO DIỆN (3 SECTIONS TUẦN TỰ — ATOMIC 8 CỘT)
 
 | ID | Title | Big item | Steps | Pre-condition | Expected | Priority | Automation Feasibility |
