@@ -1,24 +1,26 @@
 # QUY CHUẨN ĐẨY DỮ LIỆU LÊN GIT & QUẢN TRỊ PULL REQUEST (UNIVERSAL GIT WORKFLOW & PR PROTOCOL)
-## Trụ Cột 9: Phân Định Rành Mạch Hai Lệnh: `push data` & `clear data` (Pillar 9)
+## Trụ Cột 9: Phân Định Rành Mạch Ba Lệnh: `push data`, `pull data` & `clear data` (Pillar 9)
 
 > [!IMPORTANT]
 > **Mục tiêu cốt lõi:** Đảm bảo toàn vẹn nhánh chính (`main`), triệt tiêu rủi ro xung đột hoặc ghi đè mã nguồn/dữ liệu kiểm thử trên môi trường production/main repo.
-> Quy trình Git được phân định rạch ròi thành **2 lệnh độc lập**:
-> 1. **Lệnh `push data`:** Tạo nhánh mới $\rightarrow$ Đẩy dữ liệu lên remote $\rightarrow$ Mở Pull Request (PR) $\rightarrow$ Giữ nguyên nhánh làm việc.
-> 2. **Lệnh `clear data`:** Sau khi PR được merge (hoặc khi muốn dọn dẹp) $\rightarrow$ Xóa nhánh local $\rightarrow$ Pull dữ liệu mới nhất về `main` local.
+> Quy trình Git được phân định rạch ròi thành **3 lệnh độc lập**:
+> 1. **Lệnh `push data`:** Tạo nhánh mới $\rightarrow$ Đẩy dữ liệu lên remote $\rightarrow$ **Tạo Pull Request (PR)** vào `main` $\rightarrow$ Giữ nguyên nhánh làm việc.
+> 2. **Lệnh `pull data`:** Pull dữ liệu mới nhất từ remote (`origin/main`) về local *(không xóa nhánh tạm local, không ghi đè file chưa commit)*.
+> 3. **Lệnh `clear data`:** Sau khi PR được merge (hoặc khi muốn dọn dẹp) $\rightarrow$ Xóa nhánh local $\rightarrow$ Pull dữ liệu mới nhất về `main` local.
 
 ---
 
-## 0. LUỒNG THỰC THI CHUẨN HÓA (TWO-PHASE GIT PROTOCOL)
+## 0. LUỒNG THỰC THI CHUẨN HÓA (THREE-COMMAND GIT PROTOCOL)
 
 > [!IMPORTANT]
 > **PHÂN ĐỊNH RẠCH RÒI GIỮA RULE TIÊU CHUẨN & CÔNG CỤ THỰC THI:**
-> - **Rule Tiêu chuẩn (Rule 09):** Định nghĩa ranh giới đỏ tuyệt đối giữa 2 phase: Phase 1 `push data` (Tạo branch -> Push remote -> Mở PR -> Giữ nguyên branch local) và Phase 2 `clear data` (Chỉ chạy sau khi PR merge -> Checkout main -> Xóa branch local -> Pull main).
-> - **Công cụ Thực thi:** Bộ lệnh Git CLI chuẩn hóa (`git checkout -b`, `git commit`, `git push`, `gh pr create`).
+> - **Rule Tiêu chuẩn (Rule 09):** Định nghĩa ranh giới đỏ tuyệt đối giữa 3 lệnh: `push data` (Tạo branch -> Push remote -> Tạo PR -> Giữ nguyên branch local), `pull data` (Chuyển về `main` -> Pull `origin/main` mới nhất về local), và `clear data` (Chỉ chạy sau khi PR merge -> Checkout `main` -> Xóa branch local -> Pull `main`).
+> - **Công cụ Thực thi:** Bộ lệnh Git CLI chuẩn hóa (`git checkout -b`, `git commit`, `git push`, `git pull`, `gh pr create` hoặc mở PR trực tiếp trên GitHub qua browser nếu chưa cài `gh`).
 
 *Cú pháp gợi ý:*
 - Lệnh 1: `push data`, `push git`, `tạo pr`.
-- Lệnh 2: `clear data`, `clean git`, `xóa branch`.
+- Lệnh 2: `pull data`, `pull git`, `kéo dữ liệu`.
+- Lệnh 3: `clear data`, `clean git`, `xóa branch`.
 
 ---
 
@@ -88,15 +90,30 @@ git checkout -b <branch_name>
    ```
 
 #### Bước 3: Tạo Pull Request (PR) trên Git
-1. **Nếu có GitHub CLI (`gh`):**
+1. **Ưu tiên 1 — GitHub CLI (`gh`) hoặc GitHub MCP:**
    ```bash
    gh pr create --title "<type>(<scope>): <tiêu đề PR>" --body "<mô tả chi tiết các thay đổi>" --base main --head <branch_name>
    ```
-2. **Nếu không có `gh` CLI:**
-   - Cung cấp Direct PR Link trên GitHub:
-     $$\text{URL tạo PR: } \text{https://github.com/[owner]/[repo]/compare/main...<branch_name>?expand=1}$$
-   - Xuất nội dung mẫu PR (Title, Body, danh sách file) để duyệt tạo ngay lập tức.
+2. **Ưu tiên 2 — Tạo PR trực tiếp qua Trình duyệt (khi thiếu `gh` CLI / MCP lỗi auth):**
+   - Agent chủ động mở link compare trên trình duyệt (`https://github.com/[owner]/[repo]/compare/main...<branch_name>?expand=1`), điền sẵn Title + Body và bấm **Create pull request** (tuyệt đối **không bấm Merge**), sau đó trả về link PR thật (`.../pull/<số_PR>`).
+   - Chỉ gửi Direct PR Link thủ công kèm mẫu Title/Body nếu trình duyệt chưa đăng nhập GitHub.
 3. **GIỮ NGUYÊN NHÁNH:** Sau khi tạo PR xong, **Agent giữ nguyên nhánh làm việc** (hoặc thông báo rõ nhánh hiện tại), **KHÔNG TỰ Ý XÓA NHÁNH LOCAL** để đảm bảo dữ liệu không bị mất dấu trên máy khi PR chưa được merge.
+
+---
+
+## 2.5. GIAO THỨC LỆNH `pull data`: KÉO DỮ LIỆU MỚI NHẤT TỪ GIT VỀ LOCAL
+
+Áp dụng khi nhận các câu lệnh: `pull data`, `pull git`, `kéo dữ liệu`.
+
+### Quy trình thực thi:
+1. Kiểm tra `git status` để đảm bảo không có thay đổi xung đột chưa commit.
+2. Nếu đang ở nhánh phụ mà working tree sạch, chuyển về nhánh `main` (`git checkout main`).
+3. Kéo dữ liệu mới nhất từ remote về local:
+   ```bash
+   git pull origin main
+   git log -n 5 --oneline
+   ```
+4. Báo cáo ngắn gọn commit mới nhất vừa đồng bộ. **Không xóa nhánh tạm local** và **không ghi đè file untracked cục bộ**.
 
 ---
 
