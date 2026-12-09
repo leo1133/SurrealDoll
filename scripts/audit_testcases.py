@@ -33,6 +33,10 @@ MULTI_COL_BUNDLING_RE = re.compile(
 MULTI_METHOD_RE = re.compile(r"\b(?:POST|PUT|PATCH|DELETE)\s*/\s*(?:POST|PUT|PATCH|DELETE)\b", re.IGNORECASE)
 MULTI_SCREEN_RE = re.compile(r"\b[A-Z]{2}\d{3}\s*/\s*[A-Z]{2}\d{3}\s*/\s*[A-Z]{2}\d{3}\b")
 UI_CONTROLS_HEADER_RE = re.compile(r"UI\s*Controls\s*Loaded\s*:\s*(.+)$", re.IGNORECASE)
+TEST_DATA_SECTION_RE = re.compile(
+    r"(?:Test\s*Data\s*&\s*Preconditions|Dữ\s*liệu\s*kiểm\s*thử\s*cần\s*chuẩn\s*bị)",
+    re.IGNORECASE,
+)
 VALID_AUTO_TAGS = ("Auto-UI", "Auto-API", "Auto-Data", "Manual-Only")
 
 
@@ -201,6 +205,12 @@ def audit_file(path: Path) -> list[str]:
                     )
                 break
         errors.extend(audit_dynamic_ui_controls(path, lines))
+
+    # 1b. Check mandatory Test Data & Preconditions Checklist (Ranh giới đỏ số 14)
+    if (is_ui or is_api) and not any(TEST_DATA_SECTION_RE.search(line) for line in lines):
+        errors.append(
+            "[Test Data Gate]: Thiếu mục 'Test Data & Preconditions cần chuẩn bị' theo Ranh giới đỏ số 14 (GEMINI.md)."
+        )
 
     # 2. Check each row for bundling & required columns
     auto_count = 0

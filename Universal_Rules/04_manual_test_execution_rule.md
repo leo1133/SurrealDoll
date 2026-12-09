@@ -85,6 +85,10 @@ Chuẩn bị sẵn danh sách tài khoản tương ứng với từng vai trò n
   + Dữ liệu có nhiều dòng để kiểm tra phân trang (Pagination).
   + Dữ liệu có tên cực dài để kiểm tra độ giãn cột và cắt chữ `...`.
   + Tài khoản có số dư lớn, tài khoản có số dư bằng 0, tài khoản mới tạo chưa có giao dịch nào (để test Empty State).
+- **Giao thức Dừng & Báo Realtime Khi Thiếu Data (Real-Time Missing Data Escalation):**
+  + **Ưu tiên tự tạo:** Nếu hệ thống cho phép tự tạo/cấu hình dữ liệu qua UI hoặc API bằng tài khoản được cấp, Agent chủ động tạo trước để tiếp tục thực thi.
+  + **Dừng ngay khi thiếu data đặc thù:** Nếu gặp ca kiểm thử thiếu dữ liệu mà Agent không thể tự tạo (cần can thiệp trực tiếp DB, cần tài khoản/role chưa được cấp, hoặc dữ liệu nghiệp vụ cần người dùng chuẩn bị), Agent **BẮT BUỘC dừng ngay tại ca kiểm thử đó** và thông báo realtime cho người dùng đầy đủ 3 thông tin: (1) **Mã TC đang bị chặn**, (2) **Loại data & trạng thái/trường bắt buộc cần tạo**, (3) **Môi trường (DEV/STG)**.
+  + **Tiếp tục trên đúng phiên:** Sau khi người dùng tạo xong và xác nhận, Agent tiếp tục chạy ngay từ ca đang dừng — **NGHIÊM CẤM** bỏ qua chạy hết toàn bộ rồi mới tổng hợp báo thiếu data ở cuối phiên.
 
 ### 2.4. Vệ Sinh Trình Duyệt (Browser Hygiene):
 - **BẮT BUỘC:** Luôn mở cửa sổ ẩn danh (**Incognito / Private Window**) khi bắt đầu phiên test để tránh việc cookie hoặc cache JavaScript/CSS cũ làm sai lệch kết quả.

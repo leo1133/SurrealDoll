@@ -502,6 +502,46 @@ def parse_ui_testcases_from_spec(target, spec_data):
 
     return testcases
 
+def build_test_data_checklist(screen_code, testcases=None, mode="ui"):
+    """Sinh mục Checklist Test Data & Preconditions cần chuẩn bị (Ranh giới đỏ số 14)"""
+    code = screen_code.strip()
+    lines = []
+    lines.append("## DANH SÁCH TEST DATA & PRECONDITIONS CẦN CHUẨN BỊ\n")
+    lines.append("| STT | Nhóm dữ liệu | Chi tiết cần chuẩn bị trước khi run test | Ghi chú |")
+    lines.append("| :---: | :--- | :--- | :--- |")
+    if mode == "api":
+        lines.append(f"| 1 | **Tài khoản & Token (Role Matrix)** | Token hợp lệ (Master Admin / đúng role của `{code}`), token hết hạn/sai định dạng (401), token tài khoản không có quyền (403) | Lấy theo `TEST_CONFIG.md` |")
+        lines.append(f"| 2 | **Bản ghi mẫu & Khóa ngoại (Seed Data)** | ID bản ghi `{code}` tồn tại hợp lệ, ID không tồn tại (404), danh sách đủ nhiều bản ghi cho phân trang (`page`/`limit`), cặp quan hệ cha-con / khóa ngoại hợp lệ & không hợp lệ | Ưu tiên tự tạo qua API; thiếu data đặc thù sẽ dừng báo realtime |")
+        lines.append(f"| 3 | **File đính kèm / Payload mẫu** | File hợp lệ & vượt dung lượng / sai định dạng (nếu endpoint có upload multipart/form-data) | Lấy từ `test_files/` nếu có |")
+        lines.append(f"| 4 | **Môi trường & Cấu hình** | Base URL DEV/STG đúng định tuyến, kết nối DB Read-Only sẵn sàng để đối soát sau ghi (`POST`/`PATCH`/`DELETE`) | Cấm kiểm thử chéo môi trường |")
+    else:
+        lines.append(f"| 1 | **Tài khoản & Phân quyền (Role Matrix)** | Tài khoản Master Admin / đúng role của `{code}`, tài khoản không có quyền hoặc bị khóa (test 403 / RBAC) | Lấy theo `TEST_CONFIG.md` |")
+        lines.append(f"| 2 | **Dữ liệu bản ghi mẫu (Seed Data)** | Bản ghi hợp lệ theo từng trạng thái nghiệp vụ của `{code}`, tập dữ liệu nhiều dòng (test Pagination), tập dữ liệu rỗng (test Empty State), bản ghi tên dài/ký tự đặc biệt | Ưu tiên tự tạo qua UI/API; thiếu data đặc thù sẽ dừng báo realtime |")
+        lines.append(f"| 3 | **File đính kèm / Media mẫu** | File upload hợp lệ, file sai định dạng, file vượt dung lượng tối đa (nếu màn hình có upload/export) | Lấy từ `test_files/` nếu có |")
+        lines.append(f"| 4 | **Môi trường & Cấu hình** | URL DEV/STG đúng định tuyến, trình duyệt sạch cache/cookie (Incognito), kết nối DB Read-Only khi cần đối soát | Tuân thủ Rule 04 & Rule 07 |")
+
+    # Trích xuất thêm các Pre-condition đặc thù từ danh sách testcase (nếu có)
+    if testcases:
+        generic_pres = {
+            "", "-", "màn hình sẵn sàng", "bảng dữ liệu đã tải",
+            "hệ thống backend & database sẵn sàng", "đã đăng nhập", "figma mockup sẵn sàng"
+        }
+        extra_pres = []
+        seen = set()
+        for tc in testcases:
+            pre = str(tc.get("pre", "")).replace("<br>", " ").strip()
+            if pre and pre.lower() not in generic_pres and pre.lower() not in seen:
+                seen.add(pre.lower())
+                extra_pres.append(pre)
+        if extra_pres:
+            lines.append("\n**Pre-conditions đặc thù trích xuất từ kịch bản:**")
+            for p in extra_pres[:10]:
+                lines.append(f"- {p}")
+
+    lines.append("\n---\n")
+    return "\n".join(lines)
+
+
 def generate_ui_testcases(screen_code, spec_data):
     code = screen_code.strip()
     testcases = parse_ui_testcases_from_spec(code, spec_data)
@@ -529,6 +569,10 @@ def generate_ui_testcases(screen_code, spec_data):
     md.append(f"| **Spec Source** | `test_specs/{code}.json` | **Target Sheet** | `Surreal Test cases_Admin` | **Not Run** | {total} | **Not Run** | 0 |")
     md.append(f"| **Automation Ratio** | **{auto_count} Auto ({auto_pct:.1f}%) / {manual_count} Manual ({100-auto_pct:.1f}%)** | **Trạng thái** | `Draft Ready for Execution` | **Total** | {total} | **Total** | 0 |")
     md.append("\n---\n")
+
+    # Test Data & Preconditions Checklist (Ranh giới đỏ số 14)
+    checklist_md = build_test_data_checklist(code, testcases=testcases, mode="ui")
+    md.append(checklist_md)
 
     # Table Details
     md.append("## CHI TIẾT BẢNG TEST CASES & KẾT QUẢ THỰC THI ROUND 1\n")
@@ -593,6 +637,9 @@ def generate_api_testcases(screen_code, spec_data):
     for ep in endpoints:
         md.append(f"| `{ep['method']}` | `{ep['path']}` | {ep['name']} | `Authorization: Bearer <token>`, `Content-Type: application/json` | Master Admin |")
     md.append("\n---\n")
+
+    # Test Data & Preconditions Checklist (Ranh giới đỏ số 14)
+    md.append(build_test_data_checklist(code, testcases=None, mode="api"))
 
     md.append("## II. MA TRẬN TESTCASES API CHUẨN 14 CỘT\n")
     md.append("| ID | VP ID | API Name | Group | Test Scenario | Pre-condition | Request Data | Status | Expected Body | Priority | Test Type | Assumption | Round 1 | Round 2 |")
@@ -693,6 +740,8 @@ def run_generator(target, gen_type="all", push_sheet=False):
             f.write(ui_md)
         print(f"✅ [UI Testcase] Đã sinh xong Markdown (Nạp từ UI_controls): {out_ui}")
         print(f"   📊 Tổng: {total} TCs | Auto: {auto_cnt} ({(auto_cnt/total)*100:.1f}%) | Manual: {man_cnt} ({(man_cnt/total)*100:.1f}%)")
+        print(f"\n📋 [CHECKLIST TEST DATA & PRECONDITIONS - UI {code}]")
+        print(build_test_data_checklist(code, testcases=tcs, mode="ui"))
 
         if push_sheet:
             sync_ui_to_google_sheet(code, tcs)
@@ -704,6 +753,8 @@ def run_generator(target, gen_type="all", push_sheet=False):
             f.write(api_md)
         print(f"✅ [API Testcase] Đã sinh xong Markdown 14 cột (Nạp từ 419 API Viewpoints): {out_api}")
         print(f"   📊 Tổng: {total_api} API TCs (Phủ đầy đủ Viewpoints theo Contract)")
+        print(f"\n📋 [CHECKLIST TEST DATA & PRECONDITIONS - API {code}]")
+        print(build_test_data_checklist(code, testcases=None, mode="api"))
 
     print("🎉 Hoàn tất quy trình sinh kịch bản kiểm thử!")
     return True
