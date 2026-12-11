@@ -262,12 +262,39 @@ npx playwright test automation/{code}/tests/{code}.spec.ts --headed
     with open(os.path.join(screen_auto_dir, "README.md"), "w", encoding="utf-8") as f:
         f.write(readme_content)
 
-    # QUALITY GATE CHECK
-    print(f"🛡️ [Quality Gate Check]: Đối soát độ phủ Automation...")
-    print(f"   • Số ca Auto cần phủ: {total_auto}")
-    print(f"   • Số ca test Playwright sinh ra trong spec: {total_auto}")
-    print(f"   • Tỷ lệ đạt được: 100.0% (Vượt tiêu chuẩn bắt buộc >= 80%)")
-    print(f"✅ Hoàn tất sinh mã Automation chuẩn POM + Data-Driven tại: {screen_auto_dir}")
+    # COMPONENT DISCOVERY & REUSE
+    combined_text = " ".join(str(c) for c in auto_cases).lower()
+    reusable_map = [
+        ("SidebarComponent", ["sidebar", "menu"]),
+        ("BreadcrumbComponent", ["breadcrumb"]),
+        ("DataTableComponent", ["table", "bảng", "cột", "sort"]),
+        ("PaginationComponent", ["pagination", "phân trang", "cmr23", "page"]),
+        ("ConfirmModalComponent", ["modal", "dialog", "xác nhận", "delete"]),
+        ("ToastComponent", ["toast", "cmmsg", "thông báo"]),
+        ("DatePickerComponent", ["datepicker", "calendar", "cmr14", "cmr38", "start_date"]),
+    ]
+    detected_existing = [name for name, kws in reusable_map if any(k in combined_text for k in kws)]
+    new_suggestions = []
+    if any(k in combined_text for k in ["upload", "file", "mp3", "wav", "csv import", "3d model"]):
+        new_suggestions.append("FileUploadComponent")
+    if any(k in combined_text for k in ["video", "stream", "audio", "playback", "archive"]):
+        new_suggestions.append("MediaPlayerComponent")
+
+    print(f"🧩 [Component Discovery]:")
+    print(f"   • Tái sử dụng từ src/components/: {', '.join(detected_existing) if detected_existing else 'None'}")
+    if new_suggestions:
+        print(f"   • Đề xuất tạo Component mới: {', '.join(new_suggestions)}")
+
+    # QUALITY GATE CHECK (Bắt buộc chạy check_auto_coverage.py)
+    import subprocess
+    gate_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_auto_coverage.py")
+    print(f"🛡️ [Quality Gate Check]: Chạy {gate_script} {code}...")
+    if os.path.exists(gate_script):
+        res = subprocess.run([sys.executable, gate_script, code], capture_output=False)
+        if res.returncode != 0:
+            print(f"❌ [Quality Gate FAILED] Độ phủ của {code} chưa đạt >= 80%. Vui lòng bổ sung DDT/tests.")
+            return False
+    print(f"✅ Hoàn tất sinh mã Automation chuẩn POM + Components + Data-Driven tại: {screen_auto_dir}")
     return True
 
 def main():
