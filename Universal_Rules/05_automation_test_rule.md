@@ -17,19 +17,22 @@
 
 > [!IMPORTANT]
 > **PHÂN ĐỊNH RẠCH RÒI GIỮA RULE TIÊU CHUẨN & CÔNG CỤ THỰC THI:**
-> - **Rule Tiêu chuẩn (Rule 05):** Định nghĩa kiến trúc chuẩn POM, Data-Driven Testing (DDT), cam kết độ phủ bắt buộc $\ge 80\%$, và cấm sinh code làm mẫu (Anti-Scaffolding).
-> - **Công cụ Thực thi (Guardrail Script):** `scripts/auto_code_generator.py [MÃ]` là script chốt chặn tự động sinh Page Object, Test Data Matrix, Playwright Spec và đối soát độ phủ qua Quality Gate.
+> - **Rule Tiêu chuẩn (Rule 05):** Định nghĩa kiến trúc chuẩn POM + **Component Object Model (`src/components/`)**, Data-Driven Testing (DDT), **Chuẩn hóa 100% tên `test()` / `test.describe()` bằng Tiếng Anh**, cam kết độ phủ bắt buộc $\ge 80\%$, và cấm sinh code làm mẫu (Anti-Scaffolding).
+> - **Công cụ Thực thi (Guardrail Scripts):**
+>   1. `scripts/auto_code_generator.py [MÃ]`: Tự động quét **Component Discovery** (tái sử dụng `Sidebar`, `Breadcrumb`, `DataTable`, `Pagination`, `ConfirmModal`, `Toast`, `DatePicker` hoặc đề xuất Component mới khi gặp mẫu lặp mới), sinh Page Object, Test Data Matrix, Playwright Spec.
+>   2. `scripts/check_auto_coverage.py [MÃ]`: Cổng chốt chặn định lượng bắt buộc — Agent **CHỈ ĐƯỢC PHÉP BÀN GIAO** sau khi chạy script này và nhận kết quả `[PASS] >= 80.0%` (Exit Code 0) từ terminal.
 
 *Cú pháp gợi ý:* `gen automation script [MÃ]`, `gen script auto [MÃ]`, `viết code auto [MÃ]`.
-*Công cụ tự động:* `scripts/auto_code_generator.py [MÃ]`
+*Công cụ tự động:* `scripts/auto_code_generator.py [MÃ]` + `scripts/check_auto_coverage.py [MÃ]`
 
 ```mermaid
 flowchart TD
     Start6(["Lệnh: 'gen script auto [MÃ]'"]) --> Tool6["Kích hoạt: scripts/auto_code_generator.py [MÃ]"]
     Tool6 --> In6["1. Nạp Đồng Thời CẢ 2 Kịch Bản<br>• testcase_ui/[MÃ]_testcase.md (Auto-UI/Auto-Data)<br>• testcase_api/[MÃ]_api.md (Auto-API)<br>• test_specs/[MÃ].json"]
-    In6 --> Arch6["2. Phân Tách Kiến Trúc Module Chuẩn (Rule 05)<br>• pages/[MÃ]Page.ts (POM Locators & Actions)<br>• data/[MÃ]_data.ts (DDT Data Matrix)"]
-    Arch6 --> CovGate6["3. Cổng Kiểm Soát Độ Phủ Bắt Buộc (Coverage Gate >= 80%)<br>• Playwright specs tự động chạy lặp qua 100% testcase Auto<br>• CẤM sinh code khung sườn làm mẫu"]
-    CovGate6 --> Out6["4. Bàn Giao & Lưu Trữ Mã Nguồn<br>👉 automation/[MÃ]/ (pages, data, tests) & README.md"]
+    In6 --> Comp6["2. Component Discovery & Reuse<br>• Quét src/components/ tái sử dụng Component sẵn có<br>• Đề xuất tạo Component mới nếu xuất hiện pattern lặp mới (VD: FileUpload)"]
+    Comp6 --> Arch6["3. Phân Tách Kiến Trúc Module Chuẩn (Rule 05)<br>• pages/[MÃ]Page.js (Compose Components + Parameterized Locators)<br>• data/[MÃ]Data.js (DDT Data Matrix) & English Test Titles"]
+    Arch6 --> CovGate6["4. Cổng Kiểm Soát Độ Phủ Bắt Buộc (check_auto_coverage.py)<br>• Bắt buộc chạy python3 scripts/check_auto_coverage.py [MÃ]<br>• Chỉ PASS khi Runtime Tests / Target Auto >= 80% (Exit Code 0)"]
+    CovGate6 --> Out6["5. Bàn Giao & Lưu Trữ Mã Nguồn<br>👉 automation/[MÃ]/ & live2d/ (pages, api, test-data, tests)"]
 ```
 
 ---
