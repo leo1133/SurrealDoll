@@ -21,6 +21,7 @@
 > - **Công cụ Thực thi (Guardrail Scripts):**
 >   1. `scripts/auto_code_generator.py [MÃ]`: Tự động quét **Component Discovery** (tái sử dụng `Sidebar`, `Breadcrumb`, `DataTable`, `Pagination`, `ConfirmModal`, `Toast`, `DatePicker` hoặc đề xuất Component mới khi gặp mẫu lặp mới), sinh Page Object, Test Data Matrix, Playwright Spec.
 >   2. `scripts/check_auto_coverage.py [MÃ]`: Cổng chốt chặn định lượng bắt buộc — Agent **CHỈ ĐƯỢC PHÉP BÀN GIAO** sau khi chạy script này và nhận kết quả `[PASS] >= 80.0%` (Exit Code 0) từ terminal.
+>   3. `npm run lint:pom` / `npm run lint` (ESLint AST — `eslint.config.js` + 2 rule gốc `zero-hardcode/no-hardcoded-playwright-arg` & `zero-hardcode/no-ui-language-literal`) và `npm run lint:data` (`scripts/check_common_data.js` — tự động phát hiện message/label khai báo trùng lặp ở $\ge 2$ màn hình hoặc khai báo lại giá trị đã có trong `commonMessages.js`): Cổng chốt chặn Zero-Hardcode & Common Data Reuse tổng quát trên toàn dự án. Agent **CHỈ ĐƯỢC PHÉP BÀN GIAO** khi đạt `0 errors` (Exit Code 0).
 
 *Cú pháp gợi ý:* `gen automation script [MÃ]`, `gen script auto [MÃ]`, `viết code auto [MÃ]`.
 *Công cụ tự động:* `scripts/auto_code_generator.py [MÃ]` + `scripts/check_auto_coverage.py [MÃ]`
@@ -102,6 +103,17 @@ flowchart LR
      + **BẮT BUỘC:** Dùng Schema Matcher (`expect.any(Number)`, `expect.any(String)`), Regex Matching (`expect.stringMatching(/^\d{4}-\d{2}-\d{2}/)`), hoặc so sánh tương đối với mốc thời gian bắt đầu test (`toBeGreaterThanOrEqual(testStartTime)`).
 4. **Cấp 4 - Dữ liệu kiểm thử hướng dữ liệu (Data-driven CSV / JSON):**
    - Đưa các ma trận kiểm thử tham số phân trang, giá trị biên, tìm kiếm vào file `.csv` hoặc `.json` để nạp tự động thay vì viết lặp mã nguồn.
+
+### 1.2. Quy tắc Phân tầng Dữ liệu Chung (`test-data/common/`) vs Riêng Màn Hình (`[mã]Data.js`) — Áp dụng Phổ Quát
+Để tránh khai báo trùng lặp message/label/selector giữa nhiều màn hình (Single Source of Truth), áp dụng quyết định theo **2 tầng tiêu chí** (phù hợp cho cả dự án CÓ và KHÔNG CÓ Common Spec):
+1. **Tầng 1 — Dự án CÓ hệ thống mã hóa Spec / Message:**
+   - Mọi mục mang tiền tố chung (`CMMSG*`, `CMR*`, `CM*`, `COMMON_*`, `SYS_ERR_*`) $\rightarrow$ **Bắt buộc đưa vào `test-data/common/`** (VD: `commonMessages.js`, `commonComponentData.js`).
+   - Mọi mục mang mã riêng 1 màn (`MSG*` đặc thù) $\rightarrow$ Giữ tại `[mã]Data.js`.
+2. **Tầng 2 — Dự án KHÔNG CÓ Common Spec / Mã MSG (Tiêu chí Phổ Quát):**
+   - **Đưa vào `test-data/common/`** khi thỏa mãn ít nhất 1 trong 2 điều kiện:
+     - **Phạm vi hệ thống / toàn cục (Global Scope):** Lỗi hạ tầng/xác thực (401/403/404/500, network error, session expired, permission denied), validation phổ thông (required, email/phone format, min/max length), hoặc nhãn/component toàn cục (`Search`, `Clear`, `Save`, `Cancel`, `Delete`, `No data`, `Loading`, Pagination, Breadcrumb).
+     - **Quy tắc lặp $\ge 2$ màn hình (Rule of Two):** Bất kỳ message, label, selector hay hằng số nào xuất hiện lặp lại từ **2 màn hình / module trở lên** $\rightarrow$ Rút lên `test-data/common/` và import tái sử dụng.
+   - **Giữ tại `[mã]Data.js`** cho các thực thể, route, thông báo nghiệp vụ chỉ thuộc duy nhất 1 màn hình.
 
 ---
 
