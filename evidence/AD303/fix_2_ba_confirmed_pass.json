@@ -1,0 +1,18 @@
+[
+  {
+    "tc_id": "[AD303-4]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-4_DEV_R2_FAIL_20261218.png",
+    "note": "PASS (Confirmed với BA giữ nguyên UI): Breadcrumb hiển thị ホーム > 事務所一覧 > 事務所詳細.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-18]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-18_DEV_R2_FAIL_20261218.png",
+    "note": "PASS (Confirmed với BA giữ nguyên UI): Truy cập agency_id không tồn tại hiển thị AD303 rỗng (0 P, 0 円, CMMSG47), không crash.",
+    "bug_id": ""
+  }
+]

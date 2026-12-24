@@ -1,0 +1,114 @@
+[
+  {
+    "tc_id": "[AD303-4]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-4_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail: Thực tế hiển thị \"Toggle Sidebar > ホーム > 事務所一覧 > 事務所詳細\" (không phải \"＞ 事務所管理 ＞ 事務所詳細\").",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-6]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-6_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail: \"事務所詳細\" trên Breadcrumb là text tĩnh, không thể click điều hướng về AD301.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-13]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-13_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail: Header AD303 chỉ hiển thị \"事務所詳細\", không hiển thị Tên/Mã Agency (a001).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-18]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-18_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail: Truy cập agency_id=999999999 vẫn mở khung màn hình AD303 với số dư/bảng rỗng, không redirect về AD100 hoặc báo 404.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-21]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-21_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail: Tiêu đề hiển thị là \"事務所詳細\" thay vì \"AD303_Revenue Analysis\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-30]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-30_DEV_R2_PASS_20261218.png",
+    "note": "PASS (Retest với real mouse click): Click vùng trống bên ngoài -> popup lịch Datepicker tự động đóng lại bình thường.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-132]",
+    "title": "[33] 事務所獲得ポイント",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-132_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail so với Sheet TC (khớp Spec AD303): Bảng 2 hiển thị cột \"カテゴリー\" thay vì \"事務所獲得ポイント\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-143]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-143_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail so với Sheet TC: Dữ liệu cột 5 là \"Vライバー\" (カテゴリー), không có cột 事務所獲得ポイント.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-155]",
+    "title": "[46] 報酬ポイント・カラオケ以外",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-155_DEV_R2_PASS_20261218.png",
+    "note": "PASS: Gõ 'abc' -> hệ thống báo lỗi validation số (abc).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-161]",
+    "title": "[47] 報酬ポイント・カラオケ",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-161_DEV_R2_PASS_20261218.png",
+    "note": "PASS: Gõ 'abc' -> hệ thống báo lỗi validation số (abc).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-167]",
+    "title": "[48] 報酬ポイント・ファミリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-167_DEV_R2_PASS_20261218.png",
+    "note": "PASS: Gõ 'abc' -> hệ thống báo lỗi validation số (abc).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-173]",
+    "title": "[49] 報酬率",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-173_DEV_R2_PASS_20261218.png",
+    "note": "PASS: Gõ 'abc' -> hệ thống báo lỗi validation số (abc).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-216]",
+    "title": "[68] 事務所ID",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-216_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail: Trường [68] 事務所ID hiển thị numeric DB ID \"224\" thay vì Agency Code \"a001\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-225]",
+    "title": "[76] Button ダウンロード",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-225_DEV_R2_FAIL_20261218.png",
+    "note": "Vẫn Fail: Tên file PDF thực tế là \"ID-224_2026-11_支払明細書.pdf\" (kỳ vọng \"ID-a001_202611_支払明細書.pdf\" theo chuẩn ID-{agencyID}_{YYYYMM}_支払明細書.pdf).",
+    "bug_id": ""
+  }
+]

@@ -1,0 +1,599 @@
+[
+  {
+    "tc_id": "[BX100-1]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "DEV kimnh: Sidebar active, URL=https://admin-dev.surrealdolls.com/agencies/messages",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-1_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-2]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "DEV kimnh: Direct URL loaded 15 visible livers",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-2_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-3]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Redirected to https://admin-dev.surrealdolls.com/sign-in/agency",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-3_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-4]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Admin accessing /agencies/messages redirected to https://admin-dev.surrealdolls.com/",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-4_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-5]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "HTTP=403, leaked=false, msg=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-5_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-6]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "HTTP=404, text=at ユーザーID: 464 long name long named退所済み ユーザーID: 348 L Luo Tianyi 23 ユーザーID: 306 Mang Bia Ra Đây ユーザーID: 3",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-6_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-7]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Back=https://admin-dev.surrealdolls.com/agencies/info, Forward=https://admin-dev.surrealdolls.com/agencies/messages",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-7_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-8]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Reloaded URL=https://admin-dev.surrealdolls.com/agencies/messages/ETZu1deaFf2VXion0NNs?user_id=ETZu1deaFf2VXion0NNs&mess",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-8_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-9]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "hasHome=true, sideLinks=24",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-9_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-10]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Desktop 1440x900 overflow=false",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-10_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-11]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Tablet 768x1024: {\"membersVisible\":true,\"toggleVisible\":true}",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-11_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-12]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Mobile 390x844: {\"sidebarToggle\":true,\"overflow\":false}",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-12_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-13]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Zoom 125% layout intact=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-13_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-14]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Tab->BUTTON:でメッセージを検索, Shift+Tab returned=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-14_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-15]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Cursors: {\"convCursor\":\"pointer\",\"editCursor\":\"pointer\"}",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-15_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-16]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Dark scheme evaluated: {\"bg\":\"rgb(246, 245, 241)\",\"color\":\"rgb(28, 28, 26)\",\"hasDarkClass\":false} (App uses light theme",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-16_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-17]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "XSS alert triggered=false",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-17_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-18]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Breadcrumb=\"ホーム > 利用者メッセージ\"",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-18_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-19]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Breadcrumb cursors: {\"homeCursor\":\"pointer\",\"curCursor\":\"auto\"}",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-19_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-20]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Home clicked -> https://admin-dev.surrealdolls.com/agencies/info",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-20_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-21]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Stayed without reload=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-21_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-22]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Placeholder='ユーザー名・ユーザーID', icon=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-22_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-23]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Input value='さくら'",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-23_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-24]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Accepted length=256",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-24_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-25]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search '   Kururin   ' matched 394=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-25_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-26]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "All spaces returned 15 livers",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-26_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-27]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search '%' returned 0 livers (literal match)",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-27_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-28]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Found & opened Kururin Dev 394=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-28_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-29]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search ID 263 found=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-29_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-30]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Match badge=true, jump=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-30_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-31]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Peer-only keyword 'uuhg' counted for 263=false",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-31_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-32]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search 'dev': nameRow=true, msgRow=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-32_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-33]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search 'Nga Phg' (a001 liver) returned 0 results",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-33_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-34]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Cleared search -> 15 livers shown",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-34_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-35]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Displayed 15 livers with Avatar+Name+UserID; sample=287 9🇹🇭🐄, Cong Chinh, Deadshot, D",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-35_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-36]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Liver 348 退所済み visible=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-36_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-37]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Verified no 申請中 liver shown in BX100 #3 (note: BC100 page 1 also has 0 申請中 livers)",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-37_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-38]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Opened dev 263 Doll2 conversations",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-38_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-39]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Back button visible=true, cursor=pointer",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-39_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-40]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Dialog closed back to Liver list=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-40_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-41]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Placeholder メッセージを検索 visible=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-41_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-42]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Enter search 'hjh' returned 2 results",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-42_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-43]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Jumped to message_id, styles=[{\"cls\":\"main-content-container px-4 pb-6 md:px-8\",\"bg\":\"rgba(0, 0, 0, 0)\"},{\"cls\":\"border-",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-43_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-44]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Header matched liver name",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-44_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-45]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Header #6 shows 退所済み on Liver 348=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-45_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-46]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "1-1=true, Group=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-46_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-47]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Timestamps DESC (2026/12/07 15:16 >= 2026/12/07 15:13 >= 2026/12/07 15:08 >= 2026/12/07 15:06)",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-47_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-48]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Deleted message indicator [削除済み] visible in #7=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-48_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-49]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Requires sending a new message from App after leave timestamp + DB/Firebase leave-date check (DB tunnel closed,",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-49_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-50]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Requires creating a new conversation purely after leave timestamp via App.",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-50_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-51]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Loaded group chat ETZu1deaFf2VXion0NNs",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-51_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-52]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Conversation title displayed",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-52_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-53]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "hiddenNow=true, shownAgain=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-53_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-54]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Empty state strings verified=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-54_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-55]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "{\"hasDate\":true,\"hasTime\":true,\"editX\":1029.4375,\"peerX\":287,\"rightAligned\":true}",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-55_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-56]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Deleted message placeholder [削除済み] shown=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-56_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-57]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Requires post-leave message timestamp & DB/App verification.",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-57_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-58]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CR 30/10: liverEditCount=3, peerHasEdit=0",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-58_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-59]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Prefill='hhhh', cancel=true, save=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-59_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-60]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Edit >24h http=200, updatedText=true ('hhhh (qa)') & restored cleanly",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-60_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-61]",
+    "result": "Fail",
+    "bug_id": "BUG-BX100-01",
+    "note": "BUG: Validation 'メッセージは1000文字以内で入力してください。' shown, BUT unbroken 5001 chars expand modal horizontally off-screen (saveBtnX=37979px, maxLength=-1), hiding 更新/キャンセル buttons",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-61_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-62]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Empty validation message shown=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-62_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-63]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "http=400, toast=[\"このメッセージは削除されたため、メッセージを編集できません。\",\"\"], errShown=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-63_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-64]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Modal closed=true, unchanged=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-64_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-65]",
+    "result": "",
+    "bug_id": "",
+    "note": "Mobile App only verification (Blacklist - left blank)",
+    "evidence_path": "",
+    "blacklist": true,
+    "clear_existing": true
+  },
+  {
+    "tc_id": "[BX100-66]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Edit button disabled on 退所済み=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-66_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-67]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Delete buttons on Liver msgs=5",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-67_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-68]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Delete modal verified=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-68_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-69]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Count unchanged after cancel (5=5)",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-69_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-70]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "http=200, 削除済み=true, count 5->4",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-70_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-71]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Delete button disabled on 退所済み=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-71_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-72]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Placeholder メッセージ検索 visible=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-72_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-73]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search 'uuhg' in conv hits=15",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-73_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-74]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Scrolled to uuhg in conversation window",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-74_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-75]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "会話メンバー + （オーナー） visible=true",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-75_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-76]",
+    "result": "Fail",
+    "bug_id": "BUG-BX100-02",
+    "note": "BUG: Member row in 会話メンバー is non-interactive <DIV> with cursor=auto (expected cursor=pointer) and tooltip=[] (expected 'このユーザーのメッセージで絞り込む')",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-76_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-77]",
+    "result": "Fail",
+    "bug_id": "BUG-BX100-02",
+    "note": "BUG: Clicking member 'dev 263 Doll2' in 会話メンバー triggers no filter (URL & message list unchanged, peer 'uuhg' still displayed=true)",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-77_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-78]",
+    "result": "Fail",
+    "bug_id": "BUG-BX100-02",
+    "note": "BUG: Unfilter toggle cannot be tested/used because clicking member does not filter (same root cause as BX100-76/77)",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-78_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-79]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CR 30/10: 強制削除 absent on group chat (true)",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-79_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-80]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CR 30/10 Deprecated: 強制削除 absent on 1-1 chat",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-80_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-81]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CR 30/10 Deprecated: Cancel modal N/A since 強制削除 removed",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-81_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-82]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CR 30/10 Deprecated: Action N/A since 強制削除 removed",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-82_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-83]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CR 30/10 Deprecated: 強制削除 absent on 退所済み Liver",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-83_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-84]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Quick-nav opened newTab=true, URL=https://admin-dev.surrealdolls.com/agencies/messages?streamer_id=448&message_search=open&message_from_user=pWNbzR2t9Wb3OIlr6LQrgsXbdRB2",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-84_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BX100-85]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CR 04/11: newTab=true, opens liver+conv without highlight/message_id: https://admin-dev.surrealdolls.com/agencies/messages/8hrrjE9MYHuIfA9ofBmB?from_report=1&streamer_id=267&user_id=GoKvHJn8KdMOFF0VwHCauLAdgzK2",
+    "evidence_path": "evidence/BX100/evidence_BX100_BX100-85_DEV_PASS_20261207.png"
+  }
+]

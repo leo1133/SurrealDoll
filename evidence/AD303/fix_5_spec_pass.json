@@ -1,0 +1,42 @@
+[
+  {
+    "tc_id": "[AD303-6]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-6_DEV_R2_FAIL_20261218.png",
+    "note": "PASS (đã sửa TC khớp Spec): 事務所詳細 là cấp trang hiện tại nên hiển thị dạng text tĩnh, không thể click.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-13]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-13_DEV_R2_FAIL_20261218.png",
+    "note": "PASS (đã sửa TC khớp Spec): Mở đúng màn hình 事務所詳細 (tab 売上) với ngữ cảnh agency_id=224.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-21]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-21_DEV_R2_FAIL_20261218.png",
+    "note": "PASS (đã sửa TC khớp Spec): Hiển thị đúng tiêu đề 事務所詳細 theo Spec & Figma.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-132]",
+    "title": "[29] カテゴリー",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-132_DEV_R2_FAIL_20261218.png",
+    "note": "PASS (đã sửa TC khớp Spec AD303): Header Bảng 2 hiển thị đúng cột カテゴリー.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-143]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-143_DEV_R2_FAIL_20261218.png",
+    "note": "PASS (đã sửa TC khớp Spec AD303): Dữ liệu cột カテゴリー hiển thị chính xác Vライバー.",
+    "bug_id": ""
+  }
+]

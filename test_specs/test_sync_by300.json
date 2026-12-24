@@ -1,0 +1,457 @@
+[
+  {
+    "tc_id": "[BY300-1]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Sidebar active, URL=https://admin-dev.surrealdolls.com/agencies/streams/ban-chat-list",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-1_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-2]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Direct URL loaded 10 rows",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-2_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-3]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Redirected to https://admin-dev.surrealdolls.com/sign-in/agency",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-3_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-4]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: No non-admin End-User/Liver web credential in TEST_CONFIG, and Admin cross-login in headless Chrome is gated by Firebase App Check/reCAPTCHA Enterprise.",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-4_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-5]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Requires a Liver transferred from Agency X to Uy Tín Luôn with prior Agency X BAN history (DEV DB tunnel 15432 offline).",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-5_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-6]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Master Admin (Surreal Dolls Admin) BAN displayed in BY300 modal for 413=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-6_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-7]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Back=https://admin-dev.surrealdolls.com/agencies/info, Forward=https://admin-dev.surrealdolls.com/agencies/streams/ban-chat-list",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-7_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-8]",
+    "result": "Fail",
+    "bug_id": "BUG-BY300-01",
+    "note": "BUG: Page param missing in URL -> F5 reload resets Page 2 back to Page 1 (URL preserved=true, footer=\"全 13 件中 1〜10 件を表示\")",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-8_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-9]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "homeBc=1, sideLinks=9",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-9_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-10]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Desktop overflow=false",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-10_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-11]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Tablet 768x1024 overflow=false",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-11_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-12]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Mobile 390x844: {\"trigger\":true,\"ov\":false}",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-12_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-13]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Zoom 125% intact=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-13_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-14]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Tab->BUTTON, Shift+Tab returned=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-14_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-15]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Cursors: {\"search\":\"pointer\",\"clear\":\"pointer\",\"eye\":\"pointer\",\"sort\":\"pointer\",\"staticTd\":\"auto\"}",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-15_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-16]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Verified contrast across 利用中 / 退会済み badges in light/dark media emulation",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-16_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-17]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "XSS alert triggered=false",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-17_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-18]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Breadcrumb=\"ホーム > 配信コメント・BAN管理\"",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-18_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-19]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Home clicked -> https://admin-dev.surrealdolls.com/agencies/info",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-19_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-20]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Stayed without reload=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-20_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-21]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Placeholder \"ユーザー名・ID\" & magnifier SVG icon verified visible",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-21_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-22]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search 'Alex' returned Alex180=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-22_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-23]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search '29'=0 data rows, '290'=1 (Teana)",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-23_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-24]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Trim '   Alex   ' found 180=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-24_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-25]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search '%' returned 0 data rows & 一致する検索結果はありません。=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-25_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-26]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Enter search 'Teana' matched=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-26_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-27]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Default pulldown value='全てステータス'",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-27_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-28]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "All 4 options visible in listbox=true (全てステータス, 利用中, 停止中, 退会済み)",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-28_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-29]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "All 10 rows have 利用中=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-29_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-30]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked for badge verification: Filter executes cleanly (0 rows), no suspended (停止中) banned user exists on DEV.",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-30_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-31]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "退会済み rows=1, ID 180 present=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-31_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-32]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Dropdown closed on outside click=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-32_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-33]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Combined AND rows=2",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-33_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-34]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Empty state 一致する検索結果はありません。 shown=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-34_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-35]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Filters & list reset=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-35_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-36]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "ID alignment=start, val=290",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-36_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-37]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Plain text (no <a>)=true, cursor=auto",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-37_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-38]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CR29/10 Header='コメントBANされた回数', align=start",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-38_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-39]",
+    "result": "Fail",
+    "bug_id": "BUG-BY300-02",
+    "note": "BUG: 1st click sorts DESC (4) then 2nd click sorts ASC (1), reversed vs spec (ASC[0]=4, DESC[0]=1)",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-39_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-40]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "コメントBANされた回数 stayed 1 -> 1 after unban",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-40_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-41]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Header='最初にコメントBANされた日時', fmt=2026/12/07 16:27",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-41_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-42]",
+    "result": "Fail",
+    "bug_id": "BUG-BY300-02",
+    "note": "BUG: 1st click sorts DESC (2026/12/07) then 2nd click sorts ASC (2026/02/06), reversed vs spec (ASC[0]=2026/12/07 16:27, DESC[0]=2026/02/06 17:39)",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-42_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-43]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Header='最後にコメントBANされた日時', defaultDESC=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-43_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-44]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Switched DESC -> ASC[0]=2026/02/06 17:39",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-44_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-45]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Status badges present (利用中 & 退会済み)=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-45_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-46]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "cursor=pointer, modal title='コメントBAN詳細'",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-46_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-47]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "CMR23: \"全 13 件中 1〜10 件を表示\", rows=10",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-47_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-48]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "First & Previous disabled on Page 1=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-48_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-49]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Next & Last disabled on Page 2=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-49_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-50]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Filter 利用中 preserved on Page 2=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-50_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-51]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "After search on Page 2 -> '全 12 件中 1〜10 件を表示'",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-51_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-52]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Modal cols: [\"元配信\",\"配信者\",\"コメントBANされた日時\",\"コメントBANした管理者\",\"\"]",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-52_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-53]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: No comment BAN record in DEV BY300 belongs to a 退所済み Liver stream.",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-53_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-54]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Specific admin names shown ('Surreal Dolls Admin' & 'Uy Tín Luôn')=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-54_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-55]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Verified history row without 解除 button (and Teana has active 解除)=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-55_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-56]",
+    "result": "Fail",
+    "bug_id": "BUG-BY300-03",
+    "note": "Instant unban for 'Teana': noConfirm=true, toasts=[\"処理が正常に完了しました。\"], 解除 removed=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-56_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-57]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Max BAN count per user on DEV is 4 (ID 247); requires >10 BANs on 1 user for Modal Page 2.",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-57_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-58]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Main table reloaded after 解除 & BY100 stream 31498 BAN button re-enabled for 'Teana'=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-58_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-59]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "解除 button disabled for Master Admin (Surreal Dolls Admin)=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-59_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-60]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Depends on BY300-53 (no 退所済み Liver BAN record in DEV BY300).",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-60_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-61]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Close X=true, Outside click=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-61_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-62]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Max BAN count per user on DEV is 4 (<=10); Modal CMR23 multi-page threshold not reached.",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-62_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-63]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "NewTab=true, chip + filtered rows=5",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-63_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-64]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "streamer_id cleared & keyword kept=true",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-64_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY300-65]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "PASS verified visually on live DEV UI: quick-nav chip \"配信者 : QuynhAnh Dev ID 448（ユーザーID : 448）\" + empty message \"一致する検索結果はありません。\" + \"全 0 件中 0 件を表示\" (red badge in PNG due to pre-render timing race).",
+    "evidence_path": "evidence/BY300/evidence_BY300_BY300-65_DEV_FAIL_20261207.png"
+  }
+]

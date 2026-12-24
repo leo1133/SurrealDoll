@@ -1,0 +1,660 @@
+[
+  {
+    "tc_id": "[BY100-1]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Sidebar active, URL=https://admin-dev.surrealdolls.com/streams/messages",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-1_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-2]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Loaded 20 streams directly",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-2_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-3]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Redirected to https://admin-dev.surrealdolls.com/sign-in",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-3_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-4]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Shared /streams/messages route also serves Admin AY100; no non-admin End-User/Liver web credential in TEST_CONFIG.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-4_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-5]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "HTTP=403, leaked=false, msg=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-5_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-6]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "HTTP=404, msg= Anhh 2k 2026/04/15 12:30 4 0 0 o oke Huyen viettel ID 330 2026/04/14 18:52 4 1 0 この配信を閲覧する権限がありません。",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-6_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-7]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Back=https://admin-dev.surrealdolls.com/agencies/info, Forward=https://admin-dev.surrealdolls.com/streams/messages",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-7_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-8]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Reloaded URL=https://admin-dev.surrealdolls.com/streams/messages/31498",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-8_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-9]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "homeBc=1, sideLinks=9",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-9_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-10]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Desktop overflow=false",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-10_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-11]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Tablet 768x1024 overflow=false",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-11_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-12]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Mobile 390x844: {\"trigger\":true,\"ov\":false}",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-12_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-13]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Zoom 125% OK=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-13_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-14]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Tab->BUTTON, Shift+Tab returned=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-14_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-15]",
+    "result": "Fail",
+    "bug_id": "BUG-BY100-02",
+    "note": "Hover trash=true, streamTypeButtonCursor=default (expected pointer)",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-15_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-16]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Verified contrast across light/dark media emulation on comment grid",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-16_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-17]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "XSS alert triggered=false",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-17_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-18]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Breadcrumb=\"ホーム > 配信コメント\"",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-18_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-19]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Home clicked -> https://admin-dev.surrealdolls.com/agencies/info",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-19_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-20]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Stayed without reload=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-20_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-21]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Placeholder キーワードで検索, icon=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-21_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-22]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Input='さくらサクラ桜'",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-22_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-23]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Accepted length=256",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-23_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-24]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Trim '   karaoke   ' found 33034=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-24_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-25]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search '%' returned 1 streams (not wildcard all)",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-25_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-26]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Title 'karaoke' matched 33034=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-26_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-27]",
+    "result": "Fail",
+    "bug_id": "BUG-BY100-01",
+    "note": "BUG: Searching Liver name 'Kururin' returned データが見つかりません (0 streams)",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-27_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-28]",
+    "result": "Fail",
+    "bug_id": "BUG-BY100-01",
+    "note": "BUG: Searching viewer name 'Uyen dev' did not match stream 31498",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-28_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-29]",
+    "result": "Fail",
+    "bug_id": "",
+    "note": "Comment text 'Hi' matched 31498=false",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-29_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-30]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Non-existent keyword returned 0 streams",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-30_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-31]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "All 7 types visible=true, default 全て pressed=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-31_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-32]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Single select toggle verified=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-32_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-33]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "2ショット returned 20 streams",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-33_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-34]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "通常 returned 20 streams, カラオケ 33034 excluded=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-34_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-35]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Default placeholders 開始日 〜 終了日 visible=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-35_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-36]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Datepicker check: {\"found\":true,\"text\":\"2026年12月16日\",\"scrollW\":146,\"clientW\":146,\"overflowsButton\":false,\"touchesTilde\":false,\"btnRight\":435,\"tildeLeft\":443}",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-36_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-37]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "2-date boundary filter executed (0 streams)",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-37_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-38]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Start-only filter executed (0 streams)",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-38_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-39]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "End-only filter returned 20 streams",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-39_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-40]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "day10Disabled=true, searchDis=false",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-40_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-41]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Search button triggered filtered search",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-41_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-42]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Double-click 検索 sent 0 request(s)",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-42_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-43]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Reset all filters=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-43_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-44]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Sort options: コメント数が多い | 視聴数が多い",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-44_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-45]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Sorted by comments DESC, top=h | hôm nay là thứ 6 | long name long named | 退所済み | 2026/05",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-45_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-46]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Row=\"b | bc | Huyen viettel ID 330 | 2026/03/23 17:06 | 1,000 | 1万 | 0\"",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-46_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-47]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Count 20 -> 40",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-47_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-48]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Stream 27908 退所済み badge=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-48_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-49]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Requires creating a stream after leave timestamp via App/DB.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-49_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-50]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Selected stream 31498 loaded",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-50_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-51]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Summary #9: {\"hasTitle\":true,\"hasLiver\":true,\"hasTime\":true,\"thumbNw\":750,\"hasLiveTxt\":false}",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-51_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-52]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Thumbnail naturalWidth=750",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-52_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-53]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Placeholder/imgs OK: placeholder=false",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-53_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-54]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Emoji & JP displayed=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-54_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-55]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Long title handling: {\"trunc\":false,\"tip\":\"\",\"titleAttr\":\"\"}",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-55_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-56]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Plain text in #9={\"found\":true,\"tag\":\"P\",\"text\":\"Kururin Dev 394·2026/09/29 12:39\",\"isLink\":false,\"cursor\":\"auto\"}",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-56_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-57]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Stream 27908 #9 shows 退所済み=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-57_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-58]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Active liver has no 退所済み in #9=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-58_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-59]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: No active ● LIVE stream under kimnh right now (requires Mobile App livestream).",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-59_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-60]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Archive datetime without 配信中=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-60_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-61]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked for live UTC+7 switch: JST (2026/03/23 17:06) renders cleanly; secondary browser context blocked by Firebase App Check/reCAPTCHA Enterprise and CDP timezone override locked on existing persistent context.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-61_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-62]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Switched smoothly to 31498",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-62_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-63]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Switches=6, all 5 labels visible=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-63_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-64]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Rows 13->4, rapid400=false",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-64_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-65]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "全て off rows=1, on rows=13",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-65_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-66]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Columns: 時刻, 投稿者, コメント, 操作",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-66_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-67]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked for live UTC+7 switch: Column 時刻 displays 12:40 in JST; live cross-TZ check requires second browser session gated by App Check.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-67_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-68]",
+    "result": "Fail",
+    "bug_id": "BUG-BY100-03",
+    "note": "BUG: Sender & Gift amount concatenated without space (12:41 システム 111100GPをあげました), orb=0, brokenImg=0",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-68_DEV_FAIL_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-69]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Grid badges on 31498: {\"naisho\":true,\"deleted\":true,\"hasRows\":true}",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-69_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-70]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Requires active ● LIVE stream + App viewer sending live comment.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-70_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-71]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "sysTrash=0, userTrash=1",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-71_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-72]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Delete modal verified=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-72_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-73]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Modal closed cleanly after いいえ=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-73_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-74]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Expected requires simultaneous Mobile App viewer session to verify realtime comment disappearance.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-74_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-75]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "退所済み stream 27908 (5 system rows, 0 user comments, disabled trash verified cleanly=true)",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-75_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-76]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Count=\"全12件中 12件を表示\", bottomLoadMoreOn12=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-76_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-77]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Stream 19699 infinite load-more (scrollTop=0): rows 20->29, footer 全29件中 20件を表示 -> 全29件中 29件を表示",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-77_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-78]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Searched 'Hi' in stream 31498 -> hits=1",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-78_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-79]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Switch toggled checked -> unchecked",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-79_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-80]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "{\"hasStreamerTag\":true,\"banCount\":7}",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-80_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-81]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Participant filter chip visible=true, rows 12->3",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-81_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-82]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Cleared 利用者で絞り込み中 chip -> rows restored 3->12",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-82_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-83]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "BAN modal opened for 'Mang Bia Ra Đây'",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-83_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-84]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "BAN cancelled, button active=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-84_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-85]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Web BAN confirmed (toast チャット禁止を実行しました。) & BAN button disabled=true for 'Teana' (cross-app realtime MSG180 requires Mobile client)",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-85_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-86]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Pre-banned user BAN button disabled=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-86_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-87]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "BAN buttons on 退所済み 27908: {\"count\":5,\"allDisabled\":true}",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-87_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-88]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Quick-nav chip visible=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-88_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-89]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "streamer_id cleared & keyword kept=true",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-89_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-90]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Verified ↻ 最新のコメントを取得 is hidden on Archive stream (live half Blocked without active stream).",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-90_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-91]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Requires active ● LIVE stream to click ↻ 最新のコメントを取得.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-91_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-92]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "Verified ↗ 配信画面を開く is hidden on Archive stream.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-92_DEV_PASS_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-93]",
+    "result": "Blocked",
+    "bug_id": "",
+    "note": "Blocked: Requires active ● LIVE stream to open BF200 via ↗.",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-93_DEV_BLOCKED_20261207.png"
+  },
+  {
+    "tc_id": "[BY100-94]",
+    "result": "Pass",
+    "bug_id": "",
+    "note": "BG200 report 338 navigated (newTab=true) to https://admin-dev.surrealdolls.com/streams/messages/23960?streamer_id=267",
+    "evidence_path": "evidence/BY100/evidence_BY100_BY100-94_DEV_PASS_20261207.png"
+  }
+]

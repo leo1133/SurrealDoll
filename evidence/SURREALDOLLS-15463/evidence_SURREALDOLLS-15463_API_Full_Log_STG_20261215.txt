@@ -1,0 +1,228 @@
+=== [2026-12-15T11:05:14+07:00] STEP 0: Initial send (is_resend=false) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:05:16 GMT
+content-type: application/json
+content-length: 137
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 8
+x-ratelimit-reset: 1797307562.0475154
+retry-after: 45
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: 1869b597-6200-440e-826b-80d042d6f282
+
+{"masked_email":"ng***p@mumesoft.vn","expires_in_seconds":300,"cooldown_seconds":300,"message":"確認コードを送信しました。"}
+=== [2026-12-15T11:05:16+07:00] CHECK MSG240: Immediate resend (is_resend=true, <5m) ===
+HTTP/2 400 
+date: Tue, 15 Dec 2026 04:05:17 GMT
+content-type: application/json
+content-length: 100
+server: uvicorn
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: 7a776524-8304-45c2-9c3c-227b01e4fe1b
+
+{"detail":"You can resend the verification code 5 minutes after it was sent. Please wait a moment."}
+=== [2026-12-15T11:11:27+07:00] RESEND #1/6 (is_resend=true) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:11:28 GMT
+content-type: application/json
+content-length: 136
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 9
+x-ratelimit-reset: 1797307948.7784731
+retry-after: 59
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: a8f2a5a0-fb1d-4919-97d8-7dd182638516
+
+{"masked_email":"ng***p@mumesoft.vn","expires_in_seconds":300,"cooldown_seconds":300,"message":"Verification code resent successfully."}
+=== [2026-12-15T11:17:20+07:00] RESEND #2/6 (is_resend=true) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:17:22 GMT
+content-type: application/json
+content-length: 136
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 9
+x-ratelimit-reset: 1797308302.1707244
+retry-after: 59
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: f7cc64ef-e0af-4813-8736-20b49e5ccde5
+
+{"masked_email":"ng***p@mumesoft.vn","expires_in_seconds":300,"cooldown_seconds":300,"message":"Verification code resent successfully."}
+=== [2026-12-15T11:23:08+07:00] RESEND #3/6 (is_resend=true) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:23:10 GMT
+content-type: application/json
+content-length: 136
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 9
+x-ratelimit-reset: 1797308650.295853
+retry-after: 59
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: 1d75f195-9e95-4030-9f2e-8a2233fb0dbf
+
+{"masked_email":"ng***p@mumesoft.vn","expires_in_seconds":300,"cooldown_seconds":300,"message":"Verification code resent successfully."}
+=== [2026-12-15T11:28:41+07:00] RESEND #4/6 (is_resend=true) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:28:43 GMT
+content-type: application/json
+content-length: 136
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 9
+x-ratelimit-reset: 1797308983.193727
+retry-after: 59
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: 94336a91-ec4a-45c0-b6a2-732d9bb855b1
+
+{"masked_email":"ng***p@mumesoft.vn","expires_in_seconds":300,"cooldown_seconds":300,"message":"Verification code resent successfully."}
+=== [2026-12-15T11:34:17+07:00] RESEND #5/6 (is_resend=true) ===
+HTTP/2 401 
+date: Tue, 15 Dec 2026 04:34:18 GMT
+content-type: application/json
+content-length: 97
+server: uvicorn
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: cc4ddc19-0f6a-43ec-8a19-e223aec35d91
+
+{"detail":"認証されていないアクセスです。再度ログインしてください。"}
+=== [2026-12-15T11:49:12+07:00] RESEND #5/6 RETRY WITH NEW TOKEN (is_resend=true) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:49:14 GMT
+content-type: application/json
+content-length: 136
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 9
+x-ratelimit-reset: 1797310214.4347706
+retry-after: 59
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: 46e615f6-d471-4d14-979b-7c2ddea1063c
+
+{"masked_email":"ng***p@mumesoft.vn","expires_in_seconds":300,"cooldown_seconds":300,"message":"Verification code resent successfully."}
+=== [2026-12-15T11:54:48+07:00] RESEND #6/6 (is_resend=true, expect MSG241) ===
+HTTP/2 400 
+date: Tue, 15 Dec 2026 04:54:49 GMT
+content-type: application/json
+content-length: 71
+server: uvicorn
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: a9f6371f-718a-4bc3-bf93-802ea6cfc0e3
+
+{"detail":"You have reached the resend limit. Please try again later."}
+=== [2026-12-15T11:55:07+07:00] PREPARE STEP 3: Send fresh OTP for Account A (is_resend=false) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:55:09 GMT
+content-type: application/json
+content-length: 137
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 8
+x-ratelimit-reset: 1797310550.0109642
+retry-after: 40
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: 43141509-f172-44d8-a204-3b490f6689c9
+
+{"masked_email":"ng***p@mumesoft.vn","expires_in_seconds":300,"cooldown_seconds":300,"message":"確認コードを送信しました。"}
+=== [2026-12-15T11:58:39+07:00] VERIFY OTP FOR ACCOUNT A (123684) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:58:40 GMT
+content-type: application/json
+content-length: 512
+server: uvicorn
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-ratelimit-limit: 120
+x-ratelimit-remaining: 119
+x-ratelimit-reset: 1797310780.7275455
+retry-after: 59
+x-request-id: f4634840-fe92-4e6e-a74a-faea3ab89bc2
+
+{"success":true,"message":"Bank account registration","bank_account":{"bank_name":"みずほ銀行","bank_code":"0001","branch_name":"東京営業部","branch_code":"001","account_type":1,"account_type_label":"普通預金","account_number":"1234567","masked_account_number":"****567","account_holder_name":"ﾔﾏﾀﾞ ﾀﾛｳ","status":1,"status_label":"認証済み","payout_status":3,"payout_status_label":"不可","verified_at":"2026-12-15T04:58:40.403286Z","is_registered":true,"is_google_linked":true}}
+=== [2026-12-15T11:58:56+07:00] STEP 3: Change to Account B (7654321) within 5 mins (is_resend=false) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:59:02 GMT
+content-type: application/json
+content-length: 137
+server: uvicorn
+x-ratelimit-limit: 10
+x-ratelimit-remaining: 9
+x-ratelimit-reset: 1797310802.3891888
+retry-after: 59
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-request-id: 4fd16c21-171b-47a8-8551-08ba8ceafe01
+
+{"masked_email":"ng***p@mumesoft.vn","expires_in_seconds":300,"cooldown_seconds":300,"message":"確認コードを送信しました。"}
+=== [2026-12-15T11:59:02+07:00] STEP 4: Abandon OTP for Account B -> GET /users/bank-account ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:59:03 GMT
+content-type: application/json
+content-length: 442
+server: uvicorn
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-ratelimit-limit: 120
+x-ratelimit-remaining: 119
+x-ratelimit-reset: 1797310803.6911728
+retry-after: 59
+x-request-id: d66e2689-48a3-4982-8675-e6b2d2346be6
+
+{"bank_name":"みずほ銀行","bank_code":"0001","branch_name":"東京営業部","branch_code":"001","account_type":1,"account_type_label":"普通預金","account_number":"1234567","masked_account_number":"****567","account_holder_name":"ﾔﾏﾀﾞ ﾀﾛｳ","status":1,"status_label":"認証済み","payout_status":3,"payout_status_label":"不可","verified_at":"2026-12-15T04:58:40.403286Z","is_registered":true,"is_google_linked":true}
+=== [2026-12-15T11:59:57+07:00] STEP 5: Verify OTP (194585) for Account B (7654321) ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 04:59:59 GMT
+content-type: application/json
+content-length: 512
+server: uvicorn
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-ratelimit-limit: 120
+x-ratelimit-remaining: 119
+x-ratelimit-reset: 1797310859.380124
+retry-after: 59
+x-request-id: b86db5fe-1753-41af-9cc5-b0ffda42da60
+
+{"success":true,"message":"Bank account registration","bank_account":{"bank_name":"みずほ銀行","bank_code":"0001","branch_name":"東京営業部","branch_code":"001","account_type":1,"account_type_label":"普通預金","account_number":"7654321","masked_account_number":"****321","account_holder_name":"ﾔﾏﾀﾞ ﾀﾛｳ","status":1,"status_label":"認証済み","payout_status":3,"payout_status_label":"不可","verified_at":"2026-12-15T04:59:58.996434Z","is_registered":true,"is_google_linked":true}}
+=== [2026-12-15T11:59:59+07:00] STEP 5 VERIFY GET /users/bank-account ===
+HTTP/2 200 
+date: Tue, 15 Dec 2026 05:00:00 GMT
+content-type: application/json
+content-length: 442
+server: uvicorn
+x-content-type-options: nosniff
+cache-control: no-store, no-cache, must-revalidate
+vary: Accept-Encoding
+x-ratelimit-limit: 120
+x-ratelimit-remaining: 118
+x-ratelimit-reset: 1797310803.6461875
+retry-after: 2
+x-request-id: a81cd0c5-f7b7-4e43-8f8b-026b1855d067
+
+{"bank_name":"みずほ銀行","bank_code":"0001","branch_name":"東京営業部","branch_code":"001","account_type":1,"account_type_label":"普通預金","account_number":"7654321","masked_account_number":"****321","account_holder_name":"ﾔﾏﾀﾞ ﾀﾛｳ","status":1,"status_label":"認証済み","payout_status":3,"payout_status_label":"不可","verified_at":"2026-12-15T04:59:58.996434Z","is_registered":true,"is_google_linked":true}

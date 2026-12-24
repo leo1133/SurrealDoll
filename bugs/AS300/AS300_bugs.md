@@ -11,7 +11,7 @@
 
 | STT | Mã Bug | Mã Test Case | Phân Vùng | Tiêu Đề Lỗi | Mức Độ (Severity) | Trạng Thái | Ngày Phát Hiện |
 | :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| 1 | *Trống (Chờ Backlog)* | `[AS300-28]`, `[AS300-29]`, `[AS300-30]`, `[AS300-39]` | DB + BE + FE (Spec 27/11) | Thiếu dòng 4 `ファミリア売上報酬分配率 70%` (`exchange_type = 3`) trên API/UI và bảng `exchange_settings` DEV đang lưu `value = 1` (100%) thay vì `0.7` (70%) | **Major** | Open | 2026/12/01 |
+| 1 | [`SURREALDOLLS-15400`](https://issoh.backlog.com/view/SURREALDOLLS-15400) *(BE CR)*<br>[`SURREALDOLLS-15401`](https://issoh.backlog.com/view/SURREALDOLLS-15401) *(FE CR)* | `[AS300-28]`, `[AS300-29]`, `[AS300-30]`, `[AS300-39]` | DB + BE + FE (Spec 27/11) | Thiếu dòng 4 `ファミリア売上報酬分配率 70%` (`exchange_type = 3`) trên API/UI và bảng `exchange_settings` DEV đang lưu `value = 1` (100%) thay vì `0.7` (70%) | **Major** | Open | 2026/12/01 |
 | 2 | [`SURREALDOLLS-15472`](https://issoh.backlog.com/view/SURREALDOLLS-15472) *(Đã log trên Backlog)* | `[AS300-42]` | Backend API (Security) | API `PUT /api/v1/exchange/` với role `マスター` chưa bị khoá trả `403` (thực tế trả `422` khi gửi `{}`) | **Major** | Open | 2026/12/01 |
 
 ---
@@ -85,3 +85,34 @@
 ## 4. GHI CHÚ QUAN SÁT THÊM (UI MINOR OBSERVATION)
 
 - Ở màn hình chuẩn Desktop (`1280x800` / `1366x768` / `1920x1080`), Dòng 1 (`交換レート P/GP → G`) hiển thị **thẳng hàng ngang** với Dòng 2 & 3 (`[AS300-23]` **PASS** — xem [evidence_AS300_AS300-23_DEV_PASS_20261201.png](../../evidence/AS300/evidence_AS300_AS300-23_DEV_PASS_20261201.png)). Riêng ở độ rộng hẹp `~1024px` (khi Sidebar đang mở), câu mô tả Dòng 1 tự động xuống dòng dưới hộp `1P = 1G` do flex-wrap.
+
+---
+
+## 5. KẾT QUẢ RETEST ROUND 2 (DEV & STG CHECK — 2026/12/04)
+
+- **Ngày thực thi:** `2026/12/04` · **Môi trường chính:** DEV Admin (`https://admin-dev.surrealdolls.com/exchange-rate`, `https://api-admin-dev.surrealdolls.com/api/v1/exchange/`) · **Tester:** `NgaDTP` (AI QA Agent)
+- **Tổng hợp kết quả Round 2 (5 ca Fail từ Round 1):** **`0 Pass` | `5 Fail`** *(Cả 5 ảnh bằng chứng độc lập 1-to-1 highlight 3px đã vượt qua Gate 4 SHA256 và được ghi vào cột Round 2 `M:Q` trên Sheet `AS300`)*
+
+### 5.1. Bảng kết quả chi tiết 5 Test Case Retest (DEV Live)
+
+| Mã TC | Dòng Sheet | Kết quả R1 | Kết quả R2 (DEV) | Ticket Backlog & Trạng thái | Kết quả thực tế Live (2026/12/04) | Bằng chứng (Highlight 3px) |
+| :--- | :---: | :---: | :---: | :--- | :--- | :--- |
+| `[AS300-28]` | `36` | `Fail` | **`Fail`** | [`SURREALDOLLS-15401`](https://issoh.backlog.com/view/SURREALDOLLS-15401) (`Open`, FE CR, Due `Dec 8, 2026`) | UI DEV vẫn chỉ render **3 dòng** (`P/GP → G`, `G → P`, `G → 円`), thiếu dòng 4 `ファミリア売上報酬分配率 70%`. | [evidence_AS300_AS300-28_DEV_R2_FAIL_20261204.png](../../evidence/AS300/evidence_AS300_AS300-28_DEV_R2_FAIL_20261204.png) |
+| `[AS300-29]` | `37` | `Fail` | **`Fail`** | [`SURREALDOLLS-15400`](https://issoh.backlog.com/view/SURREALDOLLS-15400) (`Open`, BE CR, Milestone `1612 (T4) - Release`) | `GET /api/v1/exchange/` trả HTTP `200` nhưng vẫn chỉ có 3 phần tử (`exchange_type`: `1, 2, 6` đều `value: 1`), thiếu `exchange_type = 3`. | [evidence_AS300_AS300-29_DEV_R2_FAIL_20261204.png](../../evidence/AS300/evidence_AS300_AS300-29_DEV_R2_FAIL_20261204.png) |
+| `[AS300-30]` | `38` | `Fail` | **`Fail`** | [`SURREALDOLLS-15401`](https://issoh.backlog.com/view/SURREALDOLLS-15401) (`Open`, FE CR, Due `Dec 8, 2026`) | Khi mock `GET /api/v1/exchange/` trả thêm `{"id":3,"exchange_type":3,"value":0.725}`, FE DEV vẫn chỉ render 3 dòng, không hiển thị `72.5%`. | [evidence_AS300_AS300-30_DEV_R2_FAIL_20261204.png](../../evidence/AS300/evidence_AS300_AS300-30_DEV_R2_FAIL_20261204.png) |
+| `[AS300-39]` | `47` | `Fail` | **`Fail`** | [`SURREALDOLLS-15400`](https://issoh.backlog.com/view/SURREALDOLLS-15400) (`Open`, BE CR, Milestone `1612 (T4) - Release`) | API DEV vẫn thiếu `exchange_type = 3`. **SQL Read-Only đã chạy lại (09:33, tunnel đã mở):** DEV `type=1:1, 2:1, 3:1 (Spec 0.7 → LỆCH), 4:1, 5:2, 6:1, 7:1, 8:1`; STG `type=1:1, 2:1 (đã fix theo 15553), 3:0 (LỆCH), 4:0, 5:0, 6:1, 7:0, 8:0`. | [evidence_AS300_AS300-39_DEV_R2_FAIL_20261204.png](../../evidence/AS300/evidence_AS300_AS300-39_DEV_R2_FAIL_20261204.png) |
+| `[AS300-42]` | `51` | `Fail` | **`Fail`** | [`SURREALDOLLS-15472`](https://issoh.backlog.com/view/SURREALDOLLS-15472) (`Open`, BE Bug, Due `Dec 7, 2026`) | Master Admin (`admin@admin.com`, role `マスター`) gọi an toàn `PUT /api/v1/exchange/` với body `{}` vẫn trả **HTTP `422`** (`ExchangeUpdateRequest.settingsは空欄にできません。`) thay vì **`403 Forbidden`**. | [evidence_AS300_AS300-42_DEV_R2_FAIL_20261204.png](../../evidence/AS300/evidence_AS300_AS300-42_DEV_R2_FAIL_20261204.png) |
+
+### 5.2. Chi tiết Log API DEV & Trạng thái kiểm tra STG (2026/12/04)
+
+- **DEV Live `GET https://api-admin-dev.surrealdolls.com/api/v1/exchange/` (`HTTP 200`):**
+  ```json
+  [{"id":1,"exchange_type":1,"value":1},{"id":2,"exchange_type":2,"value":1},{"id":6,"exchange_type":6,"value":1}]
+  ```
+- **DEV Live Safe `PUT https://api-admin-dev.surrealdolls.com/api/v1/exchange/` với `{}` (`HTTP 422`):**
+  ```json
+  {"detail":[{"type":"missing","loc":["body","settings"],"msg":"ExchangeUpdateRequest.settingsは空欄にできません。","input":{}}]}
+  ```
+- **Kiểm tra Read-Only STG (`https://admin-stg.surrealdolls.com/sign-in`):**
+  - Tài khoản cấu hình trong `TEST_CONFIG.md` (`admin@admin.com` / `!Ch4ng3Th1sP4ssW0rd!1`) khi gọi `POST https://api-admin-stg.surrealdolls.com/api/v1/auth/login/` ngày `2026/12/04` trả **HTTP `401`** (`メールアドレス・IDまたはパスワードが一致しません。もう一度入力してください。`).
+  - Ticket liên quan trên STG [`SURREALDOLLS-15553`](https://issoh.backlog.com/view/SURREALDOLLS-15553) (`[BUG] - [K601 GOLD][BE][STG]`, DB STG trước đó có `exchange_type=2 = 0.0`) hiện ở trạng thái **`Need Verify (STG)`**, cần cập nhật mật khẩu STG Admin mới (hoặc mở SSM Tunnel `15433`) để xác thực trực tiếp trên STG.

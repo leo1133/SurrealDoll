@@ -1,0 +1,116 @@
+[
+  {
+    "tc_id": "[AE800-9]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-9_DEV_FAIL_R2_20261210.png",
+    "note": "Filter AE100 sau quay lại: '' (Expected '413')"
+  },
+  {
+    "tc_id": "[AE800-47]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-47_DEV_FAIL_R2_20261210.png",
+    "note": "Có 8 options: [ウィスパー, ギフト, ギフトガチャ, 2ショットチケット消費, 宝箱, クラス参加, バックナンバー購入, エール]"
+  },
+  {
+    "tc_id": "[AE800-48]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-48_DEV_FAIL_R2_20261210.png",
+    "note": "Thiếu option '全サービス' trong dropdown [3]"
+  },
+  {
+    "tc_id": "[AE800-59]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-59_DEV_FAIL_R2_20261210.png",
+    "note": "Thiếu '全獲得種別' ([ポイント, ギフトポイント, ファミリア売上])"
+  },
+  {
+    "tc_id": "[AE800-63]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-63_DEV_FAIL_R2_20261210.png",
+    "note": "Service='全サービス' -> [ポイント, ギフトポイント, ファミリア売上]"
+  },
+  {
+    "tc_id": "[AE800-64]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-64_DEV_FAIL_R2_20261210.png",
+    "note": "Service='ウィスパー' -> [ポイント, ギフトポイント]"
+  },
+  {
+    "tc_id": "[AE800-65]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-65_DEV_FAIL_R2_20261210.png",
+    "note": "Service='ギフト' -> [ポイント, ギフトポイント]"
+  },
+  {
+    "tc_id": "[AE800-66]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-66_DEV_FAIL_R2_20261210.png",
+    "note": "Service='ギフトガチャ' -> [ポイント, ギフトポイント]"
+  },
+  {
+    "tc_id": "[AE800-67]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-67_DEV_FAIL_R2_20261210.png",
+    "note": "Service='2ショットチケット消費' -> [ポイント, ギフトポイント]"
+  },
+  {
+    "tc_id": "[AE800-68]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-68_DEV_FAIL_R2_20261210.png",
+    "note": "Service='宝箱' -> [ポイント, ギフトポイント]"
+  },
+  {
+    "tc_id": "[AE800-69]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-69_DEV_FAIL_R2_20261210.png",
+    "note": "Service='クラス参加' -> [ファミリア売上]"
+  },
+  {
+    "tc_id": "[AE800-70]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-70_DEV_FAIL_R2_20261210.png",
+    "note": "Service='バックナンバー購入' -> [ファミリア売上]"
+  },
+  {
+    "tc_id": "[AE800-71]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-71_DEV_FAIL_R2_20261210.png",
+    "note": "Service='エール' -> [ギフトポイント, ファミリア売上]"
+  },
+  {
+    "tc_id": "[AE800-158]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-158_DEV_FAIL_R2_20261210.png",
+    "note": "Mở cùng tab (https://admin-dev.surrealdolls.com/users/406), target=null (thiếu _blank)"
+  },
+  {
+    "tc_id": "[AE800-163]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-163_DEV_FAIL_R2_20261210.png",
+    "note": "Mở cùng tab (https://admin-dev.surrealdolls.com/streams/archive-detail/33511), target=null (thiếu _blank)"
+  },
+  {
+    "tc_id": "[AE800-180]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-180_DEV_FAIL_R2_20261210.png",
+    "note": "Mất mạng không hiển thị CMMSG8"
+  },
+  {
+    "tc_id": "[AE800-181]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-181_DEV_FAIL_R2_20261210.png",
+    "note": "HTTP 500 không hiển thị CMMSG1"
+  },
+  {
+    "tc_id": "[AE800-182]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-182_DEV_FAIL_R2_20261210.png",
+    "note": "adm001 bị ẩn tab 売上 (tabs=[詳細,所持アイテム,利用履歴,課金情報,決済情報])"
+  },
+  {
+    "tc_id": "[AE800-183]",
+    "result": "Fail",
+    "evidence_path": "evidence/AE800/evidence_AE800_AE800-183_DEV_FAIL_R2_20261210.png",
+    "note": "staff1 bị ẩn tab 売上 (tabs=[詳細,所持アイテム,利用履歴,課金情報])"
+  }
+]
