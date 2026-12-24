@@ -310,6 +310,77 @@ def parse_ui_testcases_from_spec(target, spec_data):
         if testcases:
             return testcases
 
+        # CASE A2: Spec là bảng 2D từ Google Sheet Spec (có dòng header No / Type)
+        header_idx = None
+        col_no = col_jp = col_type = col_details = None
+        for idx, row in enumerate(spec_data):
+            if not isinstance(row, list):
+                continue
+            norm = [str(c).strip().lower() if c is not None else "" for c in row]
+            if "no" in norm and "type" in norm:
+                header_idx = idx
+                col_no = norm.index("no")
+                col_type = norm.index("type")
+                col_jp = norm.index("value jp") if "value jp" in norm else (col_no + 1)
+                col_details = norm.index("details") if "details" in norm else (col_type + 2)
+                break
+
+        if header_idx is not None:
+            tc_num = 1
+            for row in spec_data[header_idx + 1:]:
+                if not isinstance(row, list) or len(row) <= max(col_no, col_type):
+                    continue
+                no_val = str(row[col_no]).strip() if row[col_no] is not None else ""
+                if not no_val or no_val in ("-", "—", "No") or no_val.startswith("①") or no_val.startswith("②") or no_val.startswith("③"):
+                    continue
+                if re.match(r"^(E\d+|B\d+)$", no_val):
+                    break  # Dừng trước bảng Event
+                jp_val = str(row[col_jp]).strip().replace("\n", " ") if col_jp < len(row) and row[col_jp] is not None else ""
+                type_val = str(row[col_type]).strip() if col_type < len(row) and row[col_type] is not None else ""
+                det_val = str(row[col_details]).strip().replace("\n", " ") if col_details < len(row) and row[col_details] is not None else ""
+                if not type_val or type_val in ("-", "—"):
+                    continue
+                t_low = type_val.lower()
+                # Bỏ qua label tĩnh thuần túy không có details tương tác (anti-over-generation)
+                if "static" in t_low and not any(k in det_val.lower() for k in ("hiển thị khi", "ẩn", "link", "alert", "banner")):
+                    continue
+                label_short = jp_val[:45] if jp_val and jp_val not in ("-", "—") else type_val
+                title = f"[{no_val}] {label_short}"
+                matched = UI_MATCHER.get_testcases_for_control(type_val, limit=3)
+                if matched:
+                    for m_tc in matched:
+                        feas = "Manual-Only (Visual)" if "hiển thị" in m_tc["title"].lower() or "visual" in m_tc["category"].lower() else "Auto-UI"
+                        testcases.append({
+                            "id": f"[{code}-{tc_num}]",
+                            "title": title,
+                            "big_item": m_tc["title"],
+                            "steps": m_tc["steps"].replace("|", "\\|"),
+                            "pre": "-",
+                            "expected": (m_tc["expected"] + (f" (Spec: {det_val[:120]})" if det_val else "")).replace("|", "\\|"),
+                            "priority": "High" if "button" in t_low or "drop" in t_low or "text" in t_low else "Medium",
+                            "feasibility": feas
+                        })
+                        tc_num += 1
+                else:
+                    feas = "Manual-Only (Visual)" if t_low in ("badge", "tag", "progress bar", "card") else "Auto-UI"
+                    testcases.append({
+                        "id": f"[{code}-{tc_num}]",
+                        "title": title,
+                        "big_item": f"Kiểm tra hiển thị & hành vi ({type_val})",
+                        "steps": f"1. Mở màn hình {code} và kiểm tra thành phần [{no_val}] {label_short}",
+                        "pre": "-",
+                        "expected": (det_val[:180] if det_val else f"1. Hiển thị đúng [{no_val}] theo Spec").replace("|", "\\|"),
+                        "priority": "Medium",
+                        "feasibility": feas
+                    })
+                    tc_num += 1
+
+            if testcases:
+                return testcases
+            else:
+                print(f"❌ [FAIL-FAST] Không trích xuất được item UI nào từ Spec 2D '{code}'. Vui lòng kiểm tra cấu trúc bảng No/Type.")
+                sys.exit(1)
+
     # CASE B: Spec là Object JSON có 'impacted_screens' (như Closed account)
     if isinstance(spec_data, dict) and spec_data.get("impacted_screens"):
         impacted = spec_data.get("impacted_screens", [])

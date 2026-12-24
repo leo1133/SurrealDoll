@@ -107,7 +107,7 @@ Thư mục `UI_controls/` là nguồn chuẩn duy nhất (Single Source of Truth
 | :---: | :--- | :--- |
 | **`CMR14`** | Datepicker / Ngày giờ | Định dạng chuẩn `yyyy/mm/dd` (hoặc `yyyy/mm/dd hh:mm`), múi giờ **`JST (UTC+9)`**. |
 | **`CMR15`** | Nút Submit / Search / Export | Chống double-click (Debounce): tạm thời vô hiệu hóa nút khi đang gọi API, kèm hiệu ứng Loading. |
-| **`CMR23`** | Thanh phân trang (Pagination) | Mặc định `10 dòng/trang`, hiển thị `全 N 件中 a〜b 件を表示`, rút gọn dãy số trang bằng `…` khi `> 7` trang, click `…` mở ô nhập số trang chuyển nhanh, tự reset về trang 1 khi tìm kiếm mới. |
+| **`CMR23`** | Thanh phân trang (Pagination) | Mặc định `10 dòng/trang`, hiển thị `全 N 件中 a〜b 件を表示`, rút gọn dãy số trang bằng `…` tĩnh khi `> 7` trang (không click mở ô nhập số trang), tự reset về trang 1 khi tìm kiếm mới. |
 | **`CMR38`** | Khoảng thời gian (Date Range) | Chặn chọn ngày ngược (`開始日 > 終了日`) ngay trên giao diện lịch và khi nhập tay. |
 | **`CMR48`** | Text dài / Overflow | Chuỗi dài hoặc full-width JP tự động xuống dòng hoặc cắt `...` gọn gàng, không vỡ layout bảng. |
 | **`CMR69`** | Giá trị trống vs số `0` | Ô không áp dụng hiển thị đồng nhất ký tự gạch ngang toàn giác `ー`; giá trị thực bằng `0` phải hiển thị rõ `0` (không thay bằng `ー` hoặc để trống). |
@@ -195,8 +195,10 @@ Mọi thẻ tổng hợp số liệu động (Tổng tiền, Coin, Lượt xem..
 
 ## 4. QUY TẮC HÀNH VĂN & NẠP DỮ LIỆU THỰC TẾ (DATA INJECTION & COMPACT PHRASING)
 
-1. **Tuyệt đối không dùng văn mẫu chung chung:**
-   - Cấm viết: *"Nhập dữ liệu hợp lệ"*, *"Hiển thị thông báo lỗi"*.
+1. **Tuyệt đối không dùng văn mẫu chung chung & Bắt buộc neo nguyên văn `Details` Spec (Verbatim Spec-Anchoring):**
+   - Cấm viết: *"Nhập dữ liệu hợp lệ"*, *"Hiển thị thông báo lỗi"*, hoặc tự dịch tắt nhãn UI (VD: *"gộp ngày 15"*, *"hiển thị đúng..."*).
+   - Trước khi viết testcase cho bất kỳ khu vực/bảng nào, **bắt buộc đọc nguyên văn 3 cột `No.`, `Value JP`, `Details` từ Spec** và đưa chính xác chuỗi hiển thị thực tế trên UI vào cột `Expected`.
+   - **Gom `Title` theo cấp Bảng dữ liệu:** Với bảng nhiều cột, dùng **1 `Title` chung cho cả bảng** (VD: `[9] Bảng 振込依頼ごと`) để merge gọn 1 khối trên Google Sheet, đưa tên từng cột (`[9.7] Cột 振込依頼ID`, `[9.8] ...`) vào cột `Big item`. Trong `Steps` phải nêu rõ **các trạng thái dữ liệu mẫu cần quan sát**, và `Expected` trả lời 1-đối-1 cho từng trạng thái.
    - Bắt buộc thay bằng giá trị thực tế của Spec:
      + **Cột Steps:** Ghi rõ thao tác và dữ liệu cụ thể (`1. Nhập chuỗi 50 ký tự`, `1. Chọn Từ ngày = 2026/08/01`).
      + **Cột Expected:** Ghi rõ kết quả và mã lỗi nguyên văn (`1. Hiển thị thông báo lỗi CMMSG39: 開始日は終了日より前でなければなりません。`).
