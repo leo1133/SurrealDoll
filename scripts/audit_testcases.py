@@ -8,6 +8,8 @@ Usage:
     python3 scripts/audit_testcases.py <file1.md> [file2.md ...]
 """
 
+from __future__ import annotations
+
 import json
 import re
 import sys
@@ -266,6 +268,21 @@ def audit_file(path: Path) -> list[str]:
 
     # 3. Check Automation Feasibility golden ratio (70-85% Auto / 15-30% Manual) & Minimum Depth
     if is_ui and tc_rows:
+        # 3a. Anti-fragmented Table Column Titles (>= 5 consecutive 1-row "[x.y] Cột ..." Titles)
+        consec_col_titles = 0
+        prev_title = ""
+        for line_no, tc_id, cells in tc_rows:
+            t_cur = cells[1] if len(cells) > 1 else ""
+            if re.match(r"^\[\d+\.\d+\]\s*Cột\s+", t_cur) and t_cur != prev_title:
+                consec_col_titles += 1
+                if consec_col_titles == 5:
+                    errors.append(
+                        f"[Table Title Grouping Gate] Line {line_no} [{tc_id}]: Phát hiện >= 5 dòng liên tiếp tách Title riêng từng cột ('{t_cur}'). Hãy gom chung về 1 Title cấp Bảng (VD: '[9] Bảng ...') và đưa tên cột vào 'Big item'."
+                    )
+            else:
+                consec_col_titles = 0
+            prev_title = t_cur
+
         if len(tc_rows) < 15:
             errors.append(
                 f"[Anti-Scaffolding Violation]: Số lượng ca kiểm thử ({len(tc_rows)} TCs) quá ít, vi phạm Ranh giới đỏ số 7 (tối thiểu >= 15 TCs cho 1 màn hình/tính năng)."
@@ -275,6 +292,49 @@ def audit_file(path: Path) -> list[str]:
             errors.append(
                 f"Automation ratio out of range: {auto_pct:.1f}% Auto ({auto_count}/{len(tc_rows)}). Target ~70-85%."
             )
+
+        # 4. Spec 1:1 Item Coverage Gate (hỗ trợ cả 2D array từ gsheets và dict items)
+        spec_path = find_spec_json(path)
+        if spec_path:
+            try:
+                spec_data = json.loads(spec_path.read_text(encoding="utf-8"))
+            except Exception:
+                spec_data = None
+            required_nos: list[str] = []
+            if isinstance(spec_data, list) and spec_data and isinstance(spec_data[0], list):
+                h_idx = col_no = col_type = None
+                for idx, r in enumerate(spec_data):
+                    if not isinstance(r, list):
+                        continue
+                    norm = [str(c).strip().lower() if c is not None else "" for c in r]
+                    if "no" in norm and "type" in norm:
+                        h_idx, col_no, col_type = idx, norm.index("no"), norm.index("type")
+                        break
+                if h_idx is not None:
+                    for r in spec_data[h_idx + 1:]:
+                        if not isinstance(r, list) or len(r) <= max(col_no, col_type):
+                            continue
+                        no_v = str(r[col_no]).strip() if r[col_no] is not None else ""
+                        tp_v = str(r[col_type]).strip().lower() if r[col_type] is not None else ""
+                        if re.match(r"^(E\d+|B\d+)$", no_v):
+                            break
+                        if not no_v or no_v in ("-", "—", "No") or not tp_v or tp_v in ("-", "—"):
+                            continue
+                        if any(k in tp_v for k in ("button", "textbox", "dropdown", "date", "toggle", "link", "pager", "progress", "tab", "menu", "breadcrumb", "banner", "alert", "pattern", "state")):
+                            required_nos.append(no_v)
+            if required_nos:
+                full_tc_text = "\n".join(lines)
+                missing_nos = [
+                    n for n in required_nos
+                    if f"[{n}]" not in full_tc_text and f"({n})" not in full_tc_text and f"`{n}`" not in full_tc_text
+                ]
+                cov_pct = ((len(required_nos) - len(missing_nos)) / len(required_nos)) * 100
+                if cov_pct < 85.0:
+                    sample = ", ".join(missing_nos[:15])
+                    more = f" (+{len(missing_nos) - 15} more)" if len(missing_nos) > 15 else ""
+                    errors.append(
+                        f"[Spec 1:1 Coverage Gate]: Độ phủ control Spec mới đạt {cov_pct:.1f}% ({len(required_nos) - len(missing_nos)}/{len(required_nos)}). Thiếu: {sample}{more}"
+                    )
 
     return errors
 
