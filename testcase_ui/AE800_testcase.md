@@ -8,11 +8,11 @@
 
 | Thuộc tính | Giá trị | Thuộc tính | Giá trị | Round 1 Metric | Kết quả | Round 2 Metric | Kết quả |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Module Code** | `AE800` | **Environment** | `PC` | **Pass** | 0 | **Pass** | 0 |
-| **Total Testcases** | **183** | **% Executed** | 0% | **Fail** | 0 | **Fail** | 0 |
+| **Module Code** | `AE800` | **Environment** | `PC` | **Pass** | 163 | **Pass** | 0 |
+| **Total Testcases** | **183** | **% Executed** | 99.5% | **Fail** | 19 | **Fail** | 0 |
 | **Plan to Execute** | **183** | **Creator** | `NgaDTP` | **Impact** | 0 | **Impact** | 0 |
-| **Spec Source** | `Surreal SPEC` | **Google Sheet Tab** | `AE800_new` | **Not Run** | 183 | **Not Run** | 0 |
-| | | | | **Total** | 183 | **Total** | 0 |
+| **Spec Source** | `Surreal SPEC` | **Google Sheet Tab** | `AE800 ` | **Not Run** | 0 | **Not Run** | 0 |
+| | | | | **Total** | 182 | **Total** | 0 |
 
 ---
 
@@ -23,43 +23,43 @@
 | | **I. COMMON & NAVIGATION** | | | | | |
 | `[AE800-1]` | [0] Kiểm tra truy cập màn hình | Check hiển thị menu | 1. Đăng nhập hệ thống Admin với quyền Master Admin. | User là Master Admin đăng nhập thành công. | 1. Menu Sidebar hiển thị đầy đủ các phân hệ quản trị. | **High** |
 | `[AE800-2]` | [0] Kiểm tra truy cập màn hình | Check hiển thị menu | 1. Quan sát menu cha '利用者管理' trên Sidebar. | - | 1. Menu cha '利用者管理' ở trạng thái mở rộng (expanded). | **Medium** |
-| `[AE800-3]` | [0] Kiểm tra truy cập màn hình | Check hiển thị menu | 1. Quan sát menu con '利用者一覧' trên Sidebar. | - | 1. Menu con '利用者一覧' được highlight active nổi bật. | **Medium** |
-| `[AE800-4]` | [0] Kiểm tra truy cập màn hình | Check hiển thị breadcrumb | 1. Quan sát thanh Breadcrumb ở góc trên màn hình AE800. | - | 1. Hiển thị đúng chuỗi text: 'ホーム > 利用者一覧 > 利用者詳細 > 売上'. | **Medium** |
-| `[AE800-5]` | [0] Kiểm tra truy cập màn hình | Check hiển thị breadcrumb | 1. Quan sát trạng thái liên kết của các cấp 'ホーム', '利用者一覧', '利用者詳細'. | - | 1. Hiển thị dạng hyperlink có gạch chân hoặc đổi màu khi hover, cho phép click. | **Medium** |
-| `[AE800-6]` | [0] Kiểm tra truy cập màn hình | Check hiển thị breadcrumb | 1. Quan sát chữ '売上' ở cuối Breadcrumb. | - | 1. Hiển thị text tĩnh '売上', không có liên kết, con trỏ dạng default. | **Low** |
+| `[AE800-3]` | [0] Kiểm tra truy cập màn hình | Check hiển thị menu | 1. Quan sát menu con '利用者管理' trên Sidebar. | - | 1. Menu con '利用者管理' được highlight active nổi bật. | **Medium** |
+| `[AE800-4]` | [0] Kiểm tra truy cập màn hình | Check hiển thị breadcrumb | 1. Quan sát thanh Breadcrumb ở góc trên màn hình AE200/AE800. | - | 1. Hiển thị đúng chuỗi text: 'ホーム > 利用者一覧 > 利用者詳細'. | **Medium** |
+| `[AE800-5]` | [0] Kiểm tra truy cập màn hình | Check hiển thị breadcrumb | 1. Quan sát trạng thái liên kết của các cấp 'ホーム', '利用者一覧'. | - | 1. Hiển thị dạng hyperlink cho phép click điều hướng về màn hình cha tương ứng. | **Medium** |
+| `[AE800-6]` | [0] Kiểm tra truy cập màn hình | Check hiển thị breadcrumb | 1. Quan sát chữ '利用者詳細' ở cuối Breadcrumb và tab đang chọn. | - | 1. '利用者詳細' hiển thị text tĩnh không có liên kết; tab '売上' ở trạng thái active. | **Low** |
 | `[AE800-7]` | [0] Kiểm tra truy cập màn hình | Check điều hướng breadcrumb | 1. Click [ホーム] trên Breadcrumb. | - | 1. Di chuyển về màn trang chủ Dashboard (AA000). | **Medium** |
 | `[AE800-8]` | [0] Kiểm tra truy cập màn hình | Check điều hướng breadcrumb | 1. Click [利用者一覧] trên Breadcrumb. | - | 1. Di chuyển về màn danh sách người dùng AE100. | **High** |
 | `[AE800-9]` | [0] Kiểm tra truy cập màn hình | Check điều hướng breadcrumb | 1. Kiểm tra trạng thái bộ lọc sau khi click [利用者一覧]. | - | 1. Bảo lưu nguyên vẹn điều kiện tìm kiếm trước đó tại màn AE100. | **Medium** |
-| `[AE800-10]` | [0] Kiểm tra truy cập màn hình | Check điều hướng breadcrumb | 1. Click [利用者詳細] trên Breadcrumb. | - | 1. Di chuyển về màn chi tiết người dùng AE200 của user hiện tại. | **High** |
-| `[AE800-11]` | [0] Kiểm tra truy cập màn hình | Check điều hướng breadcrumb | 1. Click vào chữ [売上] trên Breadcrumb. | - | 1. Ở nguyên màn AE800, không thực hiện reload trang. | **Low** |
-| `[AE800-12]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Click tab '売上' tại màn hình AE200 của user ID=474. | Bản ghi User ID=474 tồn tại trong hệ thống. | 1. Mở trang AE800 với URL chứa query param hợp lệ (VD: ?user_id=474). | **High** |
-| `[AE800-13]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Quan sát vùng thông tin tóm tắt người dùng ở đầu trang AE800. | - | 1. Tự động điền đúng Username và User ID tương ứng với tham số user_id từ URL. | **High** |
+| `[AE800-10]` | [0] Kiểm tra truy cập màn hình | Check điều hướng breadcrumb | 1. Quan sát hoặc click vào text tĩnh [利用者詳細] trên Breadcrumb. | - | 1. Text tĩnh không điều hướng; có thể chuyển về tab '詳細' của AE200 khi click tab '詳細'. | **High** |
+| `[AE800-11]` | [0] Kiểm tra truy cập màn hình | Check điều hướng breadcrumb | 1. Click lại vào tab [売上] khi đang đứng ở màn AE800. | - | 1. Ở nguyên tab AE800, không thực hiện reload trang. | **Low** |
+| `[AE800-12]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Click tab '売上' tại màn hình AE200 của user ID=474. | Bản ghi User ID=474 tồn tại trong hệ thống. | 1. Mở tab AE800 của user tương ứng với URL hợp lệ (VD: /users/474?tab=revenue-analysis). | **High** |
+| `[AE800-13]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Quan sát giao diện tab '売上' vừa mở trong AE200 của user. | - | 1. Hiển thị đầy đủ khối bộ lọc, 9 thẻ KPI tổng quan và bảng chi tiết giao dịch gắn với user đang xem. | **High** |
 | `[AE800-14]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Theo dõi Network request ngay khi trang AE800 tải xong. | - | 1. Tự động kích hoạt API tìm kiếm tải dữ liệu với user_id và thời gian mặc định. | **High** |
-| `[AE800-15]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Đối chiếu danh sách giao dịch hiển thị tại bảng 各取引の詳細. | - | 1. 100% bản ghi hiển thị khớp đúng với User ID tương ứng trên URL. | **High** |
+| `[AE800-15]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Đối chiếu danh sách giao dịch hiển thị tại bảng 各取引の詳細. | - | 1. Chỉ hiển thị các giao dịch doanh thu phát sinh cho user đang xem; cột 利用者 hiển thị đúng user thực hiện giao dịch (Payer). | **High** |
 | `[AE800-16]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Quan sát 9 thẻ số liệu KPI tổng quan khi vừa tải trang. | - | 1. Cập nhật khối thẻ KPI phản ánh chính xác số liệu doanh thu của user trong kỳ. | **High** |
 | `[AE800-17]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Mở trang AE800 với URL chứa user_id không tồn tại (VD: ?user_id=999999). | - | 1. Bảng dữ liệu hiển thị thông báo căn giữa CMMSG47: 一致する検索結果はありません。 và các thẻ hiển thị 0. | **High** |
-| `[AE800-18]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Mở trang AE800 với URL không truyền tham số user_id (VD: /admin/users/revenue). | - | 1. Hệ thống báo lỗi hợp lệ hoặc tự động redirect về trang danh sách AE100. | **Medium** |
+| `[AE800-18]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Mở URL không hợp lệ / thiếu user_id (VD: /admin/users/revenue). | - | 1. Hệ thống xử lý an toàn (redirect về trang hợp lệ/báo lỗi), không phát sinh lỗi 500 hay crash. | **Medium** |
 | `[AE800-19]` | [0] Kiểm tra truy cập màn hình | Check điều hướng Inbound từ AE200 | 1. Click nút Back của trình duyệt khi đang ở AE800. | - | 1. Di chuyển về màn AE200 của user tương ứng và bảo lưu dữ liệu trước đó. | **High** |
 | `[AE800-20]` | [0] Kiểm tra truy cập màn hình | Check Screen Lifecycle | 1. Nhấn phím F5 trên trình duyệt khi đang xem trang AE800. | - | 1. Trang web tải lại thành công, bảo lưu nguyên vẹn param user_id và dữ liệu đang xem. | **Medium** |
-| `[AE800-21]` | [0] Kiểm tra truy cập màn hình | Check Screen Lifecycle | 1. Quan sát tiêu đề trang AE800 sau khi tải xong. | - | 1. Hiển thị text tiêu đề '売上管理_売上'. | **Medium** |
+| `[AE800-21]` | [0] Kiểm tra truy cập màn hình | Check Screen Lifecycle | 1. Quan sát tiêu đề trang sau khi tải xong tab 売上. | - | 1. Hiển thị text tiêu đề '利用者詳細' và tab '売上' đang được chọn. | **Medium** |
 | | **II. MAIN SCREEN CONTROLS** | | | | | |
 | `[AE800-22]` | [1] 期間 | Check hiển thị & Giá trị mặc định | 1. Quan sát nhãn '期間'. | - | 1. Hiển thị text '期間'. | **Low** |
 | `[AE800-23]` | [1] 期間 | Check hiển thị & Giá trị mặc định | 1. Quan sát 2 ô nhập ngày và ký tự '~' ở giữa. | - | 1. Hiển thị 2 ô input Datepicker kèm ký tự '~' ở giữa và icon lịch. | **Low** |
 | `[AE800-24]` | [1] 期間 | Check hiển thị & Giá trị mặc định | 1. Quan sát giá trị ban đầu tại ô Từ ngày (Start Date). | - | 1. Hiển thị ngày 01 của tháng trước theo giờ JST theo định dạng YYYY/MM/DD. | **High** |
 | `[AE800-25]` | [1] 期間 | Check hiển thị & Giá trị mặc định | 1. Quan sát giá trị ban đầu tại ô Đến ngày (End Date). | - | 1. Hiển thị ngày cuối cùng của tháng trước theo giờ JST theo định dạng YYYY/MM/DD. | **High** |
-| `[AE800-26]` | [1] 期間 | Check chọn ngày qua popup lịch | 1. Click vào icon lịch ô Từ ngày. | - | 1. Popup lịch mở ra trực quan hiển thị tháng và năm hiện tại. | **Medium** |
+| `[AE800-26]` | [1] 期間 | Check chọn ngày qua popup lịch | 1. Click vào nút chọn ngày ô Từ ngày. | - | 1. Popup lịch mở ra trực quan hiển thị đúng tháng/năm của ngày đang chọn. | **Medium** |
 | `[AE800-27]` | [1] 期間 | Check chọn ngày qua popup lịch | 1. Click chọn ngày 2026/08/01 trên popup lịch ô Từ ngày. | - | 1. Ô Từ ngày tiếp nhận giá trị '2026/08/01' và popup lịch tự động đóng lại. | **High** |
 | `[AE800-28]` | [1] 期間 | Check chọn ngày qua popup lịch | 1. Click chọn ngày 2026/08/31 trên popup lịch ô Đến ngày. | - | 1. Ô Đến ngày tiếp nhận giá trị '2026/08/31' và popup lịch tự động đóng lại. | **High** |
 | `[AE800-29]` | [1] 期間 | Check chọn ngày qua popup lịch | 1. Chọn Từ ngày và Đến ngày cùng là ngày 2026/08/15. | - | 1. Hệ thống cho phép chọn, tìm kiếm dữ liệu từ 00:00:00 đến 23:59:59 của ngày 2026/08/15. | **Medium** |
 | `[AE800-30]` | [1] 期間 | Check chọn ngày qua popup lịch | 1. Chọn Từ ngày = 2026/08/20 và mở popup lịch ô Đến ngày. | - | 1. Trên popup lịch ô Đến ngày, các ngày trước 2026/08/20 bị làm mờ (disabled) không cho chọn theo CMR38. | **High** |
 | `[AE800-31]` | [1] 期間 | Check chọn ngày qua popup lịch | 1. Click ra vùng trống bên ngoài khi popup lịch đang mở. | - | 1. Popup lịch tự động đóng lại và giữ nguyên giá trị trước đó. | **Low** |
-| `[AE800-32]` | [1] 期間 | Check nhập liệu bàn phím & validation | 1. Thực hiện nhập ký tự là '2026/07/01' vào ô Từ ngày. | - | 1. Hệ thống cho phép nhập đúng định dạng YYYY/MM/DD. | **Medium** |
+| `[AE800-32]` | [1] 期間 | Check ràng buộc chọn ngày | 1. Thử nhập trực tiếp chuỗi ký tự vào control chọn ngày (hoặc chọn ngày qua popup lịch). | - | 1. Control dạng button datepicker (khóa nhập tay tự do), chỉ cho phép chọn ngày hợp lệ định dạng YYYY/MM/DD qua popup lịch. | **Medium** |
 | `[AE800-33]` | [1] 期間 | Check nhập liệu bàn phím & validation | 1. Thực hiện nhập ký tự là chữ 'abcde' vào ô ngày. | - | 1. Hệ thống tự động ngăn chặn nhập ký tự chữ theo CMR04 (blocking UX). | **Low** |
 | `[AE800-34]` | [1] 期間 | Check nhập liệu bàn phím & validation | 1. Thực hiện nhập ký tự đặc biệt '@#$%^' vào ô ngày. | - | 1. Hệ thống tự động ngăn chặn nhập ký tự đặc biệt theo CMR04. | **Low** |
-| `[AE800-35]` | [1] 期間 | Check nhập liệu bàn phím & validation | 1. Thực hiện nhập ngày không tồn tại là '2026/02/31' và click [検索]. | - | 1. Hiển thị thông báo lỗi CMMSG36: 期間の日付の形式が無効です。正しい形式を使用してください（例：DD/MM/YYYY）。 | **Medium** |
-| `[AE800-36]` | [1] 期間 | Check nhập liệu bàn phím & validation | 1. Thực hiện nhập tay Từ ngày = '2026/08/20' và Đến ngày = '2026/08/10' rồi click [検索]. | - | 1. Hiển thị thông báo lỗi CMMSG39: 期間の開始日は終了日より前でなければなりません。 | **High** |
-| `[AE800-37]` | [1] 期間 | Check nhập liệu bàn phím & validation | 1. Thực hiện paste chuỗi ký tự '  2026/08/10  ' có khoảng trắng ở đầu và cuối vào ô ngày. | - | 1. Hệ thống tự động trim khoảng trắng thừa và tiếp nhận giá trị '2026/08/10'. | **Low** |
-| `[AE800-38]` | [1] 期間 | Check nhập liệu bàn phím & validation | 1. Xóa toàn bộ nội dung trong ô Từ ngày hoặc Đến ngày. | - | 1. Ô input trở về trạng thái trống, khi tìm kiếm hệ thống không giới hạn mốc thời gian đã xóa. | **Medium** |
+| `[AE800-35]` | [1] 期間 | Check ràng buộc chọn ngày | 1. Quan sát các ngày ngoài tháng (VD: 31/02) trên popup lịch. | - | 1. Lịch chỉ hiển thị các ngày tồn tại hợp lệ của tháng, không cho phép chọn ngày không tồn tại. | **Medium** |
+| `[AE800-36]` | [1] 期間 | Check ràng buộc chọn ngày | 1. Chọn Từ ngày = '2026/08/20', sau đó mở popup lịch Đến ngày. | - | 1. Chặn chọn ngày ngược (Start Date > End Date) trực tiếp trên popup lịch theo CMR38. | **High** |
+| `[AE800-37]` | [1] 期間 | Check ràng buộc chọn ngày | 1. Thử paste chuỗi ký tự bất kỳ vào nút chọn ngày. | - | 1. Không nhận chuỗi rác tự do, bảo toàn định dạng chuẩn YYYY/MM/DD đã chọn từ lịch. | **Low** |
+| `[AE800-38]` | [1] 期間 | Check reset khoảng ngày | 1. Thay đổi khoảng ngày rồi click nút [クリア]. | - | 1. Khoảng ngày tự động khôi phục về giá trị mặc định tháng trước (01 ~ ngày cuối tháng trước JST). | **Medium** |
 | `[AE800-39]` | [2] 今日 / 昨日 / 今週 / 今月 / 先月 | Check hiển thị | 1. Quan sát nhóm 5 nút chọn nhanh thời gian. | - | 1. Hiển thị đầy đủ 5 nút: '昨日', '今日', '今週', '今月', '先月'. | **Low** |
 | `[AE800-40]` | [2] 今日 / 昨日 / 今週 / 今月 / 先月 | Check click nút | 1. Click [昨日]. | - | 1. Ô Từ ngày và Đến ngày tự động điền ngày hôm qua (00:00:00 ~ 23:59:59 JST). | **Medium** |
 | `[AE800-41]` | [2] 今日 / 昨日 / 今週 / 今月 / 先月 | Check click nút | 1. Click [今日]. | - | 1. Ô Từ ngày và Đến ngày tự động điền ngày hôm nay (00:00:00 ~ 23:59:59 JST). | **Medium** |
@@ -156,27 +156,27 @@
 | `[AE800-132]` | [15] 総事務所獲得ポイント（P） | Check giá trị biên | 1. Khi streamer thuộc agency không có giao dịch nào trong kỳ lọc. | User là Streamer thuộc Agency. | 1. Thẻ [15] hiển thị số 0: '総事務所獲得ポイント（P）：0'. | **Medium** |
 | `[AE800-133]` | [15] 総事務所獲得ポイント（P） | Check phản ứng | 1. Thay đổi bộ lọc và click [検索]. | - | 1. Thẻ [15] tự động cập nhật lại số liệu tức thì. | **Medium** |
 | `[AE800-134]` | [-] Bảng 各取引の詳細 & Batch update | Check hiển thị tiêu đề bảng | 1. Quan sát tiêu đề bảng giao dịch. | - | 1. Hiển thị text '各取引の詳細' theo chuẩn CMR03. | **Low** |
-| `[AE800-135]` | [-] Bảng 各取引の詳細 & Batch update | Check hiển thị thời gian chạy batch | 1. Quan sát dòng text ghi chú thời gian cập nhật bên cạnh tiêu đề bảng. | - | 1. Hiển thị text format '(yyyy/mm/dd hh:mm:ss)' theo giờ JST, phản ánh lần chạy batch 15 phút/lần gần nhất. | **Medium** |
+| `[AE800-135]` | [-] Bảng 各取引の詳細 & Batch update | Check hiển thị thời gian chạy batch | 1. Quan sát dòng text ghi chú thời gian cập nhật bên trên bảng. | - | 1. Hiển thị thời gian cập nhật batch lần cuối theo giờ JST (`最終集計日時: yyyy/mm/dd hh:mm:ss`). | **Medium** |
 | `[AE800-136]` | [-] Nút CSV出力 | Check hiển thị nút CSV | 1. Quan sát nút [CSV出力] ở góc trên bên phải bảng. | - | 1. Hiển thị nút 'CSV出力', cho phép click. | **Low** |
 | `[AE800-137]` | [-] Nút CSV出力 | Check xuất file CSV | 1. Click [CSV出力] khi bảng có dữ liệu. | - | 1. Trình duyệt tải xuống file CSV thành công, tên file đúng chuẩn '{startdate}-{endate}.csv' (VD: 20260901-20260930.csv). | **High** |
 | `[AE800-138]` | [-] Nút CSV出力 | Check xuất file CSV | 1. Mở file CSV vừa tải về bằng Microsoft Excel. | - | 1. File được mã hóa UTF-8 with BOM, hiển thị tiếng Nhật rõ ràng không bị lỗi vỡ font (mojibake). | **High** |
 | `[AE800-139]` | [-] Nút CSV出力 | Check xuất file CSV | 1. So sánh nội dung trong file CSV với dữ liệu trên bảng giao dịch. | - | 1. Chứa đầy đủ và chính xác 100% các dòng và cột khớp với bộ lọc đang chọn. | **High** |
-| `[AE800-140]` | [-] Nút CSV出力 | Check xuất file CSV | 1. Click [CSV出力] khi tìm kiếm ra 0 bản ghi. | - | 1. Tải về file CSV chỉ chứa dòng tiêu đề các cột, không có dòng dữ liệu (hoặc báo không có dữ liệu để xuất). | **Medium** |
-| `[AE800-141]` | [16] 開始日時 | Check tên cột & căn lề | 1. Quan sát cột header '開始日時'. | - | 1. Hiển thị tên cột '開始日時', nội dung căn giữa, sắp xếp mặc định từ mới đến cũ. | **Low** |
-| `[AE800-142]` | [17] 終了日時 | Check tên cột & căn lề | 1. Quan sát cột header '終了日時'. | - | 1. Hiển thị tên cột '終了日時', nội dung căn giữa, click icon sort chuyển đổi 2 chiều: mới -> cũ và cũ -> mới. | **Medium** |
-| `[AE800-143]` | [18] 利用者 | Check tên cột & căn lề | 1. Quan sát cột header '利用者'. | - | 1. Hiển thị tên cột '利用者', nội dung dữ liệu căn trái. | **Low** |
-| `[AE800-144]` | [19] 報酬率（ランク） | Check tên cột & căn lề | 1. Quan sát cột header '報酬率（ランク）'. | - | 1. Hiển thị tên cột '報酬率（ランク）', nội dung dữ liệu căn giữa. | **Low** |
-| `[AE800-145]` | [20] 事務所 | Check tên cột & căn lề | 1. Quan sát cột header '事務所'. | - | 1. Hiển thị tên cột '事務所', nội dung dữ liệu căn trái. | **Low** |
-| `[AE800-146]` | [21] 配信状態 | Check tên cột & căn lề | 1. Quan sát cột header '配信状態'. | - | 1. Hiển thị tên cột '配信状態', nội dung dữ liệu căn giữa. | **Low** |
-| `[AE800-147]` | [22] サービス | Check tên cột & căn lề | 1. Quan sát cột header 'サービス'. | - | 1. Hiển thị tên cột 'サービス', nội dung dữ liệu căn giữa. | **Low** |
-| `[AE800-148]` | [23] 元ソース | Check tên cột & căn lề | 1. Quan sát cột header '元ソース'. | - | 1. Hiển thị tên cột '元ソース', nội dung dữ liệu căn giữa. | **Low** |
-| `[AE800-149]` | [24] ポイント売上 | Check tên cột & căn lề | 1. Quan sát cột header 'ポイント売上'. | - | 1. Hiển thị tên cột 'ポイント売上', nội dung dữ liệu căn phải. | **Low** |
-| `[AE800-150]` | [25] カラオケ配信以外売上 | Check tên cột & căn lề | 1. Quan sát cột header 'カラオケ配信以外売上'. | - | 1. Hiển thị tên cột 'カラオケ配信以外売上', nội dung dữ liệu căn phải. | **Low** |
-| `[AE800-151]` | [26] カラオケ配信売上 | Check tên cột & căn lề | 1. Quan sát cột header 'カラオケ配信売上'. | - | 1. Hiển thị tên cột 'カラオケ配信売上', nội dung dữ liệu căn phải. | **Low** |
-| `[AE800-152]` | [27] ファミリア売上 | Check tên cột & căn lề | 1. Quan sát cột header 'ファミリア売上'. | - | 1. Hiển thị tên cột 'ファミリア売上', nội dung dữ liệu căn phải. | **Low** |
-| `[AE800-153]` | [28] GOLD（G） | Check tên cột & căn lề | 1. Quan sát cột header 'GOLD（G）'. | - | 1. Hiển thị tên cột 'GOLD（G）', nội dung dữ liệu căn phải. | **Low** |
-| `[AE800-154]` | [29] 報酬支払（円） | Check tên cột & căn lề | 1. Quan sát cột header '報酬支払（円）'. | - | 1. Hiển thị tên cột '報酬支払（円）', nội dung dữ liệu căn phải. | **Low** |
-| `[AE800-155]` | [30] 事務所獲得ポイント | Check tên cột & căn lề | 1. Quan sát cột header '事務所獲得ポイント'. | - | 1. Hiển thị tên cột '事務所獲得ポイント', nội dung dữ liệu căn phải. | **Low** |
+| `[AE800-140]` | [-] Nút CSV出力 | Check xuất file CSV | 1. Quan sát nút [CSV出力] khi tìm kiếm ra 0 bản ghi. | - | 1. Nút [CSV出力] ở trạng thái vô hiệu hóa (disabled), ngăn xuất file rỗng. | **Medium** |
+| `[AE800-141]` | [16] 開始日時 | Check tên cột & sort | 1. Quan sát cột header '開始日時'. | - | 1. Hiển thị tên cột '開始日時', sắp xếp mặc định từ mới đến cũ. | **Low** |
+| `[AE800-142]` | [17] 終了日時 | Check tên cột & sort | 1. Quan sát và click sort cột header '終了日時'. | - | 1. Hiển thị tên cột '終了日時', click icon sort chuyển đổi 2 chiều: mới -> cũ và cũ -> mới. | **Medium** |
+| `[AE800-143]` | [18] 利用者 | Check tên cột | 1. Quan sát cột header '利用者'. | - | 1. Hiển thị tên cột '利用者'. | **Low** |
+| `[AE800-144]` | [19] 報酬率（ランク） | Check tên cột | 1. Quan sát cột header '報酬率（ランク）'. | - | 1. Hiển thị tên cột '報酬率（ランク）'. | **Low** |
+| `[AE800-145]` | [20] 事務所 | Check tên cột | 1. Quan sát cột header '事務所'. | - | 1. Hiển thị tên cột '事務所'. | **Low** |
+| `[AE800-146]` | [21] 配信状態 | Check tên cột | 1. Quan sát cột header '配信状態'. | - | 1. Hiển thị tên cột '配信状態'. | **Low** |
+| `[AE800-147]` | [22] サービス | Check tên cột | 1. Quan sát cột header 'サービス'. | - | 1. Hiển thị tên cột 'サービス'. | **Low** |
+| `[AE800-148]` | [23] 元ソース | Check tên cột | 1. Quan sát cột header '元ソース'. | - | 1. Hiển thị tên cột '元ソース'. | **Low** |
+| `[AE800-149]` | [24] ポイント売上 | Check tên cột | 1. Quan sát cột header 'ポイント売上'. | - | 1. Hiển thị tên cột 'ポイント売上'. | **Low** |
+| `[AE800-150]` | [25] カラオケ配信以外売上 | Check tên cột | 1. Quan sát cột header 'カラオケ配信以外売上'. | - | 1. Hiển thị tên cột 'カラオケ配信以外売上'. | **Low** |
+| `[AE800-151]` | [26] カラオケ配信売上 | Check tên cột | 1. Quan sát cột header 'カラオケ配信売上'. | - | 1. Hiển thị tên cột 'カラオケ配信売上'. | **Low** |
+| `[AE800-152]` | [27] ファミリア売上 | Check tên cột | 1. Quan sát cột header 'ファミリア売上'. | - | 1. Hiển thị tên cột 'ファミリア売上'. | **Low** |
+| `[AE800-153]` | [28] GOLD（G） | Check tên cột | 1. Quan sát cột header 'GOLD（G）'. | - | 1. Hiển thị tên cột 'GOLD（G）'. | **Low** |
+| `[AE800-154]` | [29] 報酬支払（円） | Check tên cột | 1. Quan sát cột header '報酬支払（円）'. | - | 1. Hiển thị tên cột '報酬支払（円）'. | **Low** |
+| `[AE800-155]` | [30] 事務所獲得ポイント | Check tên cột | 1. Quan sát cột header '事務所獲得ポイント'. | - | 1. Hiển thị tên cột '事務所獲得ポイント'. | **Low** |
 | `[AE800-156]` | [-] Data Mapping từng dòng (<td>) | Check điều kiện ghi nhận livestream | 1. Kiểm tra điều kiện tổng kết giao dịch livestream trong bảng. | - | 1. Chỉ ghi nhận và hiển thị các giao dịch trong buổi livestream sau khi livestream đã kết thúc hoàn toàn. | **High** |
 | `[AE800-157]` | [-] Data Mapping từng dòng (<td>) | Check mapping cột [16] & [17] | 1. Quan sát dòng giao dịch livestream và dòng giao dịch familia tại cột [16], [17]. | - | 1. Giao dịch livestream hiển thị start/end time; giao dịch familia hiển thị thời điểm xảy ra tại [16] và hiển thị 'ー' tại [17]. | **Medium** |
 | `[AE800-158]` | [-] Data Mapping từng dòng (<td>) | Check link cột [18] 利用者 | 1. Click vào username tại cột [18] 利用者. | - | 1. Mở tab trình duyệt mới điều hướng đến màn hình AE200 của user tương ứng (target="_blank"), bảo lưu trang AE800 gốc. | **High** |

@@ -9,9 +9,11 @@ Cổng kiểm duyệt tự động ngăn chặn hoàn toàn việc:
 """
 
 import os
+import re
 import sys
 import json
 import hashlib
+import tempfile
 import subprocess
 import argparse
 from datetime import datetime
@@ -21,7 +23,20 @@ sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 from config_loader import load_global_config
 
 GLOBAL_CFG = load_global_config()
-SPREADSHEET_ID = GLOBAL_CFG["admin_spreadsheet_id"]
+VALID_RESULTS = {"Pass", "Fail", "Blocked", "Impact"}
+
+
+def resolve_spreadsheet_id(sheet_name, portal="auto"):
+    """Chọn Spreadsheet ID theo portal (auto: đầu B -> Agency, còn lại -> Admin)."""
+    p = portal.lower()
+    if p == "agency":
+        return GLOBAL_CFG["agency_spreadsheet_id"]
+    if p == "admin":
+        return GLOBAL_CFG["admin_spreadsheet_id"]
+    if sheet_name.strip().upper().startswith("B"):
+        return GLOBAL_CFG["agency_spreadsheet_id"]
+    return GLOBAL_CFG["admin_spreadsheet_id"]
+
 
 def calculate_file_hash(filepath):
     hasher = hashlib.sha256()
@@ -30,13 +45,14 @@ def calculate_file_hash(filepath):
             hasher.update(chunk)
     return hasher.hexdigest()
 
+
 def run_quality_gate(sheet_name, execution_data, skip_patterns=None):
     print(f"\n==========================================")
     print(f"🔒 RUNNING QUALITY GATE FOR: {sheet_name}")
     print(f"==========================================")
-    
+
     if skip_patterns is None:
-        skip_patterns = ['App', 'Mobile', 'Camera', 'Livestream']
+        skip_patterns = ['Mobile App', 'trên Mobile App']
 
     used_evidence_paths = {}
     used_hashes = {}
@@ -46,15 +62,34 @@ def run_quality_gate(sheet_name, execution_data, skip_patterns=None):
         tc_id = item.get('tc_id', '').strip()
         result = item.get('result', '').strip()
         evidence_path = item.get('evidence_path', '').strip()
+        note = item.get('note', '').strip()
 
-        # Check skip blacklist
-        is_skip = any(pattern.lower() in tc_id.lower() or pattern.lower() in item.get('title', '').lower() for pattern in skip_patterns)
+        # Check skip blacklist (explicit flag or Mobile App-only patterns)
+        is_skip = bool(item.get('blacklist')) or any(
+            re.search(re.escape(pattern), tc_id, re.IGNORECASE)
+            or re.search(re.escape(pattern), item.get('title', ''), re.IGNORECASE)
+            for pattern in skip_patterns
+        )
         if is_skip:
             if result or evidence_path:
-                errors.append(f"Gate Blacklist Violation: TC {tc_id} belongs to Mobile/App and MUST remain blank!")
+                errors.append(f"Gate Blacklist Violation: TC {tc_id} belongs to Mobile App and MUST remain blank!")
             continue
 
         if not result:
+            continue
+
+        if result not in VALID_RESULTS:
+            errors.append(f"Gate Enum Violation: TC {tc_id} has invalid result '{result}' (allowed: {sorted(VALID_RESULTS)})")
+            continue
+
+        if result == 'Blocked' and not note:
+            errors.append(f"Gate Blocker Violation: TC {tc_id} is Blocked without a technical reason in 'note'!")
+
+        if result in ('Pass', 'Fail') and not evidence_path:
+            errors.append(f"Gate Evidence Violation: TC {tc_id} ({result}) is missing mandatory 'evidence_path'!")
+            continue
+
+        if not evidence_path:
             continue
 
         # 1. Check path collision (Zero Duplication)
@@ -70,7 +105,7 @@ def run_quality_gate(sheet_name, execution_data, skip_patterns=None):
 
         # 3. Check file size
         size = os.path.getsize(evidence_path)
-        if size < 10240: # < 10KB
+        if size < 10240:  # < 10KB
             errors.append(f"Gate 2 Failed (File Too Small/Empty): TC {tc_id} file size is only {size} bytes: {evidence_path}")
 
         # 4. Check file hash collision (Anti-Shortcut Zero Identical Images)
@@ -89,13 +124,17 @@ def run_quality_gate(sheet_name, execution_data, skip_patterns=None):
 
     print(f"✅ 100% Quality Gates Passed! ({len(used_evidence_paths)} unique atomic evidence files verified)")
 
-def sync_to_sheet(sheet_name, execution_data, dry_run=False):
+
+def sync_to_sheet(sheet_name, execution_data, dry_run=False, portal="auto", round_num=1):
+    spreadsheet_id = resolve_spreadsheet_id(sheet_name, portal)
+    start_col, end_col = ("H", "L") if round_num == 1 else ("M", "Q")
+
     env = os.environ.copy()
     env['HOME'] = GLOBAL_CFG["home_dir"]
     env['AGY_ACCOUNT'] = GLOBAL_CFG["agy_account"]
 
-    print(f"\n📡 Querying Google Sheet '{sheet_name}' for exact row mapping...")
-    cmd = ['gsheets', 'readonly', 'read', SPREADSHEET_ID, f'{sheet_name}!A1:A300', '--json']
+    print(f"\n📡 Querying Google Sheet '{sheet_name}' ({spreadsheet_id}, Round {round_num} {start_col}:{end_col}) for exact row mapping...")
+    cmd = ['gsheets', 'readonly', 'read', spreadsheet_id, f'{sheet_name}!A1:A300', '--json']
     res = subprocess.run(cmd, env=env, capture_output=True, text=True)
     if res.returncode != 0:
         print("Error reading Google Sheet:", res.stderr)
@@ -117,7 +156,7 @@ def sync_to_sheet(sheet_name, execution_data, dry_run=False):
 
     # Build row writes
     updates_by_row = {}
-    current_date = datetime.now().strftime("%d.%m.%Y")
+    current_date = datetime.now().strftime("%d/%m/%Y")
     for item in execution_data:
         tc_id = item.get('tc_id', '').strip()
         clean_id = tc_id.replace('[', '').replace(']', '').strip()
@@ -126,39 +165,71 @@ def sync_to_sheet(sheet_name, execution_data, dry_run=False):
             print(f"⚠️ Warning: Could not find row for {tc_id} on Sheet '{sheet_name}'")
             continue
 
-        result = item.get('result', '')
-        tester = GLOBAL_CFG["creator"] if result else ''
-        date_str = current_date if result else ''
-        ev_path = item.get('evidence_path', '') if result else ''
-        updates_by_row[row_num] = [result, '', tester, date_str, ev_path]
+        result = item.get('result', '').strip()
+        bug_id = item.get('bug_id', '').strip()
+        note = item.get('note', '').strip()
+        ev_path = item.get('evidence_path', '').strip()
+
+        if not result:
+            if item.get('clear_existing'):
+                updates_by_row[row_num] = ["", "", "", "", note]
+            continue
+
+        tester = item.get('tester', '').strip() or GLOBAL_CFG["creator"]
+        date_str = item.get('test_date', '').strip() or current_date
+        if not note and ev_path:
+            note = ev_path
+        elif note and ev_path and ev_path not in note:
+            note = f"{note} | {ev_path}"
+
+        updates_by_row[row_num] = [result, bug_id, tester, date_str, note]
 
     if dry_run:
-        print(f"DRY RUN: Prepared {len(updates_by_row)} updates. No changes written.")
+        print(f"DRY RUN: Prepared {len(updates_by_row)} batch updates for {start_col}:{end_col}. No changes written.")
         return
 
-    # Write individually or in sequential blocks
-    sorted_rows = sorted(updates_by_row.keys())
-    print(f"Writing {len(sorted_rows)} rows to '{sheet_name}'...")
-    for row_num in sorted_rows:
-        row_data = updates_by_row[row_num]
-        range_str = f"{sheet_name}!H{row_num}:L{row_num}"
-        val_str = ','.join(row_data)
-        cmd_w = ['gsheets', 'mutate', 'write', SPREADSHEET_ID, range_str, val_str]
+    batch_ops = [
+        {
+            "op": "write",
+            "range": f"{sheet_name}!{start_col}{row_num}:{end_col}{row_num}",
+            "data": [updates_by_row[row_num]]
+        }
+        for row_num in sorted(updates_by_row.keys())
+    ]
+
+    if not batch_ops:
+        print(f"ℹ️ No rows to update on '{sheet_name}'.")
+        return
+
+    print(f"Writing {len(batch_ops)} rows to '{sheet_name}' via gsheets mutate batch...")
+    with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False, encoding='utf-8') as tf:
+        json.dump(batch_ops, tf, ensure_ascii=False, indent=2)
+        batch_path = tf.name
+
+    try:
+        cmd_w = ['gsheets', 'mutate', 'batch', spreadsheet_id, '-f', batch_path]
         res_w = subprocess.run(cmd_w, env=env, capture_output=True, text=True)
         if res_w.returncode != 0:
-            print(f"Error writing {range_str}: {res_w.stderr}")
+            print(f"❌ Error running batch write: {res_w.stderr or res_w.stdout}")
+            sys.exit(1)
+    finally:
+        if os.path.exists(batch_path):
+            os.remove(batch_path)
 
-    print(f"🎉 Successfully synchronized 100% test results to '{sheet_name}'!")
+    print(f"🎉 Successfully synchronized {len(batch_ops)} test results to '{sheet_name}'!")
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Sync Test Results to Google Sheet with Quality Gates")
-    parser.add_argument('--sheet', required=True, help="Sheet name (e.g. AP213, AP330, AP405)")
+    parser.add_argument('--sheet', required=True, help="Sheet name (e.g. BX100, BY100, BY300, AP213)")
     parser.add_argument('--input', required=True, help="Path to JSON file containing execution results")
+    parser.add_argument('--portal', default='auto', choices=['auto', 'admin', 'agency'], help="Target spreadsheet portal")
+    parser.add_argument('--round', type=int, default=1, choices=[1, 2], help="Test round column block (1=H:L, 2=M:Q)")
     parser.add_argument('--dry-run', action='store_true', help="Check gates without writing to sheet")
     args = parser.parse_args()
 
-    with open(args.input, 'r') as f:
+    with open(args.input, 'r', encoding='utf-8') as f:
         data = json.load(f)
 
     run_quality_gate(args.sheet, data)
-    sync_to_sheet(args.sheet, data, dry_run=args.dry_run)
+    sync_to_sheet(args.sheet, data, dry_run=args.dry_run, portal=args.portal, round_num=args.round)

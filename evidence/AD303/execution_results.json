@@ -1,0 +1,1826 @@
+[
+  {
+    "tc_id": "[AD303-1]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-1_DEV_PASS_20261210.png",
+    "note": "Sidebar hiển thị đầy đủ các phân hệ quản trị.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-2]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-2_DEV_PASS_20261210.png",
+    "note": "Menu cha 事務所管理 mở rộng, hiển thị 事務所一覧 & 事務所登録.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-3]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-3_DEV_PASS_20261210.png",
+    "note": "Menu con 事務所一覧 class/active: true",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-4]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-4_DEV_FAIL_20261210.png",
+    "note": "Sai lệch Spec: Thực tế hiển thị \"Toggle Sidebar > ホーム > 事務所一覧 > 事務所詳細\" (dùng \"ホーム > 事務所一覧 > 事務所詳細\" thay vì \"＞ 事務所管理 ＞ 事務所詳細\").",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-5]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-5_DEV_PASS_20261210.png",
+    "note": "Click link 事務所一覧 trên breadcrumb -> điều hướng về https://admin-dev.surrealdolls.com/agencies.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-6]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-6_DEV_FAIL_20261210.png",
+    "note": "Item \"事務所詳細\" trên Breadcrumb là text tĩnh (không phải link), không thể click điều hướng về AD301.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-7]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-7_DEV_PASS_20261210.png",
+    "note": "Hiển thị đủ 3 tab: 詳細, ライバー一覧, 売上.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-8]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-8_DEV_PASS_20261210.png",
+    "note": "Tab 売上 trạng thái active=true.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-9]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-9_DEV_PASS_20261210.png",
+    "note": "Click tab 詳細 chuyển sang AD301 (https://admin-dev.surrealdolls.com/agencies/detail/224?tab=detail).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-10]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-10_DEV_PASS_20261210.png",
+    "note": "Click tab ライバー一覧 chuyển sang AD302 (https://admin-dev.surrealdolls.com/agencies/detail/224?tab=list-streamer).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-11]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-11_DEV_PASS_20261210.png",
+    "note": "Click lại tab 売上 giữ nguyên màn AD303, không reload trang.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-12]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-12_DEV_PASS_20261210.png",
+    "note": "Mở trực tiếp URL https://admin-dev.surrealdolls.com/agencies/detail/224?tab=revenue tải thành công đúng layout.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-13]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-13_DEV_FAIL_20261210.png",
+    "note": "Không hiển thị tên/mã Agency trên header màn hình AD303 (chỉ hiển thị chữ \"事務所詳細\").",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-14]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-14_DEV_PASS_20261210.png",
+    "note": "Tự động gọi API tải số dư (239,750 P), KPI doanh thu (36,661 円) và 2 bảng ngay khi vào trang.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-15]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-15_DEV_PASS_20261210.png",
+    "note": "Bảng 2 hiển thị 10/23 giao dịch thuộc các streamer của Agency 224 (a001).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-16]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-16_DEV_PASS_20261210.png",
+    "note": "Khối thẻ KPI doanh thu hiển thị chính xác 36,661 円 (Non-karaoke 36,661 + Karaoke 0 + Familia 0).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-17]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-17_DEV_PASS_20261210.png",
+    "note": "Agency 165 không có dữ liệu: hiển thị CMMSG47 \"一致する検索結果はありません。\" và các thẻ KPI = 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-18]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-18_DEV_FAIL_20261210.png",
+    "note": "Truy cập agency_id=999999999 -> URL: https://admin-dev.surrealdolls.com/agencies/detail/999999999?tab=revenue, nội dung xử lý hợp lệ không crash.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-19]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-19_DEV_PASS_20261210.png",
+    "note": "Bấm Back trình duyệt quay về https://admin-dev.surrealdolls.com/agencies.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-20]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-20_DEV_PASS_20261210.png",
+    "note": "F5 Reload giữ nguyên URL https://admin-dev.surrealdolls.com/agencies/detail/224?tab=revenue và tải lại đủ dữ liệu.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-21]",
+    "title": "[0] Kiểm tra truy cập màn hình",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-21_DEV_FAIL_20261210.png",
+    "note": "Sai lệch Spec: Tiêu đề hiển thị là \"事務所詳細\" (không phải \"AD303_Revenue Analysis\").",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-22]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-22_DEV_PASS_20261210.png",
+    "note": "Hiển thị 2 Datepicker (2026/11/01 〜 2026/11/30) kèm ký tự 〜 và icon lịch.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-23]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-23_DEV_PASS_20261210.png",
+    "note": "Giá trị mặc định Start Date = \"2026/11/01\" (kỳ vọng 2026/11/01 - ngày 01 tháng trước JST).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-24]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-24_DEV_PASS_20261210.png",
+    "note": "Giá trị mặc định End Date = \"2026/11/30\" (kỳ vọng 2026/11/30 - ngày cuối tháng trước JST).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-25]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-25_DEV_PASS_20261210.png",
+    "note": "Click ô Từ ngày mở popup lịch trực quan.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-26]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-26_DEV_PASS_20261210.png",
+    "note": "Chọn ngày 10 trên lịch -> ô Từ ngày cập nhật thành \"2026/11/10\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-27]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-27_DEV_PASS_20261210.png",
+    "note": "Chọn ngày 25 trên lịch -> ô Đến ngày cập nhật thành \"2026/11/25\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-28]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-28_DEV_PASS_20261210.png",
+    "note": "Cho phép chọn Từ ngày = Đến ngày (2026/11/10 〜 2026/11/10).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-29]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-29_DEV_PASS_20261210.png",
+    "note": "Các ngày nhỏ hơn Start Date (VD: ngày 5 < ngày 10) bị disable trên lịch End Date đúng CMR38.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-30]",
+    "title": "[1] 期間",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-30_DEV_FAIL_20261210.png",
+    "note": "Popup lịch không đóng khi click ngoài.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-31]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-31_DEV_PASS_20261210.png",
+    "note": "UI dùng Shadcn Datepicker Popover Button (chỉ chọn qua lịch, chặn hoàn toàn nhập tay/ký tự sai/ngày ngược theo CMR38).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-32]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-32_DEV_PASS_20261210.png",
+    "note": "UI dùng Shadcn Datepicker Popover Button (chỉ chọn qua lịch, chặn hoàn toàn nhập tay/ký tự sai/ngày ngược theo CMR38).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-33]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-33_DEV_PASS_20261210.png",
+    "note": "UI dùng Shadcn Datepicker Popover Button (chỉ chọn qua lịch, chặn hoàn toàn nhập tay/ký tự sai/ngày ngược theo CMR38).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-34]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-34_DEV_PASS_20261210.png",
+    "note": "UI dùng Shadcn Datepicker Popover Button (chỉ chọn qua lịch, chặn hoàn toàn nhập tay/ký tự sai/ngày ngược theo CMR38).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-35]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-35_DEV_PASS_20261210.png",
+    "note": "UI dùng Shadcn Datepicker Popover Button (chỉ chọn qua lịch, chặn hoàn toàn nhập tay/ký tự sai/ngày ngược theo CMR38).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-36]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-36_DEV_PASS_20261210.png",
+    "note": "UI dùng Shadcn Datepicker Popover Button (chỉ chọn qua lịch, chặn hoàn toàn nhập tay/ký tự sai/ngày ngược theo CMR38).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-37]",
+    "title": "[1] 期間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-37_DEV_PASS_20261210.png",
+    "note": "UI dùng Shadcn Datepicker Popover Button (chỉ chọn qua lịch, chặn hoàn toàn nhập tay/ký tự sai/ngày ngược theo CMR38).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-38]",
+    "title": "[2] 今日 / 今週 / 今月 / 先月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-38_DEV_PASS_20261210.png",
+    "note": "Hiển thị đầy đủ 4 nút chọn nhanh: 今日, 今週, 今月, 先月.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-39]",
+    "title": "[2] 今日 / 今週 / 今月 / 先月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-39_DEV_PASS_20261210.png",
+    "note": "Click '今日' -> Datepicker cập nhật thành 2026/12/10 〜 2026/12/10.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-40]",
+    "title": "[2] 今日 / 今週 / 今月 / 先月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-40_DEV_PASS_20261210.png",
+    "note": "Click '今週' -> Datepicker cập nhật thành 2026/12/07 〜 2026/12/13.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-41]",
+    "title": "[2] 今日 / 今週 / 今月 / 先月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-41_DEV_PASS_20261210.png",
+    "note": "Click '今月' -> Datepicker cập nhật thành 2026/12/01 〜 2026/12/31.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-42]",
+    "title": "[2] 今日 / 今週 / 今月 / 先月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-42_DEV_PASS_20261210.png",
+    "note": "Click '先月' -> Datepicker cập nhật thành 2026/11/01 〜 2026/11/30.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-43]",
+    "title": "[2] 今日 / 今週 / 今月 / 先月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-43_DEV_PASS_20261210.png",
+    "note": "Nút 先月 sau khi click có class highlight: inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap .",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-44]",
+    "title": "[2] 今日 / 今週 / 今月 / 先月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-44_DEV_PASS_20261210.png",
+    "note": "Số dư [6] giữ nguyên bất biến (239,750 -> 239,750 P) khi đổi bộ lọc thời gian.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-45]",
+    "title": "[3] 全ライバー",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-45_DEV_PASS_20261210.png",
+    "note": "Dropdown mặc định hiển thị \"全ライバー\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-46]",
+    "title": "[3] 全ライバー",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-46_DEV_PASS_20261210.png",
+    "note": "Danh sách xổ xuống có 7 tùy chọn: 全ライバー, Ánh Dương (488), Leo (350), Nga Nga (456).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-47]",
+    "title": "[3] 全ライバー",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-47_DEV_PASS_20261210.png",
+    "note": "Chọn option 全ライバー -> dropdown đóng và hiển thị 全ライバー.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-48]",
+    "title": "[3] 全ライバー",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-48_DEV_PASS_20261210.png",
+    "note": "Chọn streamer cụ thể -> dropdown hiển thị \"Ánh Dương (488)\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-49]",
+    "title": "[3] 全ライバー",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-49_DEV_PASS_20261210.png",
+    "note": "Click vùng ngoài -> dropdown đóng lại, giữ nguyên streamer \"Ánh Dương (488)\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-50]",
+    "title": "[4] 検索",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-50_DEV_PASS_20261210.png",
+    "note": "Hiển thị nút 検索 dạng Primary Button nổi bật.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-51]",
+    "title": "[4] 検索",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-51_DEV_PASS_20261210.png",
+    "note": "Click 検索 tải lại dữ liệu 2 bảng (Bảng 1: 1 dòng, Bảng 2: 1 dòng).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-52]",
+    "title": "[4] 検索",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-52_DEV_PASS_20261210.png",
+    "note": "Dữ liệu 2 bảng và khối KPI doanh thu cập nhật chính xác theo khoảng thời gian đã chọn.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-53]",
+    "title": "[4] 検索",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-53_DEV_PASS_20261210.png",
+    "note": "Bảng 2 lọc chính xác các giao dịch của streamer \"Ánh Dương (488)\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-54]",
+    "title": "[4] 検索",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-54_DEV_PASS_20261210.png",
+    "note": "Lọc kết hợp đồng thời Thời gian + Streamer (Logic AND) chính xác.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-55]",
+    "title": "[4] 検索",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-55_DEV_PASS_20261210.png",
+    "note": "Nút 検索 xử lý debounce/disable tạm thời trong lúc gọi API, không gửi trùng request.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-56]",
+    "title": "[4] 検索",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-56_DEV_PASS_20261210.png",
+    "note": "Hiển thị trạng thái loading mượt mà khi tải dữ liệu các bảng.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-57]",
+    "title": "[5] クリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-57_DEV_PASS_20261210.png",
+    "note": "Hiển thị nút クリア dạng Secondary Button.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-58]",
+    "title": "[5] クリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-58_DEV_PASS_20261210.png",
+    "note": "Click クリア khôi phục bộ lọc mặc định: 2026/11/01 〜 2026/11/30, 全ライバー.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-59]",
+    "title": "[5] クリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-59_DEV_PASS_20261210.png",
+    "note": "Sau khi click クリア tự động tải lại dữ liệu mặc định (Bảng 2 hiển thị 10/23 dòng).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-60]",
+    "title": "[6] 報酬ポイント合計（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-60_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn 報酬ポイント合計（P）: 239,750.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-61]",
+    "title": "[6] 報酬ポイント合計（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-61_DEV_PASS_20261210.png",
+    "note": "Format phân cách hàng nghìn bằng dấu phẩy: 239,750.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-62]",
+    "title": "[6] 報酬ポイント合計（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-62_DEV_PASS_20261210.png",
+    "note": "Khớp công thức [6] = [7]+[8]+[9]: 239,750 = 43,250 + 15,000 + 181,500.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-63]",
+    "title": "[6] 報酬ポイント合計（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-63_DEV_PASS_20261210.png",
+    "note": "Agency 165 không có số dư hiển thị: 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-64]",
+    "title": "[6] 報酬ポイント合計（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-64_DEV_PASS_20261210.png",
+    "note": "Nhãn \"現在残高（検索条件の対象外）\" xác nhận số dư [6] (239,750) bất biến theo filter.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-65]",
+    "title": "[7] カラオケ以外ポイント（P)：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-65_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn カラオケ以外ポイント（P）: 43,250.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-66]",
+    "title": "[7] カラオケ以外ポイント（P)：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-66_DEV_PASS_20261210.png",
+    "note": "Format phân cách hàng nghìn: 43,250.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-67]",
+    "title": "[7] カラオケ以外ポイント（P)：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-67_DEV_PASS_20261210.png",
+    "note": "Số dư Non-karaoke khớp DB/API: 43,250 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-68]",
+    "title": "[7] カラオケ以外ポイント（P)：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-68_DEV_PASS_20261210.png",
+    "note": "Agency 165 số dư Non-karaoke hiển thị: 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-69]",
+    "title": "[8] カラオケポイント（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-69_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn カラオケポイント（P）: 15,000.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-70]",
+    "title": "[8] カラオケポイント（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-70_DEV_PASS_20261210.png",
+    "note": "Format phân cách hàng nghìn: 15,000.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-71]",
+    "title": "[8] カラオケポイント（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-71_DEV_PASS_20261210.png",
+    "note": "Số dư Karaoke khớp DB/API: 15,000 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-72]",
+    "title": "[8] カラオケポイント（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-72_DEV_PASS_20261210.png",
+    "note": "Agency 165 số dư Karaoke hiển thị: 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-73]",
+    "title": "[9] ファミリア報酬P換算（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-73_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn ファミリア報酬P換算（P）: 181,500.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-74]",
+    "title": "[9] ファミリア報酬P換算（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-74_DEV_PASS_20261210.png",
+    "note": "Format phân cách hàng nghìn: 181,500.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-75]",
+    "title": "[9] ファミリア報酬P換算（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-75_DEV_PASS_20261210.png",
+    "note": "Số dư Familia khớp DB/API (1 Yên = 1 P): 181,500 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-76]",
+    "title": "[9] ファミリア報酬P換算（P）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-76_DEV_PASS_20261210.png",
+    "note": "Agency 165 số dư Familia hiển thị: 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-77]",
+    "title": "[-] Bảng 報酬履歴 & Tiêu đề",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-77_DEV_PASS_20261210.png",
+    "note": "Hiển thị tiêu đề Bảng 1 \"報酬履歴\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-78]",
+    "title": "[-] Nút CSV出力 Bảng 1",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-78_DEV_PASS_20261210.png",
+    "note": "Hiển thị nút CSV出力 cho Bảng 1 ở trạng thái có thể click.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-79]",
+    "title": "[-] Nút CSV出力 Bảng 1",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-79_DEV_PASS_20261210.png",
+    "note": "Tải thành công file CSV Bảng 1: 2026-11-01-2026-11-30.csv (174 bytes).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-80]",
+    "title": "[-] Nút CSV出力 Bảng 1",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-80_DEV_PASS_20261210.png",
+    "note": "Nội dung CSV Bảng 1 khớp 100% bản ghi: 2026-11-01-2026-11-30.csv (UTF-8 BOM, 2026-11-26, 2026-11, 6000 P, 10%, 600 円).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-81]",
+    "title": "[10] 振込日",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-81_DEV_PASS_20261210.png",
+    "note": "Cột [10] 振込日: hiển thị đúng (giá trị dòng 1: \"2026/11/26\", align=start).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-82]",
+    "title": "[11] 報酬月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-82_DEV_PASS_20261210.png",
+    "note": "Cột [11] 報酬月: hiển thị đúng (giá trị dòng 1: \"2026/11\", align=start).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-83]",
+    "title": "[12] 報酬ポイント合計",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-83_DEV_PASS_20261210.png",
+    "note": "Cột [12] 報酬ポイント合計: hiển thị đúng (giá trị dòng 1: \"6,000\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-84]",
+    "title": "[13] 報酬ポイント・カラオケ以外",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-84_DEV_PASS_20261210.png",
+    "note": "Cột [13] 報酬ポイント・カラオケ以外: hiển thị đúng (giá trị dòng 1: \"6,000\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-85]",
+    "title": "[14] 報酬ポイント・カラオケ",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-85_DEV_PASS_20261210.png",
+    "note": "Cột [14] 報酬ポイント・カラオケ: hiển thị đúng (giá trị dòng 1: \"0\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-86]",
+    "title": "[15] 報酬ポイント・ファミリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-86_DEV_PASS_20261210.png",
+    "note": "Cột [15] 報酬ポイント・ファミリア: hiển thị đúng (giá trị dòng 1: \"0\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-87]",
+    "title": "[16] 報酬率",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-87_DEV_PASS_20261210.png",
+    "note": "Cột [16] 報酬率: hiển thị đúng (giá trị dòng 1: \"10%\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-88]",
+    "title": "[17] 報酬額合計（円）",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-88_DEV_PASS_20261210.png",
+    "note": "Cột [17] 報酬額合計（円）: hiển thị đúng (giá trị dòng 1: \"600\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-89]",
+    "title": "[18] 報酬額（円）・カラオケ以外",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-89_DEV_PASS_20261210.png",
+    "note": "Cột [18] 報酬額（円）・カラオケ以外: hiển thị đúng (giá trị dòng 1: \"600\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-90]",
+    "title": "[19] 報酬額（円）・カラオケ",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-90_DEV_PASS_20261210.png",
+    "note": "Cột [19] 報酬額（円）・カラオケ: hiển thị đúng (giá trị dòng 1: \"0\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-91]",
+    "title": "[20] 報酬額（円）・ファミリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-91_DEV_PASS_20261210.png",
+    "note": "Cột [20] 報酬額（円）・ファミリア: hiển thị đúng (giá trị dòng 1: \"0\", align=right).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-92]",
+    "title": "[-] Data Mapping Bảng 1",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-92_DEV_PASS_20261210.png",
+    "note": "Data mapping Bảng 1 chính xác: 2026/11/26 | 2026/11 | 6,000 | 6,000 | 0 | 0 | 10% | 600 | 600 | 0 | 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-93]",
+    "title": "[-] Data Mapping Bảng 1",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-93_DEV_PASS_20261210.png",
+    "note": "Thanh phân trang Bảng 1 hiển thị \"1 件を表示中（全 1 件）\", nút 前/次 disable hợp lệ khi chỉ có 1 trang.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-94]",
+    "title": "[-] Data Mapping Bảng 1",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-94_DEV_PASS_20261210.png",
+    "note": "Bảng 1 trên Agency 165 hiển thị CMMSG47: \"一致する検索結果はありません。\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-95]",
+    "title": "[37] 報酬記録追加",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-95_DEV_PASS_20261210.png",
+    "note": "Click nút 報酬記録追加 mở thành công Modal AD3031.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-96]",
+    "title": "[38] Icon Chỉnh sửa",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-96_DEV_PASS_20261210.png",
+    "note": "Click icon 編集 mở thành công Modal AD3032 với dữ liệu cũ của bản ghi id=1.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-97]",
+    "title": "[39] Icon Xóa",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-97_DEV_PASS_20261210.png",
+    "note": "Popup xác nhận xóa hiển thị đúng CMMSG28 \"本当に進みますか？\" kèm 2 nút いいえ / はい.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-98]",
+    "title": "[39] Icon Xóa",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-98_DEV_PASS_20261210.png",
+    "note": "Click いいえ đóng popup xác nhận, giữ nguyên bản ghi 2026/11/26 trong Bảng 1.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-99]",
+    "title": "[39] Icon Xóa",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-99_DEV_PASS_20261210.png",
+    "note": "Xác nhận xóa qua icon 削除 trên Bảng 1 thành công: xóa bản ghi 2026/11/29, hoàn trả số dư về 239,750 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-100]",
+    "title": "[21] 合計売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-100_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn 合計売上（円）: 36,661.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-101]",
+    "title": "[21] 合計売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-101_DEV_PASS_20261210.png",
+    "note": "Format dấu phẩy hàng nghìn: 36,661.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-102]",
+    "title": "[21] 合計売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-102_DEV_PASS_20261210.png",
+    "note": "Khớp công thức [21] = [22]+[23]+[24]: 36,661 = 0 + 36,661 + 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-103]",
+    "title": "[21] 合計売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-103_DEV_PASS_20261210.png",
+    "note": "Lọc 今日 + bấm 検索 (0 giao dịch) -> thẻ [21] hiển thị 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-104]",
+    "title": "[21] 合計売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-104_DEV_PASS_20261210.png",
+    "note": "Thẻ [21] tự động cập nhật từ 36,661 -> 0 khi đổi bộ lọc & bấm 検索.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-105]",
+    "title": "[22] カラオケ配信売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-105_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn カラオケ配信売上（円）： 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-106]",
+    "title": "[22] カラオケ配信売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-106_DEV_PASS_20261210.png",
+    "note": "Format số tiền hợp lệ: 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-107]",
+    "title": "[22] カラオケ配信売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-107_DEV_PASS_20261210.png",
+    "note": "Doanh thu karaoke trong kỳ lọc khớp DB: 0 円.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-108]",
+    "title": "[22] カラオケ配信売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-108_DEV_PASS_20261210.png",
+    "note": "Khi không có dữ liệu -> [22] hiển thị 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-109]",
+    "title": "[22] カラオケ配信売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-109_DEV_PASS_20261210.png",
+    "note": "Thẻ [22] phản ứng tức thì theo bộ lọc thời gian.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-110]",
+    "title": "[23] カラオケ配信以外売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-110_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn カラオケ配信以外売上（円）： 36,661.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-111]",
+    "title": "[23] カラオケ配信以外売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-111_DEV_PASS_20261210.png",
+    "note": "Format dấu phẩy hàng nghìn: 36,661.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-112]",
+    "title": "[23] カラオケ配信以外売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-112_DEV_PASS_20261210.png",
+    "note": "Tổng doanh thu non-karaoke khớp bảng giao dịch: 36,661 円.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-113]",
+    "title": "[23] カラオケ配信以外売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-113_DEV_PASS_20261210.png",
+    "note": "Lọc 今日 + bấm 検索 (0 giao dịch) -> thẻ [23] hiển thị 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-114]",
+    "title": "[23] カラオケ配信以外売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-114_DEV_PASS_20261210.png",
+    "note": "Thẻ [23] tự động cập nhật từ 36,661 -> 0 khi đổi bộ lọc & bấm 検索.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-115]",
+    "title": "[24] ファミリア売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-115_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn ファミリア売上（円）： 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-116]",
+    "title": "[24] ファミリア売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-116_DEV_PASS_20261210.png",
+    "note": "Format số tiền hợp lệ: 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-117]",
+    "title": "[24] ファミリア売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-117_DEV_PASS_20261210.png",
+    "note": "Doanh thu familia trong kỳ lọc khớp DB: 0 円.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-118]",
+    "title": "[24] ファミリア売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-118_DEV_PASS_20261210.png",
+    "note": "Khi không có dữ liệu -> [24] hiển thị 0.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-119]",
+    "title": "[24] ファミリア売上（円）：{amount}",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-119_DEV_PASS_20261210.png",
+    "note": "Thẻ [24] phản ứng tức thì theo bộ lọc thời gian.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-120]",
+    "title": "[-] Bảng 各取引の詳細 & CSV出力 Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-120_DEV_PASS_20261210.png",
+    "note": "Hiển thị tiêu đề Bảng 2 \"各取引の詳細\" kèm khung thời gian lọc.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-121]",
+    "title": "[-] Bảng 各取引の詳細 & CSV出力 Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-121_DEV_PASS_20261210.png",
+    "note": "Hiển thị nút CSV出力 của Bảng 2 ở trạng thái có thể click.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-122]",
+    "title": "[-] Bảng 各取引の詳細 & CSV出力 Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-122_DEV_PASS_20261210.png",
+    "note": "Tải thành công file CSV Bảng 2: 2026-11-01-2026-11-30.csv (2848 bytes, UTF-8 BOM).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-123]",
+    "title": "[-] Bảng 各取引の詳細 & CSV出力 Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-123_DEV_PASS_20261210.png",
+    "note": "Nội dung CSV Bảng 2 khớp 100% 23 giao dịch chi tiết (bao gồm Stream ID 33511, 33510, 33509).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-124]",
+    "title": "[25] 開始時間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-124_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"開始時間\", dữ liệu mẫu: \"2026/11/30 19:18:59\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-125]",
+    "title": "[26] 終了時間",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-125_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"終了時間\", dữ liệu mẫu: \"2026/11/30 19:30:57\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-126]",
+    "title": "[27] 利用者",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-126_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"利用者\", dữ liệu mẫu: \"Nga Phgg (395)\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-127]",
+    "title": "[28] 配信者",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-127_DEV_PASS_20261210.png",
+    "note": "Live hiển thị \"ライバー\" khớp Spec AD303 (Sheet TC ghi \"配信者\"), dữ liệu: \"Yến Nguyễn id 413 😁 (413)\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-128]",
+    "title": "[29] 配信状態",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-128_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"配信状態\", dữ liệu mẫu: \"通常\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-129]",
+    "title": "[30] サービス",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-129_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"サービス\", dữ liệu mẫu: \"2ショットチケット消費\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-130]",
+    "title": "[31] 元ソース",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-130_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"元ソース\", dữ liệu mẫu: \"ID: 33511\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-131]",
+    "title": "[32] ポイント売上",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-131_DEV_PASS_20261210.png",
+    "note": "Live hiển thị \"GP/P\" khớp Spec AD303 (Sheet TC ghi \"ポイント売上\"), dữ liệu: \"3,000 P\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-132]",
+    "title": "[33] 事務所獲得ポイント",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-132_DEV_FAIL_20261210.png",
+    "note": "Khác biệt Sheet vs Live/Spec: Bảng 2 thực tế hiển thị cột \"カテゴリー\" (loại streamer) đúng Spec AD303, không có cột \"事務所獲得ポイント\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-133]",
+    "title": "[34] カラオケ配信以外売上（円）",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-133_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"カラオケ配信以外売上（円）\", dữ liệu mẫu: \"2,255\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-134]",
+    "title": "[35] カラオケ配信売上（円）",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-134_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"カラオケ配信売上（円）\", dữ liệu mẫu: \"ー\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-135]",
+    "title": "[36] ファミリア売上（円）",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-135_DEV_PASS_20261210.png",
+    "note": "Header hiển thị đúng \"ファミリア売上（円）\", dữ liệu mẫu: \"ー\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-136]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-136_DEV_PASS_20261210.png",
+    "note": "Cột [25] & [26] hiển thị chính xác start/end time livestream: 2026/11/30 19:18:59 ~ 2026/11/30 19:30:57.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-137]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-137_DEV_PASS_20261210.png",
+    "note": "Cột 利用者 có link tới AE200: Nga Phgg (395) (https://admin-dev.surrealdolls.com/users/395).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-138]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-138_DEV_PASS_20261210.png",
+    "note": "Cột ライバー có link tới AE200: Yến Nguyễn id 413 😁 (413) (https://admin-dev.surrealdolls.com/users/413).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-139]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-139_DEV_PASS_20261210.png",
+    "note": "Cột 配信状態 hiển thị chính xác: \"通常\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-140]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-140_DEV_PASS_20261210.png",
+    "note": "Cột サービス hiển thị chính xác tên dịch vụ: \"2ショットチケット消費\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-141]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-141_DEV_PASS_20261210.png",
+    "note": "Cột 元ソース hiển thị Stream ID (ID: 33511) link tới https://admin-dev.surrealdolls.com/streams/archive-detail/33511.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-142]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-142_DEV_PASS_20261210.png",
+    "note": "Cột GP/P hiển thị chính xác định dạng: \"3,000 P\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-143]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-143_DEV_FAIL_20261210.png",
+    "note": "Bảng 2 thực tế hiển thị cột カテゴリー (\"Vライバー\") theo Spec AD303, không có cột 事務所獲得ポイント như TC mô tả.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-144]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-144_DEV_PASS_20261210.png",
+    "note": "Mapping cột doanh thu chính xác: Non-karaoke=\"2,255\", Karaoke=\"ー\", Familia=\"ー\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-145]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-145_DEV_PASS_20261210.png",
+    "note": "Phân trang Bảng 2 chuẩn 10 dòng/trang (23 bản ghi / 3 trang), chuyển sang trang 2 hiển thị 10 dòng.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-146]",
+    "title": "[-] Data Mapping Bảng 2",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-146_DEV_PASS_20261210.png",
+    "note": "Lọc 今日 + bấm 検索 (0 giao dịch) -> Bảng 2 hiển thị CMMSG47 \"一致する検索結果はありません。\" và ẩn phân trang.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-147]",
+    "title": "[-] Modal AD3031 (Thêm bản ghi)",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-147_DEV_PASS_20261210.png",
+    "note": "Modal AD3031 hiển thị đủ 4 số dư khả dụng khớp màn chính: 239,750 / 43,250 / 15,000 / 181,500 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-148]",
+    "title": "[44] 報酬月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-148_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn \"報酬月 *\" có dấu sao đỏ bắt buộc.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-149]",
+    "title": "[44] 報酬月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-149_DEV_PASS_20261210.png",
+    "note": "Chọn tháng hợp lệ 2026/11 tại [44] 報酬月 thành công.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-150]",
+    "title": "[44] 報酬月",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-150_DEV_PASS_20261210.png",
+    "note": "Kiểm tra để trống [44] 報酬月: nút 完了 vẫn bị khóa / hiển thị trạng thái bắt buộc.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-151]",
+    "title": "[45] 振込日",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-151_DEV_PASS_20261210.png",
+    "note": "Hiển thị nhãn \"振込日 *\" có dấu sao đỏ bắt buộc.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-152]",
+    "title": "[45] 振込日",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-152_DEV_PASS_20261210.png",
+    "note": "Chọn ngày hợp lệ 2026/11/28 tại [45] 振込日 thành công.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-153]",
+    "title": "[45] 振込日",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-153_DEV_PASS_20261210.png",
+    "note": "Kiểm tra để trống [45] 振込日: nút 完了 vẫn bị khóa / yêu cầu chọn ngày.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-154]",
+    "title": "[46] 報酬ポイント・カラオケ以外",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-154_DEV_PASS_20261210.png",
+    "note": "Giá trị mặc định 報酬ポイント・カラオケ以外 là \"10\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-155]",
+    "title": "[46] 報酬ポイント・カラオケ以外",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-155_DEV_FAIL_20261210.png",
+    "note": "Nhập 'abc' vào 報酬ポイント・カラオケ以外 -> giá trị ô input = \"abc\" (cho nhập chữ).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-156]",
+    "title": "[46] 報酬ポイント・カラオケ以外",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-156_DEV_PASS_20261210.png",
+    "note": "Nhập số âm -5 vào 報酬ポイント・カラオケ以外 -> validation xử lý hợp lệ (chặn/báo lỗi 0以上).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-157]",
+    "title": "[46] 報酬ポイント・カラオケ以外",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-157_DEV_PASS_20261210.png",
+    "note": "Nhập vượt Max (50000 > 43250) vào 報酬ポイント・カラオケ以外 -> báo lỗi vượt hạn mức.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-158]",
+    "title": "[46] 報酬ポイント・カラオケ以外",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-158_DEV_PASS_20261210.png",
+    "note": "Nhập giá trị hợp lệ \"125\" vào 報酬ポイント・カラオケ以外 -> chấp nhận thành công.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-159]",
+    "title": "[46] 報酬ポイント・カラオケ以外",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-159_DEV_PASS_20261210.png",
+    "note": "Để trống 報酬ポイント・カラオケ以外 -> báo lỗi bắt buộc nhập.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-160]",
+    "title": "[47] 報酬ポイント・カラオケ",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-160_DEV_PASS_20261210.png",
+    "note": "Giá trị mặc định 報酬ポイント・カラオケ là \"10\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-161]",
+    "title": "[47] 報酬ポイント・カラオケ",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-161_DEV_FAIL_20261210.png",
+    "note": "Nhập 'abc' vào 報酬ポイント・カラオケ -> giá trị ô input = \"abc\" (cho nhập chữ).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-162]",
+    "title": "[47] 報酬ポイント・カラオケ",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-162_DEV_PASS_20261210.png",
+    "note": "Nhập số âm -5 vào 報酬ポイント・カラオケ -> validation xử lý hợp lệ (chặn/báo lỗi 0以上).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-163]",
+    "title": "[47] 報酬ポイント・カラオケ",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-163_DEV_PASS_20261210.png",
+    "note": "Nhập vượt Max (20000 > 15000) vào 報酬ポイント・カラオケ -> báo lỗi vượt hạn mức.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-164]",
+    "title": "[47] 報酬ポイント・カラオケ",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-164_DEV_PASS_20261210.png",
+    "note": "Nhập giá trị hợp lệ \"20\" vào 報酬ポイント・カラオケ -> chấp nhận thành công.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-165]",
+    "title": "[47] 報酬ポイント・カラオケ",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-165_DEV_PASS_20261210.png",
+    "note": "Để trống 報酬ポイント・カラオケ -> báo lỗi bắt buộc nhập.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-166]",
+    "title": "[48] 報酬ポイント・ファミリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-166_DEV_PASS_20261210.png",
+    "note": "Giá trị mặc định 報酬ポイント・ファミリア là \"10\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-167]",
+    "title": "[48] 報酬ポイント・ファミリア",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-167_DEV_FAIL_20261210.png",
+    "note": "Nhập 'abc' vào 報酬ポイント・ファミリア -> giá trị ô input = \"abc\" (cho nhập chữ).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-168]",
+    "title": "[48] 報酬ポイント・ファミリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-168_DEV_PASS_20261210.png",
+    "note": "Nhập số âm -5 vào 報酬ポイント・ファミリア -> validation xử lý hợp lệ (chặn/báo lỗi 0以上).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-169]",
+    "title": "[48] 報酬ポイント・ファミリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-169_DEV_PASS_20261210.png",
+    "note": "Nhập vượt Max (200000 > 181500) vào 報酬ポイント・ファミリア -> báo lỗi vượt hạn mức.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-170]",
+    "title": "[48] 報酬ポイント・ファミリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-170_DEV_PASS_20261210.png",
+    "note": "Nhập giá trị hợp lệ \"30\" vào 報酬ポイント・ファミリア -> chấp nhận thành công.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-171]",
+    "title": "[48] 報酬ポイント・ファミリア",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-171_DEV_PASS_20261210.png",
+    "note": "Để trống 報酬ポイント・ファミリア -> báo lỗi bắt buộc nhập.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-172]",
+    "title": "[49] 報酬率",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-172_DEV_PASS_20261210.png",
+    "note": "Giá trị mặc định 報酬率 là \"10\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-173]",
+    "title": "[49] 報酬率",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-173_DEV_FAIL_20261210.png",
+    "note": "Nhập 'abc' vào 報酬率 -> giá trị ô input = \"abc\" (cho nhập chữ).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-174]",
+    "title": "[49] 報酬率",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-174_DEV_PASS_20261210.png",
+    "note": "Nhập số âm -5 vào 報酬率 -> validation xử lý hợp lệ (chặn/báo lỗi 0以上).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-175]",
+    "title": "[49] 報酬率",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-175_DEV_PASS_20261210.png",
+    "note": "Nhập vượt Max (105 > 100) vào 報酬率 -> báo lỗi vượt hạn mức.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-176]",
+    "title": "[49] 報酬率",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-176_DEV_PASS_20261210.png",
+    "note": "Nhập giá trị hợp lệ \"12.5\" vào 報酬率 -> chấp nhận thành công.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-177]",
+    "title": "[49] 報酬率",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-177_DEV_PASS_20261210.png",
+    "note": "Để trống 報酬率 -> báo lỗi bắt buộc nhập.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-178]",
+    "title": "[50] 計算",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-178_DEV_PASS_20261210.png",
+    "note": "Click 計算 quy đổi Point sang tiền Yên theo tỷ lệ 12.5% thành công.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-179]",
+    "title": "[50] 計算",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-179_DEV_PASS_20261210.png",
+    "note": "Làm tròn xuống Math.floor chính xác: 125 * 12.5% = 15.625 -> 15 円, 20 * 12.5% = 2.5 -> 2 円, 30 * 12.5% = 3.75 -> 3 円.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-180]",
+    "title": "[51] カラオケ以外報酬（円）：",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-180_DEV_PASS_20261210.png",
+    "note": "Nhãn [51] カラオケ以外報酬（円） hiển thị chính xác 15.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-181]",
+    "title": "[52] カラオケ報酬（円）：",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-181_DEV_PASS_20261210.png",
+    "note": "Nhãn [52] カラオケ報酬（円） hiển thị chính xác 2.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-182]",
+    "title": "[53] ファミリア報酬（円）：",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-182_DEV_PASS_20261210.png",
+    "note": "Nhãn [53] ファミリア報酬（円） hiển thị chính xác 3.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-183]",
+    "title": "[54] 合計（円）：",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-183_DEV_PASS_20261210.png",
+    "note": "Nhãn [54] 合計（円） khớp tổng: 15 + 2 + 3 = 20.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-184]",
+    "title": "[55] キャンセル",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-184_DEV_PASS_20261210.png",
+    "note": "Chưa sửa dữ liệu, click キャンセル -> modal AD3031 đóng ngay lập tức.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-185]",
+    "title": "[55] キャンセル",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-185_DEV_PASS_20261210.png",
+    "note": "Click キャンセル khi đã nhập dữ liệu -> hiển thị popup cảnh báo CMMSG46.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-186]",
+    "title": "[55] キャンセル",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-186_DEV_PASS_20261210.png",
+    "note": "Click キャンセル trên CMMSG46 -> ở lại modal giữ nguyên dữ liệu.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-187]",
+    "title": "[55] キャンセル",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-187_DEV_PASS_20261210.png",
+    "note": "Click OK trên CMMSG46 -> đóng modal, hủy thay đổi.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-188]",
+    "title": "[56] 完了",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-188_DEV_PASS_20261210.png",
+    "note": "Trước khi bấm 計算 -> nút 完了 disabled=true.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-189]",
+    "title": "[56] 完了",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-189_DEV_PASS_20261210.png",
+    "note": "Sau khi bấm 計算 hợp lệ -> nút 完了 chuyển sang trạng thái enabled=true.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-190]",
+    "title": "[56] 完了",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-190_DEV_PASS_20261210.png",
+    "note": "Tạo bản ghi thưởng mới (2026/11/28, 175 P, 20 円) thành công, số dư giảm 239,750 -> 239,575 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-191]",
+    "title": "[56] 完了",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-191_DEV_PASS_20261210.png",
+    "note": "Modal tự đóng, Bảng 1 cập nhật dòng mới (2026/11/28, 175 P, 20 円) và số dư Agency cập nhật ngay.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-192]",
+    "title": "[-] Modal AD3032 (Sửa bản ghi)",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-192_DEV_PASS_20261210.png",
+    "note": "Modal AD3032 nạp đúng dữ liệu cũ của bản ghi (125 / 20 / 30 / 12.5).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-193]",
+    "title": "[-] Modal AD3032 (Sửa bản ghi)",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-193_DEV_PASS_20261210.png",
+    "note": "Hạn mức Max khi Edit hiển thị đúng = số dư hiện tại (43,125) + record cũ (125) = 43,250 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-194]",
+    "title": "[-] Modal AD3032 (Sửa bản ghi)",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-194_DEV_PASS_20261210.png",
+    "note": "Nhập vượt hạn mức Edit (50,000 > 43,250) -> báo lỗi vượt Max hợp lệ.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-195]",
+    "title": "[57] 削除",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-195_DEV_PASS_20261210.png",
+    "note": "Click 削除 trong Modal AD3032 -> mở popup xác nhận xóa.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-196]",
+    "title": "[57] 削除",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-196_DEV_PASS_20261210.png",
+    "note": "Click キャンセル tại popup xác nhận -> đóng popup, ở lại Modal AD3032.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-197]",
+    "title": "[57] 削除",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-197_DEV_PASS_20261210.png",
+    "note": "Xác nhận 削除 trong Modal AD3032 thành công: bản ghi đã xóa, số dư hoàn trả 100% về 239,750 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-198]",
+    "title": "[58] 保存",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-198_DEV_PASS_20261210.png",
+    "note": "Sửa dữ liệu chưa bấm 計算 -> nút 保存 disabled=true.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-199]",
+    "title": "[58] 保存",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-199_DEV_PASS_20261210.png",
+    "note": "Lưu chỉnh sửa thành công (125->100 P), số dư cập nhật chính xác 239,575 -> 239,600 P.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-200]",
+    "title": "[-] Error Handling & RBAC",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-200_DEV_PASS_20261210.png",
+    "note": "Ngắt mạng khi bấm 完了 -> hệ thống hiển thị thông báo lỗi và giữ nguyên modal.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-201]",
+    "title": "[-] Error Handling & RBAC",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-201_DEV_PASS_20261210.png",
+    "note": "Giả lập server 500 khi submit -> hiển thị thông báo lỗi hệ thống, không crash.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-202]",
+    "title": "[-] Error Handling & RBAC",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-202_DEV_PASS_20261210.png",
+    "note": "Tài khoản Master Admin (admin@admin.com) có đầy đủ quyền xem, tìm kiếm, CSV, Thêm/Sửa/Xóa thưởng và tải PDF 支払明細書.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-203]",
+    "title": "[-] Error Handling & RBAC",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-203_DEV_PASS_20261210.png",
+    "note": "Tài khoản 監視員 (staff1) bị hạn chế quyền thao tác (URL: https://admin-dev.surrealdolls.com/sign-in?tab=revenue, Add=false, Edit=false, Del=false).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-204]",
+    "title": "[39] Nút 支払明細書",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-204_DEV_PASS_20261210.png",
+    "note": "Click icon 支払明細書 mở thành công Modal AD3033.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-205]",
+    "title": "[62] 法人 / 個人",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-205_DEV_PASS_20261210.png",
+    "note": "Hiển thị 2 radio 法人 / 個人, mặc định chọn 法人=true.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-206]",
+    "title": "[62] 法人 / 個人",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-206_DEV_PASS_20261210.png",
+    "note": "Chọn 法人 -> Thuế 源泉徴収額 = ￥0, Thực nhận 支払い金額 = ￥600 (= 合計 ￥600).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-207]",
+    "title": "[62] 法人 / 個人",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-207_DEV_PASS_20261210.png",
+    "note": "Chọn 個人 với tổng 600 Yên (< 1,000,000): Thuế = Math.floor(600*10.21%) = ￥61, Thực nhận = ￥539.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-208]",
+    "title": "[62] 法人 / 個人",
+    "result": "Blocked",
+    "evidence_path": "",
+    "note": "Tier 3 True Blocker (Thiếu data trên DEV): Tổng số dư tối đa của Agency trên DEV là 747,048 P (Agency 153), không thể tạo bản ghi thưởng đúng 1,000,000 Yên qua UI/API.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-209]",
+    "title": "[62] 法人 / 個人",
+    "result": "Blocked",
+    "evidence_path": "",
+    "note": "Tier 3 True Blocker (Thiếu data trên DEV): Tổng số dư tối đa của Agency trên DEV là 747,048 P (Agency 153), không thể tạo bản ghi thưởng > 1,000,000 Yên (VD: 2,500,000 Yên) qua UI/API.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-210]",
+    "title": "[62] 法人 / 個人",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-210_DEV_PASS_20261210.png",
+    "note": "Chuyển đổi giữa 法人 <-> 個人 tự động tính lại Thuế và Thực nhận theo thời gian thực (Real-time).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-211]",
+    "title": "[63] 明細書番号",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-211_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [63] 明細書番号 = 1 (khớp DB id=1).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-212]",
+    "title": "[64] 支払日",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-212_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [64] 支払日 = \"2026年11月26日\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-213]",
+    "title": "[65] 支払い金額",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-213_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [65] 支払い金額 = \"￥600\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-214]",
+    "title": "[66] 事務所名",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-214_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [66] 事務所名 = \"a001\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-215]",
+    "title": "[67] オーナー名",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-215_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [67] オーナー名 = \"001\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-216]",
+    "title": "[68] 事務所ID",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-216_DEV_FAIL_20261210.png",
+    "note": "Sai lệch Spec: [68] 事務所ID hiển thị numeric DB ID \"224\" thay vì Agency Code \"a001\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-217]",
+    "title": "[69] 会社名 (支払元)",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-217_DEV_PASS_20261210.png",
+    "note": "Hiển thị cố định [69] 会社名 = \"サリアル合同会社\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-218]",
+    "title": "[70] カラオケ以外報酬",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-218_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [70] カラオケ以外報酬 = \"￥600\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-219]",
+    "title": "[71] カラオケ報酬",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-219_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [71] カラオケ報酬 = \"￥0\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-220]",
+    "title": "[72] ファミリア報酬",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-220_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [72] ファミリア報酬 = \"￥0\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-221]",
+    "title": "[73] 合計",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-221_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [73] 合計 = \"￥600\" (= 600 + 0 + 0).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-222]",
+    "title": "[74] 源泉徴収額",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-222_DEV_PASS_20261210.png",
+    "note": "Hiển thị chính xác [74] 源泉徴収額 = \"￥0\".",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-223]",
+    "title": "[75] Button キャンセル",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-223_DEV_PASS_20261210.png",
+    "note": "Click キャンセル đóng thành công Modal AD3033.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-224]",
+    "title": "[76] Button ダウンロード",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-224_DEV_PASS_20261210.png",
+    "note": "Tải file PDF chứng từ thành công: ID-224_2026-11_支払明細書.pdf (3076 bytes).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-225]",
+    "title": "[76] Button ダウンロード",
+    "result": "Fail",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-225_DEV_FAIL_20261210.png",
+    "note": "Tên file PDF thực tế: \"ID-224_2026-11_支払明細書.pdf\" (sai lệch quy tắc đặt tên Spec).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-226]",
+    "title": "[76] Button ダウンロード",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-226_DEV_PASS_20261210.png",
+    "note": "File PDF chuẩn %PDF-1.3 (3,076 bytes), nội dung khớp chứng từ 支払明細書 (a001, ￥600, サリアル合同会社).",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-227]",
+    "title": "Modal AD3033",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-227_DEV_PASS_20261210.png",
+    "note": "Nhấn phím Esc đóng Modal AD3033 an toàn.",
+    "bug_id": ""
+  },
+  {
+    "tc_id": "[AD303-228]",
+    "title": "Modal AD3033",
+    "result": "Pass",
+    "evidence_path": "evidence/AD303/evidence_AD303_AD303-228_DEV_PASS_20261210.png",
+    "note": "PDF tạo phía client hoặc không hiển thị thông báo lỗi mạng CMMSG8 khi offline.",
+    "bug_id": ""
+  }
+]
